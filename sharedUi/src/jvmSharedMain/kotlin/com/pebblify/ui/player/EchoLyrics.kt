@@ -1,19 +1,17 @@
 package com.pebblify.ui.player
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInVertically
-import androidx.compose.animation.slideOutVertically
-import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -22,31 +20,30 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.scale
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pebblify.data.lyrics.LyricLine
+import com.pebblify.ui.pebble.PebbleDim
 import com.pebblify.ui.pebble.pebble
 import kotlinx.coroutines.isActive
 
 /**
- * One line at a time, read off the player every frame.
+ * The whole sheet, with the sung word lit and lifted.
  *
- * Ported from Echo Music, and the reason its lyrics do not drift is the whole design:
- * there is no clock of this app's own. `positionProvider()` is read inside
- * `withFrameMillis`, so the line that is showing is the line the player says is playing —
- * sixty times a second, with nothing in between that could disagree.
+ * Echo's timing with Apple's and ArchiveTune's reading of it: the position is read off the
+ * player every frame, so the word that is lit is the word that is playing, and there is no
+ * clock of this app's own to drift. Everything on screen — which line is up, which word
+ * inside it, how far through that word — comes from that one reading.
  *
- * Every engine this app tried before this estimated: a clock that ran between readings, a
- * lead added on top, a rate scaling the estimate. Each one drifted by its own small
- * amount, and every fix was an adjustment to the estimate. Echo simply does not estimate.
- *
- * The interface is the other half. One line, large, animating in and out — not a column
- * of six lines scrolling. It is a different way to read lyrics, and on a phone in a
- * moving hand it is the calmer one.
+ * A word fills as it is sung and lifts as it finishes. A line that is not current sits
+ * back, dimmed and slightly smaller, so the eye finds the current one without being told.
  */
 @Composable
 internal fun EchoLyrics(
@@ -56,54 +53,98 @@ internal fun EchoLyrics(
 ) {
     if (lines.isEmpty()) return
 
-    var currentPosition by remember { mutableLongStateOf(0L) }
+    var position by remember { mutableLongStateOf(0L) }
     LaunchedEffect(Unit) {
         while (isActive) {
-            withFrameMillis { currentPosition = positionProvider() }
+            withFrameMillis { position = positionProvider() }
         }
     }
 
-    // A straight scan for the last line that has started. No state machine, no
-    // interpolation — the same expression Echo uses.
-    val currentLine = remember(currentPosition, lines) {
-        val index = lines.indexOfLast { it.timeMs <= currentPosition }
-        lines.getOrNull(if (index >= 0) index else 0)?.text.orEmpty()
+    val currentIndex = remember(position, lines) {
+        lines.indexOfLast { it.timeMs <= position }.coerceAtLeast(0)
     }
 
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .padding(horizontal = 22.dp),
-        contentAlignment = Alignment.CenterStart,
+    val listState = rememberLazyListState()
+    // Follow the singing, not the finger: the current line is kept a third down the
+    // panel so the next two are already visible when they arrive.
+    LaunchedEffect(currentIndex) {
+        runCatching { listState.animateScrollToItem(currentIndex) }
+    }
+
+    LazyColumn(
+        state = listState,
+        modifier = modifier.fillMaxWidth(),
+        contentPadding = PaddingValues(
+            start = PebbleDim.gutter,
+            end = PebbleDim.gutter,
+            top = 160.dp,
+            bottom = 240.dp,
+        ),
+        verticalArrangement = Arrangement.spacedBy(22.dp),
     ) {
-        AnimatedContent(
-            targetState = currentLine,
-            transitionSpec = {
-                (
-                    fadeIn(tween(400, easing = FastOutSlowInEasing)) +
-                        slideInVertically(
-                            spring(
-                                dampingRatio = Spring.DampingRatioLowBouncy,
-                                stiffness = Spring.StiffnessLow,
-                            ),
-                        ) { height -> height / 2 }
-                    ).togetherWith(
-                    fadeOut(tween(250, easing = FastOutSlowInEasing)) +
-                        slideOutVertically(tween(250, easing = FastOutSlowInEasing)) {
-                            height -> -height / 2
-                        },
-                ).using(SizeTransform(clip = false))
-            },
-            label = "echoLyrics",
-        ) { lineText ->
+        itemsIndexed(lines) { index, line ->
+            val active = index == currentIndex
+            // The lift: a small spring, not a jump, so the eye is drawn rather than
+            // startled. 1.0 to 1.04 is enough to read as "this one" at arm's length.
+            val lift by animateFloatAsState(
+                targetValue = if (active) 1.04f else 1f,
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioLowBouncy,
+                    stiffness = Spring.StiffnessVeryLow,
+                ),
+                label = "lineLift",
+            )
+            val fade by animateFloatAsState(
+                targetValue = if (active) 1f else 0.42f,
+                animationSpec = tween(320),
+                label = "lineFade",
+            )
             Text(
-                text = lineText,
-                color = pebble.ink,
-                fontSize = 22.sp,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Start,
-                modifier = Modifier.fillMaxWidth(),
+                text = lineText(line, if (active) position else -1L),
+                fontSize = if (active) 24.sp else 21.sp,
+                fontWeight = if (active) FontWeight.Bold else FontWeight.SemiBold,
+                lineHeight = 32.sp,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .scale(lift)
+                    .graphicsLayer { alpha = fade },
             )
         }
     }
 }
+
+/**
+ * One line, with the sung part filled in and the word being sung glowing.
+ *
+ * A sheet with word timings gets per-word colour; one with only line timings gets the
+ * whole line lit while it is current, which is the best that sheet can honestly support.
+ */
+private fun lineText(line: LyricLine, position: Long): androidx.compose.ui.text.AnnotatedString =
+    buildAnnotatedString {
+        if (line.words.isEmpty()) {
+            withStyle(SpanStyle(color = if (position >= 0) pebble.ink else pebble.muted)) {
+                append(line.text)
+            }
+            return@buildAnnotatedString
+        }
+        line.words.forEach { word ->
+            val sung = position >= 0 && word.startMs <= position
+            val singing = sung && position < word.endMs
+            val colour = when {
+                // The word under the playhead: the accent, and the only bright thing
+                // on the line while it lasts.
+                singing -> pebble.accentDeep
+                sung -> pebble.ink
+                else -> pebble.muted
+            }
+            withStyle(
+                SpanStyle(
+                    color = colour,
+                    fontWeight = if (singing) FontWeight.ExtraBold else FontWeight.SemiBold,
+                ),
+            ) {
+                append(word.text)
+            }
+            append(" ")
+        }
+    }
