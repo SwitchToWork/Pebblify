@@ -494,6 +494,7 @@ internal fun NowPlayingSettings(
             val bitChordLyrics by AppSettings.bitChordLyrics.collectAsStateWithLifecycle()
             val directLyrics by AppSettings.directLyrics.collectAsStateWithLifecycle()
             val appleClockLyrics by AppSettings.appleClockLyrics.collectAsStateWithLifecycle()
+            val echoLyrics by AppSettings.echoLyrics.collectAsStateWithLifecycle()
             var engineDialog by remember { mutableStateOf(false) }
             val clockTitle = "Lyric timing engine"
             val currentEngine = when {
@@ -509,7 +510,6 @@ internal fun NowPlayingSettings(
             // engine, its picking and its translation. None of that changes. This
             // switch is the only thing that decides which one draws.
             val appleLyrics by AppSettings.appleLyrics.collectAsStateWithLifecycle()
-            val echoLyrics by AppSettings.echoLyrics.collectAsStateWithLifecycle()
             val rendererTitle = "Apple Music lyrics"
             row(rendererTitle, "lyrics", "apple", "renderer", "engine", "style", "new") {
                 SettingsRow(
