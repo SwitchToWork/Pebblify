@@ -32,19 +32,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableLongStateOf
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.ui.draw.clip
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.width
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.foundation.layout.Box
-import androidx.compose.runtime.produceState
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.runtime.LaunchedEffect
 
 /**
  * Who made this, and what they changed.
@@ -59,155 +46,12 @@ internal fun AboutAppPage() {
     val context = LocalContext.current
 
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
-        // Who made this, as a card at the top — the same shape as everything else in
-        // the app, with the picture, the role and the way to reach them.
-        // The header the source puts at the top: the mark, the name and the version,
-        // centred. Everything below it is detail; this is what the page is.
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 18.dp, bottom = 20.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            // A drawn mark, not a resource.
-            //
-            // The header loaded the launcher icon, and About closed on open. A
-            // painterResource that cannot resolve throws while the page is being
-            // composed, which takes the page with it — and nothing on a settings page
-            // is worth that.
-            Icon(
-                imageVector = PebblifyIcons.MusicNote,
-                contentDescription = null,
-                tint = pebble.accent,
-                modifier = Modifier.size(56.dp),
-            )
-            Spacer(Modifier.height(12.dp))
-            Text(
-                "Pebblify",
-                style = PebbleType.title,
-                fontWeight = FontWeight.SemiBold,
-                color = pebble.ink,
-            )
-            Spacer(Modifier.height(4.dp))
-            Text(
-                "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
-                style = PebbleType.caption,
-                color = pebble.muted,
-            )
-        }
-
-        SettingsGroup(header = "Creator") {
-            CreatorRow(onClick = { openTelegram(context) })
-        }
-
         // ── This build ────────────────────────────────────────────
         //
         // Written for someone reporting a bug: version, build type, what it runs
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
-        // The support channel, as a card with its own Join — the source has this at
-        // the top of About, and it is the one row most likely to be wanted.
-        //
-        // Without a member count. The source shows "22 members, 8 online", which is a
-        // live number from a bot; printing one here would be inventing it, and a stale
-        // number on a support card is worse than none.
-        // The support channel. Static, and deliberately so.
-        //
-        // It read the channel's page for its name, picture and member line. That made
-        // opening About depend on a network call, and About closed on open — twice.
-        // A support row is not worth a page that can fail to open, so it carries the
-        // handle it already knows and nothing that has to arrive first.
-        SettingsGroup(header = "Support") {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { openLink(context, TELEGRAM_URL) }
-                    .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier
-                        .size(46.dp)
-                        .clip(CircleShape)
-                        .background(pebble.soft),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accentDeep)
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        "WorkFluentlySupport",
-                        style = PebbleType.row,
-                        fontWeight = FontWeight.SemiBold,
-                        color = pebble.ink,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    Text(
-                        "Ask a question or report a bug",
-                        style = PebbleType.caption,
-                        color = pebble.muted,
-                    )
-                }
-                Text(
-                    "Join",
-                    style = PebbleType.row,
-                    fontWeight = FontWeight.SemiBold,
-                    color = pebble.accent,
-                )
-            }
-        }
-
-        // Contact and legal, as the source lays them out: every way to reach the
-        // project, then what it is built on. One row each, opening in the browser.
-        SettingsGroup(header = "Contact") {
-            AboutLine(
-                icon = PebblifyIcons.Forum,
-                label = "Telegram",
-                value = "@WorkFluentlySupport",
-                modifier = Modifier.clickable { openLink(context, TELEGRAM_URL) },
-            )
-            RowDivider()
-            AboutLine(
-                icon = PebblifyIcons.Person,
-                label = "Owned by",
-                value = "MockUpToAlive",
-                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
-            )
-            RowDivider()
-            AboutLine(
-                icon = PebblifyIcons.Globe,
-                label = "Website",
-                value = "github.com/SwitchToWork/Pebblify",
-                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
-            )
-            RowDivider()
-            AboutLine(
-                icon = PebblifyIcons.Build,
-                label = "GitHub",
-                value = "Source code & Issues",
-                modifier = Modifier.clickable { openLink(context, GITHUB_URL) },
-            )
-        }
-
-        SettingsGroup(header = "Legal") {
-            AboutLine(
-                icon = PebblifyIcons.Album,
-                label = "Licence",
-                value = "GNU GPL v3",
-                modifier = Modifier.clickable { openLink(context, LICENSE_URL) },
-            )
-            RowDivider()
-            AboutLine(
-                icon = PebblifyIcons.PlaylistAdd,
-                label = "NewPipeExtractor",
-                value = "github.com/TeamNewPipe",
-                modifier = Modifier.clickable { openLink(context, NEWPIPE_URL) },
-            )
-        }
-
         SettingsGroup(header = "This build") {
             // Seven taps here opens the Hall of Fame and asks for the password.
             //
@@ -358,79 +202,5 @@ private fun Change(title: String, detail: String) {
     ) {
         Text(text = title, style = PebbleType.row, color = pebble.ink)
         Text(text = detail, style = PebbleType.caption, color = pebble.muted)
-    }
-}
-
-/** Opens the creator's Telegram, or does nothing when there is no app for it. */
-private fun openTelegram(context: android.content.Context) {
-    runCatching {
-        context.startActivity(
-            android.content.Intent(
-                android.content.Intent.ACTION_VIEW,
-                android.net.Uri.parse(CREATOR_URL),
-            ),
-        )
-    }
-}
-
-private const val CREATOR_URL = "https://t.me/WorkFluentlySupport"
-private const val TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
-private const val GITHUB_URL = "https://github.com/SwitchToWork/Pebblify"
-private const val LICENSE_URL = "https://github.com/SwitchToWork/Pebblify/blob/main/License"
-private const val NEWPIPE_URL = "https://github.com/TeamNewPipe/NewPipeExtractor"
-
-/** Opens a link, or does nothing when no app can take it. */
-private fun openLink(context: android.content.Context, url: String) {
-    runCatching {
-        context.startActivity(
-            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)),
-        )
-    }
-}
-
-/**
- * The creator, as a card.
- *
- * Picture, name, what they do, and the mark of the place the row opens. The role line is
- * the source's own wording, because it is a description of a person rather than of the
- * app and should not be reworded.
- */
-@Composable
-private fun CreatorRow(onClick: () -> Unit) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = PebbleDim.gutter, vertical = 5.dp)
-            .clip(RoundedCornerShape(PebbleDim.panel))
-            .clickable(onClick = onClick)
-            .background(pebble.card)
-            .border(1.dp, pebble.hair, RoundedCornerShape(PebbleDim.panel))
-            .padding(horizontal = PebbleDim.cardPad, vertical = 14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        androidx.compose.foundation.Image(
-            painter = androidx.compose.ui.res.painterResource(com.pebblify.R.drawable.dev_avatar),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .size(56.dp)
-                .clip(CircleShape),
-        )
-        Spacer(Modifier.width(14.dp))
-        Column(Modifier.weight(1f)) {
-            Text("CREATOR", style = PebbleType.caption, color = pebble.muted)
-            Text(
-                "BonkerUnkil (Bonki)",
-                style = PebbleType.row,
-                fontWeight = FontWeight.SemiBold,
-                color = pebble.ink,
-            )
-            Text(
-                "Age 20 \u00b7 Prompt Engineering \u00b7 Android Debugging \u00b7 UI/UX Designer",
-                style = PebbleType.caption,
-                color = pebble.muted,
-            )
-        }
-        Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accent)
     }
 }
