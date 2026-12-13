@@ -44,6 +44,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.runtime.produceState
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.LaunchedEffect
 
 /**
  * Who made this, and what they changed.
@@ -106,11 +107,19 @@ internal fun AboutAppPage() {
         // live number from a bot; printing one here would be inventing it, and a stale
         // number on a support card is worse than none.
         SettingsGroup(header = "Support") {
-            // The channel's own page is the source of its name, picture and member line.
-            val channel by produceState<com.pebblify.data.TelegramChannel?>(null) {
-                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                    com.pebblify.data.fetchTelegramChannel()
-                }
+            // The channel's page is read off the composition thread, and a failure is
+            // nothing to show rather than something to crash on.
+            //
+            // It was a produceState launched straight from the composition — a network
+            // call started while the page was being drawn. Whatever it threw on the way
+            // up took the About page with it, which is why opening it closed the app.
+            var channel by remember { mutableStateOf<com.pebblify.data.TelegramChannel?>(null) }
+            androidx.compose.runtime.LaunchedEffect(Unit) {
+                channel = runCatching {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        com.pebblify.data.fetchTelegramChannel()
+                    }
+                }.getOrNull()
             }
             Row(
                 modifier = Modifier
