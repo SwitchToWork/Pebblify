@@ -119,6 +119,7 @@ internal fun EchoLyrics(
  * A sheet with word timings gets per-word colour; one with only line timings gets the
  * whole line lit while it is current, which is the best that sheet can honestly support.
  */
+@Composable
 private fun lineText(line: LyricLine, position: Long): androidx.compose.ui.text.AnnotatedString =
     buildAnnotatedString {
         if (line.words.isEmpty()) {
