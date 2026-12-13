@@ -32,6 +32,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableLongStateOf
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * Who made this, and what they changed.
@@ -52,6 +58,56 @@ internal fun AboutAppPage() {
         // on and which commit it came from. That is the list a maintainer asks
         // for, and asking a listener to find it is how reports arrive without
         // it.
+        // The creator, without a picture.
+        //
+        // The version of this card that closed the page loaded dev_avatar.jpg with
+        // painterResource, and a resource that cannot resolve throws while the page is
+        // being composed. Initials on a coloured disc are drawn, not loaded, so this
+        // card cannot fail to appear.
+        SettingsGroup(header = "Creator") {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { openLink(context, TELEGRAM_URL) }
+                    .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(46.dp)
+                        .clip(CircleShape)
+                        .background(pebble.soft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Text(
+                        "B",
+                        style = PebbleType.row,
+                        fontWeight = FontWeight.Bold,
+                        color = pebble.accentDeep,
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "CREATOR",
+                        style = PebbleType.caption,
+                        color = pebble.muted,
+                    )
+                    Text(
+                        "BonkerUnkil (Bonki)",
+                        style = PebbleType.row,
+                        fontWeight = FontWeight.SemiBold,
+                        color = pebble.ink,
+                    )
+                    Text(
+                        "Age 20 \u00b7 Prompt Engineering \u00b7 Android Debugging \u00b7 UI/UX Designer",
+                        style = PebbleType.caption,
+                        color = pebble.muted,
+                    )
+                }
+            }
+        }
+
         SettingsGroup(header = "This build") {
             // Seven taps here opens the Hall of Fame and asks for the password.
             //
@@ -202,5 +258,16 @@ private fun Change(title: String, detail: String) {
     ) {
         Text(text = title, style = PebbleType.row, color = pebble.ink)
         Text(text = detail, style = PebbleType.caption, color = pebble.muted)
+    }
+}
+
+private const val TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
+
+/** Opens a link, or does nothing when no app can take it. */
+private fun openLink(context: android.content.Context, url: String) {
+    runCatching {
+        context.startActivity(
+            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)),
+        )
     }
 }
