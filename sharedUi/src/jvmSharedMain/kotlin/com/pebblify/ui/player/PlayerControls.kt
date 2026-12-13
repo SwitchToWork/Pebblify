@@ -1039,6 +1039,8 @@ internal fun PlayerActionRow(
     onOpenOutput: () -> Unit,
     /** The sound is on a receiver rather than this device — see [CAST_CONNECTED_GREEN]. */
     outputActive: Boolean = false,
+    /** The centre of the row: a way into a playlist, where the output drawer was. */
+    onAddToPlaylist: () -> Unit = onOpenOutput,
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // Sized for the wider centre control — the three-up capsule — in both
@@ -1129,13 +1131,15 @@ internal fun PlayerActionRow(
                         )
                     }
                 } else {
+                    // The centre of the row is the way into a playlist.
+                    //
+                    // It was the audio output, which is a route you set once and
+                    // forget; a playlist is what you reach for every few tracks. The
+                    // output drawer is still in the player's menu, one tap further.
                     BottomGlyph(
-                        icon = PlayerIcons.AirPlay,
-                        contentDescription = stringResource(Res.string.audio_output),
-                        onClick = onOpenOutput,
-                        // Green is a route, not a menu: while the sound is on
-                        // this device the mark stays in the row's own ink.
-                        tint = if (outputActive) CAST_CONNECTED_GREEN else null,
+                        icon = PlayerIcons.PlaylistAdd,
+                        contentDescription = "Add to playlist",
+                        onClick = onAddToPlaylist,
                     )
                 }
             }

@@ -191,6 +191,9 @@ object PlayerIcons {
      */
     val AirPlay = PlayerIcon.Vector(PebblifyIcons.Cast)
 
+    /** The bottom row's centre: a way into a playlist. */
+    val PlaylistAdd = PlayerIcon.Vector(PebblifyIcons.PlaylistAdd)
+
     // ---- Playback modes --------------------------------------------------
 
     /** Shuffle, in the three-up capsule. */
