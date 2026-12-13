@@ -60,6 +60,35 @@ internal fun AboutAppPage() {
     Column(Modifier.fillMaxWidth().padding(bottom = 8.dp)) {
         // Who made this, as a card at the top — the same shape as everything else in
         // the app, with the picture, the role and the way to reach them.
+        // The header the source puts at the top: the mark, the name and the version,
+        // centred. Everything below it is detail; this is what the page is.
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 18.dp, bottom = 20.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(com.pebblify.R.mipmap.ic_launcher),
+                contentDescription = null,
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.size(72.dp),
+            )
+            Spacer(Modifier.height(12.dp))
+            Text(
+                "Pebblify",
+                style = PebbleType.title,
+                fontWeight = FontWeight.SemiBold,
+                color = pebble.ink,
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
+                style = PebbleType.caption,
+                color = pebble.muted,
+            )
+        }
+
         SettingsGroup(header = "Creator") {
             CreatorRow(onClick = { openTelegram(context) })
         }
