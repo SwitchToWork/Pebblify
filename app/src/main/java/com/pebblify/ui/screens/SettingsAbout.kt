@@ -69,11 +69,17 @@ internal fun AboutAppPage() {
                 .padding(top = 18.dp, bottom = 20.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            androidx.compose.foundation.Image(
-                painter = androidx.compose.ui.res.painterResource(com.pebblify.R.mipmap.ic_launcher),
+            // A drawn mark, not a resource.
+            //
+            // The header loaded the launcher icon, and About closed on open. A
+            // painterResource that cannot resolve throws while the page is being
+            // composed, which takes the page with it — and nothing on a settings page
+            // is worth that.
+            Icon(
+                imageVector = PebblifyIcons.MusicNote,
                 contentDescription = null,
-                contentScale = ContentScale.Fit,
-                modifier = Modifier.size(72.dp),
+                tint = pebble.accent,
+                modifier = Modifier.size(56.dp),
             )
             Spacer(Modifier.height(12.dp))
             Text(
@@ -106,25 +112,17 @@ internal fun AboutAppPage() {
         // Without a member count. The source shows "22 members, 8 online", which is a
         // live number from a bot; printing one here would be inventing it, and a stale
         // number on a support card is worse than none.
+        // The support channel. Static, and deliberately so.
+        //
+        // It read the channel's page for its name, picture and member line. That made
+        // opening About depend on a network call, and About closed on open — twice.
+        // A support row is not worth a page that can fail to open, so it carries the
+        // handle it already knows and nothing that has to arrive first.
         SettingsGroup(header = "Support") {
-            // The channel's page is read off the composition thread, and a failure is
-            // nothing to show rather than something to crash on.
-            //
-            // It was a produceState launched straight from the composition — a network
-            // call started while the page was being drawn. Whatever it threw on the way
-            // up took the About page with it, which is why opening it closed the app.
-            var channel by remember { mutableStateOf<com.pebblify.data.TelegramChannel?>(null) }
-            androidx.compose.runtime.LaunchedEffect(Unit) {
-                channel = runCatching {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        com.pebblify.data.fetchTelegramChannel()
-                    }
-                }.getOrNull()
-            }
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { openLink(context, com.pebblify.data.TELEGRAM_CHANNEL_URL) }
+                    .clickable { openLink(context, TELEGRAM_URL) }
                     .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -135,22 +133,12 @@ internal fun AboutAppPage() {
                         .background(pebble.soft),
                     contentAlignment = Alignment.Center,
                 ) {
-                    val photo = channel?.photoUrl
-                    if (photo != null) {
-                        coil3.compose.AsyncImage(
-                            model = photo,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize(),
-                        )
-                    } else {
-                        Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accentDeep)
-                    }
+                    Icon(PebblifyIcons.Forum, contentDescription = null, tint = pebble.accentDeep)
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
-                        channel?.title ?: "WorkFluentlySupport",
+                        "WorkFluentlySupport",
                         style = PebbleType.row,
                         fontWeight = FontWeight.SemiBold,
                         color = pebble.ink,
@@ -158,9 +146,7 @@ internal fun AboutAppPage() {
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
-                        // Telegram's own wording while it lasts; the handle until it
-                        // arrives, which needs no network at all.
-                        channel?.members ?: "Ask a question or report a bug",
+                        "Ask a question or report a bug",
                         style = PebbleType.caption,
                         color = pebble.muted,
                     )
