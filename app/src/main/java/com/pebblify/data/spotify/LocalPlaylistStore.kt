@@ -109,6 +109,23 @@ object LocalPlaylistStore {
     fun folders(): List<LocalPlaylist> = _playlists.value.filter { it.isFolder }
 
     /** Adds [song] to a folder, and says whether it was already in it. */
+    /**
+     * Puts a song in a playlist that lives on this device.
+     *
+     * False when the playlist is not one of ours — a YouTube one, whose id this store
+     * has never seen — or when the song is already in it. Neither is an error.
+     */
+    fun addSong(playlistId: String, song: Song): Boolean {
+        val target = getPlaylist(playlistId) ?: return false
+        if (target.isFolder) return false
+        if (target.songs.any { it.videoId == song.videoId }) return false
+        _playlists.value = _playlists.value.map {
+            if (it.id == target.id) it.copy(songs = it.songs + song) else it
+        }
+        persist()
+        return true
+    }
+
     fun addToFolder(folderId: String, song: Song): Boolean {
         val cleanId = folderId.removePrefix("local:playlist:")
         val current = _playlists.value

@@ -1708,7 +1708,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         song: Song,
         onResult: (added: Int, alreadyThere: Int, failed: Int) -> Unit = { _, _, _ -> },
     ) {
-        if (!requireSignIn() || playlists.isEmpty()) return
+        if (playlists.isEmpty()) return
+        // A playlist on this device needs no account.
+        //
+        // This returned without a YouTube session, exactly as loadPlaylists did — so in
+        // local mode choosing a playlist closed the picker and saved nothing, and the
+        // playlist then opened empty. The songs were never written, not lost.
+        if (!_signedIn.value) {
+            var added = 0
+            var already = 0
+            playlists.forEach { p ->
+                if (com.pebblify.data.spotify.LocalPlaylistStore.addSong(p.playlistId, song)) {
+                    added++
+                } else {
+                    already++
+                }
+            }
+            loadPlaylists()
+            onResult(added, already, 0)
+            return
+        }
         viewModelScope.launch {
             val outcomes = playlists.map { addOne(it, song) }
             onResult(
