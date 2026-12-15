@@ -1039,6 +1039,8 @@ internal fun PlayerActionRow(
     onOpenOutput: () -> Unit,
     /** The sound is on a receiver rather than this device — see [CAST_CONNECTED_GREEN]. */
     outputActive: Boolean = false,
+    /** The centre of the row: puts the playing song into a playlist. */
+    onAddToPlaylist: () -> Unit = {},
 ) {
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         // Sized for the wider centre control — the three-up capsule — in both
@@ -1129,13 +1131,17 @@ internal fun PlayerActionRow(
                         )
                     }
                 } else {
+                    // The centre is Add to playlist.
+                    //
+                    // The audio output moved to the player's own menu: a route is set
+                    // once and forgotten, and a playlist is what you reach for every few
+                    // tracks. The song goes through PlaylistPickRequest to the app's
+                    // picker, which is the only thing that can open a sheet.
                     BottomGlyph(
-                        icon = PlayerIcons.AirPlay,
-                        contentDescription = stringResource(Res.string.audio_output),
-                        onClick = onOpenOutput,
-                        // Green is a route, not a menu: while the sound is on
-                        // this device the mark stays in the row's own ink.
-                        tint = if (outputActive) CAST_CONNECTED_GREEN else null,
+                        icon = PlayerIcons.PlaylistAdd,
+                        contentDescription = "Add to playlist",
+                        onClick = onAddToPlaylist,
+                        haptic = Haptic.Tap,
                     )
                 }
             }

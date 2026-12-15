@@ -50,6 +50,8 @@ internal fun PlayerActionsFooter(
     onToggleAutoplay: () -> Unit,
     onOpenOutput: () -> Unit,
     outputActive: Boolean,
+    /** Puts the playing song into a playlist — see [PlaylistPickRequest]. */
+    onAddToPlaylist: () -> Unit,
     accountName: String?,
     onOpenMembers: () -> Unit,
 ) {
@@ -66,6 +68,7 @@ internal fun PlayerActionsFooter(
         onToggleAutoplay = onToggleAutoplay,
         onOpenOutput = onOpenOutput,
         outputActive = outputActive,
+        onAddToPlaylist = onAddToPlaylist,
     )
     if (showOutputLine || rememberPartyBadge().inParty) {
         Spacer(Modifier.height(18.dp))

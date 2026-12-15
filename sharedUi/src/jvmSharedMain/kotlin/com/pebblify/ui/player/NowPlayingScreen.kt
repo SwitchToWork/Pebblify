@@ -2081,6 +2081,7 @@ fun NowPlayingScreen(
             onCycleRepeat = onCycleRepeat,
             onToggleAutoplay = onToggleAutoplay,
             onOpenOutput = openAudioOutput,
+            onAddToPlaylist = { PlaylistPickRequest.ask(song) },
             outputActive = castConnected,
             accountName = accountName,
             onOpenMembers = openListenTogetherMembers,

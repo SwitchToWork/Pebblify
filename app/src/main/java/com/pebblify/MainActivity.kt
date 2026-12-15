@@ -5243,6 +5243,22 @@ private fun RootPage(
     val player = inputs.player
     val nav = inputs.nav
     val sheets = inputs.sheets
+    // A song the full-screen player asked to put in a playlist.
+    //
+    // The player has no way into this screen's sheets — its host is built at startup with
+    // nothing of the screen in it — so it leaves the song in PlaylistPickRequest and the
+    // picker opens here, the same one the song menu's Add to playlist opens.
+    LaunchedEffect(Unit) {
+        com.pebblify.ui.player.PlaylistPickRequest.song.collect { asked ->
+            if (asked != null) {
+                com.pebblify.ui.player.PlaylistPickRequest.clear()
+                viewModel.loadPlaylists()
+                sheets.playlistPick.songs = listOf(asked)
+                sheets.playlistPick.title = null
+                sheets.playlistPick.artwork = null
+            }
+        }
+    }
     val podcastUi = inputs.podcastUi
     val replay = inputs.replay
     val pageActions = inputs.pageActions
