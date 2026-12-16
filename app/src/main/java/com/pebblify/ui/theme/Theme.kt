@@ -30,6 +30,8 @@ import com.pebblify.ui.pebble.SageDark
 import com.pebblify.ui.pebble.SagePitch
 import com.pebblify.ui.pebble.ProvidePebblePal
 import com.pebblify.ui.pebble.LocalWavyProgress
+import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.unit.dp
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
@@ -65,7 +67,7 @@ val AccentRed = Color(0xFFFA2D48)
  */
 private fun com.pebblify.ui.pebble.PebblePal.toColorScheme(): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
-    val onColor: (Color) -> Color = { if (it.luminance() > 0.55f) Color.Black else Color.White }
+    val onColor: (Color) -> Color = { if (androidx.compose.ui.graphics.luminance(it) > 0.55f) Color.Black else Color.White }
     val lerp: (Color, Color, Float) -> Color = { a, b, t ->
         androidx.compose.ui.graphics.lerp(a, b, t)
     }
