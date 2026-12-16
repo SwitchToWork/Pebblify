@@ -2399,7 +2399,33 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * isn't fetched and parsed again to move one shelf.
      */
     private fun refreshHomeRecents() {
-        if (!_signedIn.value) return
+        // Local plays, with no account at all.
+        //
+        // This returned without a YouTube session, so Home showed nothing of what the
+        // listener had been playing unless they signed in — while the app already kept
+        // their plays on the device. Third gate of its kind tonight, after the playlist
+        // list and the playlist add.
+        if (!_signedIn.value) {
+            val played = com.pebblify.data.settings.ListeningLog.entries.value
+            if (played.isEmpty()) return
+            if (AppSettings.homeProvider.value == HomeProvider.SPOTIFY) return
+            val shelf = HomeShelf(
+                title = "Recently played",
+                items = played.take(20).map { entry ->
+                    ShelfItem(
+                        title = entry.title,
+                        subtitle = entry.artist,
+                        thumbnailUrl = entry.artwork,
+                        videoId = entry.id,
+                        browseId = null,
+                    )
+                },
+            )
+            // The same publisher the fetched shelf goes through, so it lands in the
+            // same place at the head of the page.
+            publishHomeShelves(listOf(shelf), prepend = true)
+            return
+        }
         // YouTube's Recents belong on YouTube's home; Spotify's page never
         // fetches them, so a refresh mustn't add them to it either.
         if (AppSettings.homeProvider.value == HomeProvider.SPOTIFY) return
