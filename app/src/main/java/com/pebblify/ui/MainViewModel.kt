@@ -2468,6 +2468,34 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                 // Drawn through the shelf renderer Home already has, rather than a
                 // second one of its own: a pick is a card with a title, a subtitle and
                 // an image, which is exactly a ShelfItem.
+                // Find Your Mood — the seven core stations, ahead of the picks.
+                //
+                // A mood is a browse of its own params, which is the whole of what the
+                // row needs: no scoring, no build, nothing to cache.
+                val moods = com.pebblify.data.model.TopPickMood.entries
+                    .filter { it.isCoreMood }
+                if (moods.isNotEmpty()) {
+                    publishHomeShelves(
+                        listOf(
+                            HomeShelf(
+                                title = "Find Your Mood",
+                                items = moods.map { mood ->
+                                    ShelfItem(
+                                        title = mood.name
+                                            .lowercase()
+                                            .replace('_', ' ')
+                                            .replaceFirstChar { it.uppercase() },
+                                        subtitle = "",
+                                        thumbnailUrl = null,
+                                        videoId = null,
+                                        browseId = "mood:${mood.params}",
+                                    )
+                                },
+                            ),
+                        ),
+                        prepend = false,
+                    )
+                }
                 val picks = built?.picks.orEmpty()
                 if (picks.isNotEmpty()) {
                     publishHomeShelves(
