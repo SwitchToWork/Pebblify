@@ -1515,12 +1515,12 @@ object InnertubeParser {
             node.o("musicTwoRowItemRenderer")?.let { item ->
                 parseTwoRowItem(item)?.let { out += it }
             }
-            node.a("contents").orEmpty().forEach { walk(it) }
+            node.a("contents").orEmpty().forEach { walk(it as? JsonObject) }
             node.a("tabs").orEmpty().forEach { tab ->
-                walk(tab.o("tabRenderer").o("content"))
+                walk((tab as? JsonObject)?.o("tabRenderer")?.o("content"))
             }
             walk(node.o("sectionListRenderer"))
-            node.a("shelfRenderer").orEmpty().forEach { walk(it) }
+            node.a("shelfRenderer").orEmpty().forEach { walk(it as? JsonObject) }
         }
         walk(page)
         return out

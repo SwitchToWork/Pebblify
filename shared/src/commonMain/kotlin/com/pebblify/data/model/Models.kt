@@ -768,6 +768,17 @@ data class ArtistPage(
     val monthlyListenerCount: String? = null,
     /** The header's subscribe button, when the page carries one. */
     val subscription: SubscriptionState? = null,
+    /**
+     * The page's Radio button, when it has one.
+     *
+     * Top Picks builds an artist-and-similar card from this and skips the artist when it
+     * is absent — which is what happens here: this app's parser does not read the button,
+     * so the field is null and those cards are simply not made. Reading it is a parser
+     * change of its own rather than a line.
+     */
+    val radio: WatchTarget? = null,
+    /** The page's Shuffle button, on the same terms as [radio]. */
+    val shuffle: WatchTarget? = null,
 )
 
 /**
