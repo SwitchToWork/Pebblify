@@ -32,6 +32,7 @@ import com.pebblify.ui.pebble.ProvidePebblePal
 import com.pebblify.ui.pebble.LocalWavyProgress
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.graphics.luminance as graphicsLuminance
 
 // Apple Music's signature red. No longer the primary accent, but kept for the
 // spots (Replay's rank badge) that want that specific red regardless of theme.
@@ -67,7 +68,7 @@ val AccentRed = Color(0xFFFA2D48)
  */
 private fun com.pebblify.ui.pebble.PebblePal.toColorScheme(): ColorScheme {
     val base = if (dark) darkColorScheme() else lightColorScheme()
-    val onColor: (Color) -> Color = { if (androidx.compose.ui.graphics.luminance(it) > 0.55f) Color.Black else Color.White }
+    val onColor: (Color) -> Color = { if (it.graphicsLuminance() > 0.55f) Color.Black else Color.White }
     val lerp: (Color, Color, Float) -> Color = { a, b, t ->
         androidx.compose.ui.graphics.lerp(a, b, t)
     }
@@ -226,6 +227,25 @@ private fun pebbleShapes(): androidx.compose.material3.Shapes = remember {
         extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
     )
 }
+
+/** Applies [family] to every style in the scale, so nothing is left on Roboto. */
+private fun Typography.withFamily(family: FontFamily) = copy(
+    displayLarge = displayLarge.copy(fontFamily = family),
+    displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
+    headlineLarge = headlineLarge.copy(fontFamily = family),
+    headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
+    titleLarge = titleLarge.copy(fontFamily = family),
+    titleMedium = titleMedium.copy(fontFamily = family),
+    titleSmall = titleSmall.copy(fontFamily = family),
+    bodyLarge = bodyLarge.copy(fontFamily = family),
+    bodyMedium = bodyMedium.copy(fontFamily = family),
+    bodySmall = bodySmall.copy(fontFamily = family),
+    labelLarge = labelLarge.copy(fontFamily = family),
+    labelMedium = labelMedium.copy(fontFamily = family),
+    labelSmall = labelSmall.copy(fontFamily = family),
+)
 
 private val BitChordTypography = Typography(
     // PebbleTube's scale, ported whole.
