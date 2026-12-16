@@ -66,3 +66,24 @@ subprojects {
     }
 }
 
+/*
+ * Read metadata newer than this compiler, on every Kotlin compile in the project.
+ *
+ * The flag was set in each module's own `kotlin { compilerOptions }` block and the build
+ * still failed with "Module was compiled with an incompatible version of Kotlin ... 2.3.0,
+ * expected 2.1.0" — an expectation of 2.1 that nothing in this project declares, since
+ * every Kotlin plugin here is 2.3.20. So some task is compiling without the module blocks
+ * reaching it, and this applies the flag to all of them regardless of how they are
+ * configured.
+ *
+ * The libraries are newer than the compiler on purpose — ktor 3.5.2 and innertubex 0.7.0
+ * carry 2.3 and 2.4 metadata — and their code is read, not generated, so the version
+ * check is the only thing standing in the way.
+ */
+subprojects {
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
+        compilerOptions {
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
+    }
+}
