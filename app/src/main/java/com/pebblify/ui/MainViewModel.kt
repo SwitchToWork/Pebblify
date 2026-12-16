@@ -2424,6 +2424,33 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             // The same publisher the fetched shelf goes through, so it lands in the
             // same place at the head of the page.
             publishHomeShelves(listOf(shelf), prepend = true)
+            // And the mix, from the app's own engine.
+            //
+            // This is not a new recommendation engine and not a copy of one: FlowEngine
+            // is the app's own, it scores by recency, keeps out what has already been
+            // played, and seeds itself from the history above plus the guest catalogue.
+            // It simply was not on Home for anyone who had not signed in.
+            viewModelScope.launch {
+                val mix = runCatching { buildFlowQueue(limit = 20) }.getOrNull().orEmpty()
+                if (mix.isEmpty()) return@launch
+                publishHomeShelves(
+                    listOf(
+                        HomeShelf(
+                            title = "Made for you",
+                            items = mix.map { song ->
+                                ShelfItem(
+                                    title = song.title,
+                                    subtitle = song.artist,
+                                    thumbnailUrl = song.thumbnailUrl,
+                                    videoId = song.videoId,
+                                    browseId = null,
+                                )
+                            },
+                        ),
+                    ),
+                    prepend = false,
+                )
+            }
             return
         }
         // YouTube's Recents belong on YouTube's home; Spotify's page never
