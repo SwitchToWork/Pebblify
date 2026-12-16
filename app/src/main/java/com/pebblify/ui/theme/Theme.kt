@@ -168,40 +168,27 @@ private fun pebbleShapes(): androidx.compose.material3.Shapes = remember {
 }
 
 private val BitChordTypography = Typography(
-    displayLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 34.sp, letterSpacing = (-0.9).sp, lineHeight = 38.sp),
-    displayMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 30.sp, letterSpacing = (-0.7).sp, lineHeight = 34.sp),
-    displaySmall = TextStyle(fontWeight = FontWeight.W700, fontSize = 26.sp, letterSpacing = (-0.5).sp, lineHeight = 30.sp),
-    headlineLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 28.sp, letterSpacing = (-0.6).sp, lineHeight = 32.sp),
-    headlineMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 20.sp, letterSpacing = (-0.3).sp, lineHeight = 25.sp),
-    headlineSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 18.sp, letterSpacing = (-0.2).sp, lineHeight = 23.sp),
-    titleLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 18.sp, letterSpacing = (-0.2).sp, lineHeight = 23.sp),
-    titleMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 16.sp, letterSpacing = (-0.1).sp, lineHeight = 21.sp),
-    titleSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 14.sp, letterSpacing = 0.sp, lineHeight = 19.sp),
-    bodyLarge = TextStyle(fontWeight = FontWeight.W400, fontSize = 15.sp, letterSpacing = 0.sp, lineHeight = 21.sp),
-    bodyMedium = TextStyle(fontWeight = FontWeight.W400, fontSize = 14.sp, letterSpacing = 0.sp, lineHeight = 19.sp),
-    bodySmall = TextStyle(fontWeight = FontWeight.W400, fontSize = 13.sp, letterSpacing = 0.sp, lineHeight = 18.sp),
-    labelLarge = TextStyle(fontWeight = FontWeight.W600, fontSize = 14.sp, letterSpacing = 0.sp, lineHeight = 18.sp),
-    labelMedium = TextStyle(fontWeight = FontWeight.W600, fontSize = 13.sp, letterSpacing = 0.1.sp, lineHeight = 17.sp),
-    labelSmall = TextStyle(fontWeight = FontWeight.W600, fontSize = 12.sp, letterSpacing = 0.2.sp, lineHeight = 16.sp),
-).withFamily(SFProDisplay)
-
-/** Applies [family] to every style in the scale, so nothing is left on Roboto. */
-private fun Typography.withFamily(family: FontFamily) = Typography(
-    displayLarge = displayLarge.copy(fontFamily = family),
-    displayMedium = displayMedium.copy(fontFamily = family),
-    displaySmall = displaySmall.copy(fontFamily = family),
-    headlineLarge = headlineLarge.copy(fontFamily = family),
-    headlineMedium = headlineMedium.copy(fontFamily = family),
-    headlineSmall = headlineSmall.copy(fontFamily = family),
-    titleLarge = titleLarge.copy(fontFamily = family),
-    titleMedium = titleMedium.copy(fontFamily = family),
-    titleSmall = titleSmall.copy(fontFamily = family),
-    bodyLarge = bodyLarge.copy(fontFamily = family),
-    bodyMedium = bodyMedium.copy(fontFamily = family),
-    bodySmall = bodySmall.copy(fontFamily = family),
-    labelLarge = labelLarge.copy(fontFamily = family),
-    labelMedium = labelMedium.copy(fontFamily = family),
-    labelSmall = labelSmall.copy(fontFamily = family),
+    // PebbleTube's scale, ported whole.
+    //
+    // This app's headings were smaller — displayLarge 34 against 40, headlineMedium 20
+    // against 24 — so every page title sat a step down from the same title in the app this
+    // was modelled on. The weights and tracking came across with the sizes, because they
+    // are what makes two screens built months apart look like one app.
+    displayLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 40.sp, letterSpacing = (-1.2).sp, lineHeight = 44.sp),
+    displayMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 32.sp, letterSpacing = (-0.7).sp, lineHeight = 36.sp),
+    displaySmall = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, letterSpacing = (-0.6).sp, lineHeight = 32.sp),
+    headlineLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 28.sp, letterSpacing = (-0.6).sp, lineHeight = 32.sp),
+    headlineMedium = TextStyle(fontWeight = FontWeight.Bold, fontSize = 24.sp, letterSpacing = (-0.4).sp, lineHeight = 28.sp),
+    headlineSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, letterSpacing = (-0.2).sp, lineHeight = 25.sp),
+    titleLarge = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 20.sp, letterSpacing = (-0.2).sp, lineHeight = 25.sp),
+    titleMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 16.sp, letterSpacing = (-0.1).sp, lineHeight = 20.sp),
+    titleSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 15.sp, letterSpacing = 0.1.sp, lineHeight = 19.sp),
+    bodyLarge = TextStyle(fontWeight = FontWeight.Normal, fontSize = 16.sp, letterSpacing = 0.sp, lineHeight = 21.sp),
+    bodyMedium = TextStyle(fontWeight = FontWeight.Normal, fontSize = 14.sp, letterSpacing = 0.sp, lineHeight = 19.sp),
+    bodySmall = TextStyle(fontWeight = FontWeight.Normal, fontSize = 13.sp, letterSpacing = 0.sp, lineHeight = 18.sp),
+    labelLarge = TextStyle(fontWeight = FontWeight.Bold, fontSize = 14.sp, letterSpacing = 0.sp, lineHeight = 18.sp),
+    labelMedium = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 13.sp, letterSpacing = 0.2.sp, lineHeight = 17.sp),
+    labelSmall = TextStyle(fontWeight = FontWeight.SemiBold, fontSize = 11.sp, letterSpacing = 0.1.sp, lineHeight = 14.sp),
 )
 
 /**
