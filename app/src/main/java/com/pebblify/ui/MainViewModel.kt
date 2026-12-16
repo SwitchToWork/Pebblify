@@ -2306,7 +2306,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // Wrapped because it is the one new thing that runs on every app open, and a row
         // that cannot be built must not be able to stop the app from starting. If this is
         // what was closing the app, the app now opens and the row is simply absent.
-        runCatching { startTopPicks() }
+        // BISECT: off until the startup crash is found. See the note in HomeScreen.
+        // runCatching { startTopPicks() }
         if (_signedIn.value) {
             loadLibrary()
             loadAccount()

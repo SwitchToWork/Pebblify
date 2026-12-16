@@ -230,7 +230,8 @@ fun HomeScreen(
 ) {
     val recentsViewType by AppUi.host.homeRecentsViewType.collectAsStateWithLifecycle()
     // Read here, not inside the shelf list: that scope is not composable.
-    val homeLayout by AppUi.host.homeLayout.collectAsStateWithLifecycle()
+    // BISECT: the host read is off until the startup crash is found.
+    val homeLayout = com.pebblify.data.model.HomeLayout.Default
 
     PullToRefresh(
         refreshing = refreshing,
