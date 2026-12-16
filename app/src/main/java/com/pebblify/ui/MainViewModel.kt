@@ -2302,7 +2302,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // network page and its artwork lookups on the wire before the home
         // feed had landed — for a page the listener might never open.
         // Top Picks needs no account: it is built from this listener's own plays.
-        startTopPicks()
+        //
+        // Wrapped because it is the one new thing that runs on every app open, and a row
+        // that cannot be built must not be able to stop the app from starting. If this is
+        // what was closing the app, the app now opens and the row is simply absent.
+        runCatching { startTopPicks() }
         if (_signedIn.value) {
             loadLibrary()
             loadAccount()
@@ -2779,7 +2783,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // The bar already carries six, and a seventh changes its layout on a narrow
         // screen — a cost paid on every tab to reach one feed. Mixes is a grid of cards
         // and belongs beside moods and genres, which is where it sits in the source too.
-        loadMixes()
+        runCatching { loadMixes() }
     }
 
     /** Loads the podcast feed, once; later failures wait for the page's Retry. */
