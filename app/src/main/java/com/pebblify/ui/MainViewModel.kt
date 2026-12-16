@@ -2773,6 +2773,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         exploreRequested = true
         _explore.value = UiState.Loading
         viewModelScope.launch { fetchExplore() }
+        // Mixes live on Explore rather than in a seventh tab.
+        //
+        // The bar already carries six, and a seventh changes its layout on a narrow
+        // screen — a cost paid on every tab to reach one feed. Mixes is a grid of cards
+        // and belongs beside moods and genres, which is where it sits in the source too.
+        loadMixes()
     }
 
     /** Loads the podcast feed, once; later failures wait for the page's Retry. */
