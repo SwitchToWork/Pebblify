@@ -2300,6 +2300,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         // same mood/genre page) is first shown. Loading it here put a second
         // network page and its artwork lookups on the wire before the home
         // feed had landed — for a page the listener might never open.
+        // Top Picks needs no account: it is built from this listener's own plays.
+        startTopPicks()
         if (_signedIn.value) {
             loadLibrary()
             loadAccount()
@@ -2463,6 +2465,29 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             if (identity == listenerKey()) {
                 _topPicks.value = built?.picks
                 _topPicksLoading.value = false
+                // Drawn through the shelf renderer Home already has, rather than a
+                // second one of its own: a pick is a card with a title, a subtitle and
+                // an image, which is exactly a ShelfItem.
+                val picks = built?.picks.orEmpty()
+                if (picks.isNotEmpty()) {
+                    publishHomeShelves(
+                        listOf(
+                            HomeShelf(
+                                title = "Top Picks for You",
+                                items = picks.map { pick ->
+                                    ShelfItem(
+                                        title = pick.title,
+                                        subtitle = pick.subtitle,
+                                        thumbnailUrl = pick.images.firstOrNull(),
+                                        videoId = pick.watch?.videoId,
+                                        browseId = pick.browseId,
+                                    )
+                                },
+                            ),
+                        ),
+                        prepend = true,
+                    )
+                }
             }
             if (built != null) {
                 topPicksSlotShown = slot
@@ -2513,6 +2538,12 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun topPicksSlot(now: java.time.LocalDateTime = java.time.LocalDateTime.now()): String =
         "${now.toLocalDate()}T%02d".format(now.hour)
+
+    /** Home's Top Picks row: built once, then kept for the hour. */
+    private fun startTopPicks() {
+        if (topPicksJob?.isActive == true) return
+        loadTopPicks(rebuild = false)
+    }
 
     private fun refreshHomeRecents() {
         // Local plays, with no account at all.
