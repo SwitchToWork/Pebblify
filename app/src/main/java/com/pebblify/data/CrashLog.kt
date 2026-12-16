@@ -62,6 +62,16 @@ object CrashLog {
         val previous = Thread.getDefaultUncaughtExceptionHandler()
         Thread.setDefaultUncaughtExceptionHandler { thread, error ->
             runCatching { write(application, thread, error) }
+            // And in the shade, with a Copy button — the shortest path from a crash to
+            // something that can be pasted back.
+            runCatching {
+                val text = buildString {
+                    val trace = java.io.StringWriter()
+                    error.printStackTrace(java.io.PrintWriter(trace))
+                    append(error.toString()).append('\n').append(trace.toString())
+                }
+                CrashNotification.show(application, text)
+            }
             // The system's own handler, kept for the reason the class note gives.
             previous?.uncaughtException(thread, error)
         }

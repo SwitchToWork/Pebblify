@@ -951,6 +951,14 @@
                     <category android:name="android.intent.category.LAUNCHER" />
                 </intent-filter>
             </activity-alias>
+    
+        <receiver
+            android:name=".data.CrashCopyReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.pebblify.CRASH_COPY" />
+            </intent-filter>
+        </receiver>
     </application>
 
 </manifest>
