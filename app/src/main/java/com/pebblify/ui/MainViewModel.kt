@@ -2448,7 +2448,20 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val identity = listenerKey()
         val file = java.io.File(getApplication<Application>().filesDir, TOP_PICKS_FILE)
         val slot = topPicksSlot()
-        topPicksJob = viewModelScope.launch {
+        // Launched on a scope that cannot kill the app.
+        //
+        // A try around the body was not enough: the throw still reached the process,
+        // because a coroutine's failure goes to its scope's handler, and viewModelScope's
+        // handler is the uncaught one. This scope has its own handler, which absorbs
+        // anything the body or anything it launches throws.
+        val safeScope = kotlinx.coroutines.CoroutineScope(
+            kotlinx.coroutines.SupervisorJob() +
+                kotlinx.coroutines.Dispatchers.Main +
+                kotlinx.coroutines.CoroutineExceptionHandler { _, _ ->
+                    _topPicksLoading.value = false
+                },
+        )
+        topPicksJob = safeScope.launch {
             // The body is wrapped, not the launch.
             //
             // runCatching around `viewModelScope.launch { … }` catches nothing: the launch
