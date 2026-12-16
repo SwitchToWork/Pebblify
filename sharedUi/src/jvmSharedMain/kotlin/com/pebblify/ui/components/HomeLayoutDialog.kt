@@ -43,7 +43,7 @@ import com.pebblify.ui.pebble.pebble
  * without anyone having to have switched it on.
  */
 @Composable
-internal fun HomeLayoutDialog(
+fun HomeLayoutDialog(
     current: HomeLayout,
     onDismiss: () -> Unit,
     onApply: (HomeLayout) -> Unit,
