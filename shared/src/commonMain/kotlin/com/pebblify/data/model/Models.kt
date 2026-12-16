@@ -519,6 +519,24 @@ data class AccountChannel(
     val key: String get() = pageId ?: dataSyncId ?: name
 }
 
+/**
+ * How a shelf's cards are shaped — the web player's `ShelfLayout`, by the same rules.
+ *
+ * Ported from the app this one was modelled on. A row that draws the wrong shape is not a
+ * small matter: a video shelf drawn as square cards crops every thumbnail, and a cards
+ * shelf drawn widescreen leaves gaps between them.
+ */
+enum class ShelfLayout {
+    /** Square cards in one scrolling row. */
+    CARDS,
+
+    /** Track rows, four to a column — Quick picks, Listen again, Recents. */
+    LIST,
+
+    /** Widescreen cards for music videos. */
+    VIDEO,
+}
+
 data class HomeShelf(
     val title: String,
     val items: List<ShelfItem>,
@@ -526,6 +544,8 @@ data class HomeShelf(
     val subtitle: String = "",
     val moreBrowseId: String? = null,
     val moreParams: String? = null,
+    /** Which shape this row's cards take. Square unless the shelf says otherwise. */
+    val layout: ShelfLayout = ShelfLayout.CARDS,
 )
 
 /**
