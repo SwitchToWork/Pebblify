@@ -35,6 +35,9 @@ Thumbs.db
 keystore.properties
 *.jks
 *.keystore
+# The committed signing identity — see keystore.properties.
+!pebble-release.p12
+!keystore.properties
 
 # Project scratch / debug artifacts
 .shots/
