@@ -54,6 +54,7 @@ import com.pebblify.ui.components.PAGE_GUTTER
 import com.pebblify.ui.components.PullToRefresh
 import com.pebblify.ui.components.ShimmerBox
 import com.pebblify.ui.components.feedSkeleton
+import com.pebblify.ui.pebble.pebble
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -69,6 +70,8 @@ fun ExploreScreen(
     modifier: Modifier = Modifier,
     /** The big "Explore" heading; the desktop's pages carry none. */
     showTitle: Boolean = true,
+    /** The Mixes page's cards, drawn above the moods when there are any. */
+    mixes: UiState<List<com.pebblify.data.model.KeyedMix>> = UiState.Success(emptyList()),
 ) {
     PullToRefresh(
         refreshing = refreshing,
@@ -106,6 +109,46 @@ fun ExploreScreen(
                         MessageState(state.message, actionLabel = stringResource(Res.string.retry), onAction = onRetry)
                     }
                     is UiState.Success -> {
+                        // The Mixes first, when there are any.
+                        //
+                        // Signed out there are none — the page behind them needs a
+                        // session — so the section simply does not appear and Explore
+                        // looks exactly as it did before.
+                        val mixes = (mixes as? UiState.Success)?.data.orEmpty()
+                        if (mixes.isNotEmpty()) {
+                            item(key = "mixes-heading") {
+                                Text(
+                                    "Mixes",
+                                    style = PebbleType.title,
+                                    color = pebble.ink,
+                                    modifier = Modifier.padding(
+                                        start = PebbleDim.gutter,
+                                        top = 6.dp,
+                                        bottom = 10.dp,
+                                    ),
+                                )
+                            }
+                            // A Mix is drawn by the mood tile, which is the same
+                            // button: a cover, a name and the browse that opens it.
+                            val tiles = mixes.map { mix ->
+                                com.pebblify.data.model.MoodGenre(
+                                    title = mix.item.title,
+                                    browseId = mix.item.browseId.orEmpty(),
+                                    params = null,
+                                    thumbnailUrl = mix.item.thumbnailUrl,
+                                )
+                            }
+                            items(
+                                tiles.chunked(columns),
+                                key = { row -> "mix:" + row.first().browseId },
+                            ) { row ->
+                                MoodGenreRow(
+                                    row = row,
+                                    columns = columns,
+                                    onCategoryClick = onCategoryClick,
+                                )
+                            }
+                        }
                         // Moods and genres read as one grid; the server's
                         // grouping only decides the order.
                         val rows = state.data.flatMap(MoodGenreSection::items)
