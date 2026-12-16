@@ -2398,6 +2398,122 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * doesn't vanish because a track started playing — and the whole feed
      * isn't fetched and parsed again to move one shelf.
      */
+    // ── Top Picks ────────────────────────────────────────────────
+    //
+    // BitChord's row, ported: seven kinds of pick, built hourly from the listener's own
+    // listening stats, with the affinity and recent lists carried from the previous
+    // build so taste is reinforced and familiar names rotate behind fresher ones.
+    private var topPicksJob: kotlinx.coroutines.Job? = null
+
+    private val _topPicks = MutableStateFlow<List<com.pebblify.data.model.TopPick>?>(null)
+    val topPicks: StateFlow<List<com.pebblify.data.model.TopPick>?> = _topPicks.asStateFlow()
+
+    private val _topPicksLoading = MutableStateFlow(false)
+    val topPicksLoading: StateFlow<Boolean> = _topPicksLoading.asStateFlow()
+
+    /** What this listener actually listens to, which is the only input Top Picks needs. */
+    private suspend fun localTaste(): com.pebblify.data.TopPicks.LocalTaste {
+        val month = runCatching {
+            com.pebblify.data.stats.ListeningStats.summary(
+                com.pebblify.data.stats.ReplayPeriod.THIS_MONTH,
+            )
+        }.getOrNull() ?: return com.pebblify.data.TopPicks.LocalTaste()
+        return com.pebblify.data.TopPicks.LocalTaste(
+            artists = month.artists.take(10).map {
+                com.pebblify.data.model.ArtistRef(name = it.title, browseId = it.browseId)
+            },
+            songs = month.songs.take(5).map { it.song },
+            genres = month.genres.take(3).map { it.title },
+            artistPlays = month.artists.mapNotNull { entry ->
+                entry.browseId?.let { it to entry.plays }
+            }.toMap(),
+        )
+    }
+
+    /**
+     * Builds the row, or keeps the one already built if it is from this hour.
+     *
+     * The file is the cache: a build that survives a restart is the difference between a
+     * row that appears at once and one that arrives a second late every launch.
+     */
+    fun loadTopPicks(rebuild: Boolean = false) {
+        if (topPicksJob?.isActive == true) return
+        val identity = listenerKey()
+        val file = java.io.File(getApplication<Application>().filesDir, TOP_PICKS_FILE)
+        val slot = topPicksSlot()
+        topPicksJob = viewModelScope.launch {
+            _topPicksLoading.value = true
+            val stored = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull()
+                    ?.let { com.pebblify.data.TopPicks.decode(it) }
+            }?.takeIf { it.listener == identity && it.picks.isNotEmpty() }
+            if (stored != null) {
+                _topPicks.value = stored.picks
+                topPicksSlotShown = stored.day
+            } else if (!rebuild) {
+                _topPicks.value = null
+            }
+            if (!rebuild && stored?.day == slot) {
+                _topPicksLoading.value = false
+                return@launch
+            }
+            val built = runCatching {
+                buildTopPicks(stored)
+            }.getOrNull()
+            if (identity == listenerKey()) {
+                _topPicks.value = built?.picks
+                _topPicksLoading.value = false
+            }
+            if (built != null) {
+                topPicksSlotShown = slot
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    runCatching {
+                        file.writeText(
+                            com.pebblify.data.TopPicks.encode(
+                                com.pebblify.data.TopPicks.Stored(
+                                    listener = identity,
+                                    day = slot,
+                                    picks = built.picks,
+                                    photos = emptyMap(),
+                                    affinity = built.affinity,
+                                    recent = built.recent,
+                                ),
+                            ),
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private suspend fun buildTopPicks(
+        stored: com.pebblify.data.TopPicks.Stored?,
+    ): com.pebblify.data.TopPicks.Build? {
+        val shelves = withTimeoutOrNull(8_000L) { _home.first { it !is UiState.Loading } }
+            .let { (it as? UiState.Success)?.data.orEmpty() }
+        return runCatching {
+            com.pebblify.data.TopPicks.build(
+                homeShelves = shelves,
+                local = localTaste(),
+                affinity = stored?.affinity ?: emptyMap(),
+                recent = stored?.recent ?: emptyList(),
+            )
+        }.getOrNull()
+    }
+
+    /** The hour the row on screen was built in, e.g. `2026-10-21T15`. */
+    private var topPicksSlotShown: String? = null
+
+    /** Rebuilds the row when the clock has crossed into a new hour. */
+    fun refreshTopPicksIfStale() {
+        if (topPicksJob?.isActive == true) return
+        if (topPicksSlotShown == null || topPicksSlotShown == topPicksSlot()) return
+        loadTopPicks(rebuild = false)
+    }
+
+    private fun topPicksSlot(now: java.time.LocalDateTime = java.time.LocalDateTime.now()): String =
+        "${now.toLocalDate()}T%02d".format(now.hour)
+
     private fun refreshHomeRecents() {
         // Local plays, with no account at all.
         //
@@ -5928,3 +6044,6 @@ internal data class LyricsLookupKey(
     val order: List<LyricsSource>,
     val prioritizeSyllableSync: Boolean,
 )
+
+/** Where the row built in the last hour is kept, so a restart does not rebuild it. */
+private const val TOP_PICKS_FILE = "top_picks.json"
