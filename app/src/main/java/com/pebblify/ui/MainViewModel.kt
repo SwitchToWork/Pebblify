@@ -2392,9 +2392,13 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Call when the home tab becomes visible. */
     fun onHomeShown() {
-        if (!homeStale) return
         homeStale = false
-        // A first load already in flight will pick the new play up by itself.
+        // Always, not only when something changed.
+        //
+        // This returned early unless a play had happened since the page was last shown, so
+        // on a cold open the local rows were never built at all — the listener opened Home
+        // and saw YouTube's shelves, with their own history sitting unread on the device.
+        // The read is a list already in memory; there is nothing to save by skipping it.
         if (_home.value is UiState.Success) refreshHomeRecents()
     }
 
