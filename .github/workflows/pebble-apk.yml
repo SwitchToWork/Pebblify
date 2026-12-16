@@ -26,7 +26,7 @@ on:
   # pebblify only — see the note on main. Mirroring a change onto both branches
   # used to produce two APKs of the same code.
   push:
-    branches: ["pebblify"]
+    branches: ["pebblify", "bitchord-features"]
     paths:
       - "app/**"
       - "shared/**"
