@@ -2604,6 +2604,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         loadTopPicks(rebuild = false)
     }
 
+    /**
+     * The rows this app builds for Home itself, kept so a fetch cannot drop them.
+     *
+     * The core feed is applied with `_homeRaw.value = outcome.shelves`, a wholesale
+     * replace — so anything published before it landed was thrown away, and the listener
+     * saw YouTube's shelves and none of their own. These are re-applied after every
+     * replace.
+     */
+    private var localHomeShelves: List<HomeShelf> = emptyList()
+
     private fun refreshHomeRecents() {
         // Local plays, with no account at all.
         //
@@ -2629,7 +2639,8 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             )
             // The same publisher the fetched shelf goes through, so it lands in the
             // same place at the head of the page.
-            publishHomeShelves(listOf(shelf), prepend = true)
+            localHomeShelves = listOf(shelf)
+            publishHomeShelves(localHomeShelves, prepend = true)
             // And the mix, from the app's own engine.
             //
             // This is not a new recommendation engine and not a copy of one: FlowEngine
@@ -2639,23 +2650,19 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             viewModelScope.launch {
                 val mix = runCatching { buildFlowQueue(limit = 20) }.getOrNull().orEmpty()
                 if (mix.isEmpty()) return@launch
-                publishHomeShelves(
-                    listOf(
-                        HomeShelf(
-                            title = "Made for you",
-                            items = mix.map { song ->
-                                ShelfItem(
-                                    title = song.title,
-                                    subtitle = song.artist,
-                                    thumbnailUrl = song.thumbnailUrl,
-                                    videoId = song.videoId,
-                                    browseId = null,
-                                )
-                            },
-                        ),
-                    ),
-                    prepend = false,
+                localHomeShelves = localHomeShelves + HomeShelf(
+                    title = "Made for you",
+                    items = mix.map { song ->
+                        ShelfItem(
+                            title = song.title,
+                            subtitle = song.artist,
+                            thumbnailUrl = song.thumbnailUrl,
+                            videoId = song.videoId,
+                            browseId = null,
+                        )
+                    },
                 )
+                publishHomeShelves(listOf(localHomeShelves.last()), prepend = false)
             }
             return
         }
@@ -3342,6 +3349,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         homeSeenTitles.clear()
         _homeHeader.value = outcome.header
         _homeRaw.value = outcome.shelves
+        // The listener's own rows, back on top of the feed that just replaced them.
+        if (localHomeShelves.isNotEmpty()) {
+            publishHomeShelves(localHomeShelves, prepend = true)
+        }
         homeCachedRaw = null
         _homeShowingCached.value = false
         publishHome()
