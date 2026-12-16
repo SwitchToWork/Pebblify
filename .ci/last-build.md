@@ -1,6 +1,6 @@
 # Last build
 
-Run 391 · commit 83db3d2 · status **failure**
+Run 392 · commit ccdef5b · status **failure**
 
 ## Errors
 
@@ -58,15 +58,6 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3567:27 'when' expression must be exhaustive. Add the 'MIXES' branch or an 'else' branch.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2545:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2545:57 Unresolved reference 'first'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2545:65 Unresolved reference 'it'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2546:14 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2546:14 Cannot infer type for type parameter 'R'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2546:18 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2546:28 One type argument expected. Use 'UiState.Success<*>' if you do not intend to pass type arguments.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/MainViewModel.kt:2546:46 Unresolved reference 'data'.
 e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/ui/screens/SettingsAppearance.kt:126:40 Cannot access 'fun HomeLayoutDialog(current: HomeLayout, onDismiss: () -> Unit, onApply: (HomeLayout) -> Unit): Unit': it is internal in file.
 ```
 
