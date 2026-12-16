@@ -497,6 +497,22 @@ class MainActivity : AppCompatActivity() {
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
         setContent {
+            // The last crash, if there was one, on screen and copyable.
+            //
+            // Read once at start: the file is cleared as soon as it is shown, so a report
+            // is sent once rather than blocking every launch.
+            var crashReport by remember { mutableStateOf(com.pebblify.data.CrashLog.read(this@MainActivity)) }
+            if (crashReport != null) {
+                com.pebblify.ui.components.CrashReportSheet(
+                    report = crashReport.orEmpty(),
+                    onDismiss = {
+                        crashReport = null
+                        runCatching {
+                            com.pebblify.data.CrashLog.file(this@MainActivity).delete()
+                        }
+                    },
+                )
+            }
             val theme by AppSettings.themeMode.collectAsStateWithLifecycle()
             val highPerformance by AppSettings.highPerformanceMode.collectAsStateWithLifecycle()
             val liquidGlassEnabled by AppSettings.liquidGlass.collectAsStateWithLifecycle()
