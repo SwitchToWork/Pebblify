@@ -28,7 +28,7 @@ import java.util.Locale
  */
 object CrashLog {
 
-    const val FILE_NAME = "crash.txt"
+    const val FILE_NAME = "pebblify-crash.txt"
 
     /**
      * How much of the file is kept.
@@ -76,15 +76,37 @@ object CrashLog {
             append(trace.toString())
             append('\n')
         }
-        // Also to the app's external folder, which a file manager can open.
+        // Into Downloads, where it can be found without hunting through Android/data.
         //
-        // The internal copy needs adb or a rooted phone to reach, so a crash on a phone
-        // with no PC was unreadable — which is exactly the position this was reported
-        // from. Android/data/<package>/files is reachable by any file manager.
+        // MediaStore is the only way to write there on Android 10 and later without a
+        // permission prompt, and a crash handler cannot prompt. Below 10 there is no
+        // MediaStore.Downloads, so the app's own external folder is used instead — still
+        // reachable by a file manager, just a folder deeper.
         runCatching {
-            context.getExternalFilesDir(null)?.let { dir ->
-                dir.mkdirs()
-                java.io.File(dir, FILE_NAME).writeText(report)
+            if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.Q) {
+                val values = android.content.ContentValues().apply {
+                    put(android.provider.MediaStore.MediaColumns.DISPLAY_NAME, FILE_NAME)
+                    put(android.provider.MediaStore.MediaColumns.MIME_TYPE, "text/plain")
+                    put(
+                        android.provider.MediaStore.MediaColumns.RELATIVE_PATH,
+                        android.os.Environment.DIRECTORY_DOWNLOADS,
+                    )
+                }
+                val uri = context.contentResolver.insert(
+                    android.provider.MediaStore.Downloads.EXTERNAL_CONTENT_URI,
+                    values,
+                )
+                uri?.let {
+                    context.contentResolver.openOutputStream(it)?.use { out ->
+                        out.write(report.toByteArray())
+                    }
+                }
+            } else {
+                @Suppress("DEPRECATION")
+                val dir = android.os.Environment
+                    .getExternalStoragePublicDirectory(android.os.Environment.DIRECTORY_DOWNLOADS)
+                dir?.mkdirs()
+                dir?.let { java.io.File(it, FILE_NAME).writeText(report) }
             }
         }
         val target = file(context)
