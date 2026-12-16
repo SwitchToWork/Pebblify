@@ -1501,6 +1501,31 @@ object InnertubeParser {
             )
         }
 
+    /**
+     * Every two-row card on a page, in order, with nothing grouped into shelves.
+     *
+     * The deep walk BitChord uses for the Mixes feed: that page is a stack of carousels
+     * and the feed wants their items flat, so it is one pass over the sections rather than
+     * a shelf model built and thrown away.
+     */
+    fun parseTwoRowItemsDeep(page: JsonObject?): List<ShelfItem> {
+        val out = mutableListOf<ShelfItem>()
+        fun walk(node: JsonObject?) {
+            if (node == null) return
+            node.o("musicTwoRowItemRenderer")?.let { item ->
+                parseTwoRowItem(item)?.let { out += it }
+            }
+            node.a("contents").orEmpty().forEach { walk(it) }
+            node.a("tabs").orEmpty().forEach { tab ->
+                walk(tab.o("tabRenderer").o("content"))
+            }
+            walk(node.o("sectionListRenderer"))
+            node.a("shelfRenderer").orEmpty().forEach { walk(it) }
+        }
+        walk(page)
+        return out
+    }
+
     private fun parseTwoRowItem(renderer: JsonObject?): ShelfItem? {
         if (renderer == null) return null
         val title = renderer.o("title").runs()
