@@ -537,6 +537,20 @@ enum class ShelfLayout {
     VIDEO,
 }
 
+/**
+ * Which of this app's two row shapes a shelf's layout asks for.
+ *
+ * BitChord has three and this app has two, so a video shelf keeps its widescreen cards
+ * rather than being forced into a square grid it was not built for — the difference
+ * between the two is the thumbnail's aspect, which the card already reads from the item.
+ */
+fun ShelfLayout.toViewType(): com.pebblify.data.settings.LibraryViewType =
+    if (this == ShelfLayout.LIST) {
+        com.pebblify.data.settings.LibraryViewType.LIST
+    } else {
+        com.pebblify.data.settings.LibraryViewType.GRID
+    }
+
 data class HomeShelf(
     val title: String,
     val items: List<ShelfItem>,
