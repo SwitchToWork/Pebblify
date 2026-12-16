@@ -869,7 +869,17 @@ object AppSettings {
      * The switch is there for the listener who never wanted podcasts and
      * would rather not have the app carry them at all.
      */
-    val podcastsEnabled = MutableStateFlow(true)
+    /**
+     * Whether the Podcasts and Radio tabs exist at all.
+     *
+     * Off. Both were asked for to be removed — the tabs, not just the settings behind
+     * them — and this flag already did that work: with it off, neither appears in the
+     * bar, and a tab left selected from an older build is bounced to Home on the next
+     * launch. Turning the flag off is the removal; deleting the two constants would mean
+     * renumbering the four tabs after them, and a stored tab index that no longer means
+     * what it did is a worse bug than a dead constant.
+     */
+    val podcastsEnabled = MutableStateFlow(false)
 
     /**
      * How strong the [liquidGlass] material is,
@@ -1924,7 +1934,12 @@ object AppSettings {
         reduceDynamicBlur.value = prefs.getBoolean(KEY_REDUCE_BLUR, lowEndDevice)
         liquidGlass.value = prefs.getBoolean(KEY_LIQUID_GLASS, false)
         foldingNavBar.value = prefs.getBoolean(KEY_FOLDING_NAV_BAR, true)
-        podcastsEnabled.value = prefs.getBoolean(KEY_PODCASTS_ENABLED, true)
+        // Always off, whatever an older build stored.
+        //
+        // The two tabs were asked for to be removed, so a stored true from before that
+        // would have brought them back on the next launch — which is exactly the kind of
+        // setting that silently survives the feature it belongs to.
+        podcastsEnabled.value = false
         liquidGlassIntensity.value = prefs.getFloat(KEY_LIQUID_GLASS_INTENSITY, 1f)
             .coerceIn(MIN_LIQUID_GLASS_INTENSITY, MAX_LIQUID_GLASS_INTENSITY)
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
