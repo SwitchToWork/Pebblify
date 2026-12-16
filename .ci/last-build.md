@@ -1,68 +1,139 @@
 # Last build
 
-Run 381 · commit 852cb62 · status **success**
-
-Gradle took 11m 0s.
+Run 385 · commit f2cc203 · status **failure**
 
 ## Errors
 
 ```
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-kotlinx-json-jvm/3.5.2/4b7181c709337dcbdda1106f0227a599944e6559/ktor-serialization-kotlinx-json-jvm-3.5.2.jar!/META-INF/ktor-serialization-kotlinx-json.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/8.11.1/transforms/cf062d54421ed0a3dec111e832eb965b/transformed/innertubex-android-v0.7.0/jars/classes.jar!/META-INF/com.github.MetrolistGroup_innertubex.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-okhttp-jvm/3.5.2/f1e6da982f67aa909001c53b61d46ad02ef91ec9/ktor-client-okhttp-jvm-3.5.2.jar!/META-INF/ktor-client-okhttp.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-websockets-jvm/3.5.2/97ce2ea2da8b321a598d1bdf3eb5561e41b4e860/ktor-client-websockets-jvm-3.5.2.jar!/META-INF/ktor-client-websockets.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-content-negotiation-jvm/3.5.2/f30c44701a3d4d392a33a41293c2b1c29cfa5d0/ktor-client-content-negotiation-jvm-3.5.2.jar!/META-INF/ktor-client-content-negotiation.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-core-jvm/3.5.2/d6525cc26aa12e341b14a37dea698fcb4eca54cb/ktor-client-core-jvm-3.5.2.jar!/META-INF/ktor-client-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-http-cio-jvm/3.5.2/4d8f22cce83a2c865e0d3e64d4abfd4ea13a8e6c/ktor-http-cio-jvm-3.5.2.jar!/META-INF/ktor-http-cio.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-websocket-serialization-jvm/3.5.2/d391929e7082af2e6f0cddcf7df4b8f934b0a297/ktor-websocket-serialization-jvm-3.5.2.jar!/META-INF/ktor-websocket-serialization.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-kotlinx-jvm/3.5.2/10c0b34ab34b3eef9d81a5632a0f9bbf9eb54bc9/ktor-serialization-kotlinx-jvm-3.5.2.jar!/META-INF/ktor-serialization-kotlinx.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-jvm/3.5.2/beed828bb6d5388782ee3d7ab9e17f19888a60a9/ktor-serialization-jvm-3.5.2.jar!/META-INF/ktor-serialization.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-websockets-jvm/3.5.2/9906c60d014018f83dd0f4f6eff306956dc1fe09/ktor-websockets-jvm-3.5.2.jar!/META-INF/ktor-websockets.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-http-jvm/3.5.2/d28bf8120efdc33354d91d99c0842187759e3c70/ktor-http-jvm-3.5.2.jar!/META-INF/ktor-http.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/645ed54ca9128fc217b30b3686a083141ebe635c/kotlinx-serialization-json-io-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-json-io.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-events-jvm/3.5.2/5e64959ec6f91dff8ea281cfa102ae73bce000f7/ktor-events-jvm-3.5.2.jar!/META-INF/ktor-events.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-sse-jvm/3.5.2/84a9273210b25e32403252149f7bcd16b7ab9fbb/ktor-sse-jvm-3.5.2.jar!/META-INF/ktor-sse.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-network-jvm/3.5.2/1d4a6deadcc3a30de665ea26f98eea3fc52750bb/ktor-network-jvm-3.5.2.jar!/META-INF/ktor-network.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-utils-jvm/3.5.2/dc58dadecf1646d013ba0dda5dffab0b71a3fefd/ktor-utils-jvm-3.5.2.jar!/META-INF/ktor-utils.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm/1.11.0/c1905c9bf7452b045d5af9248835abe64ddad6bf/kotlinx-serialization-core-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm/1.11.0/e7e045e99e56f07599bb9ccb708c2190e2af0606/kotlinx-serialization-json-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-json.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-io-jvm/3.5.2/b27620278e10b206310a22b9303c5274f239872d/ktor-io-jvm-3.5.2.jar!/META-INF/ktor-io.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-io-core-jvm/0.9.1/8c926478f17f8109e01e68adee93795c68dcad3c/kotlinx-io-core-jvm-0.9.1.jar!/META-INF/kotlinx-io-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-io-bytestring-jvm/0.9.1/7a28d93fce9fc8b663a6fe19cb2ae14a6ade7e8a/kotlinx-io-bytestring-jvm-0.9.1.jar!/META-INF/kotlinx-io-bytestring.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk8.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/shared/build/tmp/kotlin-classes/release/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/8.11.1/transforms/3be974fe0354d169714a07aabda8d319/transformed/out/jars/classes.jar!/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-okhttp-jvm/3.5.2/f1e6da982f67aa909001c53b61d46ad02ef91ec9/ktor-client-okhttp-jvm-3.5.2.jar!/META-INF/ktor-client-okhttp.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-websockets-jvm/3.5.2/97ce2ea2da8b321a598d1bdf3eb5561e41b4e860/ktor-client-websockets-jvm-3.5.2.jar!/META-INF/ktor-client-websockets.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-content-negotiation-jvm/3.5.2/f30c44701a3d4d392a33a41293c2b1c29cfa5d0/ktor-client-content-negotiation-jvm-3.5.2.jar!/META-INF/ktor-client-content-negotiation.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/8.11.1/transforms/cf062d54421ed0a3dec111e832eb965b/transformed/innertubex-android-v0.7.0/jars/classes.jar!/META-INF/com.github.MetrolistGroup_innertubex.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-core-jvm/3.5.2/d6525cc26aa12e341b14a37dea698fcb4eca54cb/ktor-client-core-jvm-3.5.2.jar!/META-INF/ktor-client-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-kotlinx-json-jvm/3.5.2/4b7181c709337dcbdda1106f0227a599944e6559/ktor-serialization-kotlinx-json-jvm-3.5.2.jar!/META-INF/ktor-serialization-kotlinx-json.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-http-cio-jvm/3.5.2/4d8f22cce83a2c865e0d3e64d4abfd4ea13a8e6c/ktor-http-cio-jvm-3.5.2.jar!/META-INF/ktor-http-cio.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-websocket-serialization-jvm/3.5.2/d391929e7082af2e6f0cddcf7df4b8f934b0a297/ktor-websocket-serialization-jvm-3.5.2.jar!/META-INF/ktor-websocket-serialization.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-kotlinx-jvm/3.5.2/10c0b34ab34b3eef9d81a5632a0f9bbf9eb54bc9/ktor-serialization-kotlinx-jvm-3.5.2.jar!/META-INF/ktor-serialization-kotlinx.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-serialization-jvm/3.5.2/beed828bb6d5388782ee3d7ab9e17f19888a60a9/ktor-serialization-jvm-3.5.2.jar!/META-INF/ktor-serialization.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-websockets-jvm/3.5.2/9906c60d014018f83dd0f4f6eff306956dc1fe09/ktor-websockets-jvm-3.5.2.jar!/META-INF/ktor-websockets.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-http-jvm/3.5.2/d28bf8120efdc33354d91d99c0842187759e3c70/ktor-http-jvm-3.5.2.jar!/META-INF/ktor-http.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-events-jvm/3.5.2/5e64959ec6f91dff8ea281cfa102ae73bce000f7/ktor-events-jvm-3.5.2.jar!/META-INF/ktor-events.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-sse-jvm/3.5.2/84a9273210b25e32403252149f7bcd16b7ab9fbb/ktor-sse-jvm-3.5.2.jar!/META-INF/ktor-sse.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-network-jvm/3.5.2/1d4a6deadcc3a30de665ea26f98eea3fc52750bb/ktor-network-jvm-3.5.2.jar!/META-INF/ktor-network.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-utils-jvm/3.5.2/dc58dadecf1646d013ba0dda5dffab0b71a3fefd/ktor-utils-jvm-3.5.2.jar!/META-INF/ktor-utils.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-io-jvm/3.5.2/b27620278e10b206310a22b9303c5274f239872d/ktor-io-jvm-3.5.2.jar!/META-INF/ktor-io.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-json-io-jvm/1.11.0/645ed54ca9128fc217b30b3686a083141ebe635c/kotlinx-serialization-json-io-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-json-io.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-core-jvm/1.11.0/c1905c9bf7452b045d5af9248835abe64ddad6bf/kotlinx-serialization-core-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-serialization-json-jvm/1.11.0/e7e045e99e56f07599bb9ccb708c2190e2af0606/kotlinx-serialization-json-jvm-1.11.0.jar!/META-INF/kotlinx-serialization-json.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-io-core-jvm/0.9.1/8c926478f17f8109e01e68adee93795c68dcad3c/kotlinx-io-core-jvm-0.9.1.jar!/META-INF/kotlinx-io-core.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlinx/kotlinx-io-bytestring-jvm/0.9.1/7a28d93fce9fc8b663a6fe19cb2ae14a6ade7e8a/kotlinx-io-bytestring-jvm-0.9.1.jar!/META-INF/kotlinx-io-bytestring.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk8.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/commonMain/kotlin/com/pebblify/data/model/Models.kt:556:58 Unresolved reference 'LibraryViewType'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/commonMain/kotlin/com/pebblify/data/model/Models.kt:558:36 Unresolved reference 'LibraryViewType'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/commonMain/kotlin/com/pebblify/data/model/Models.kt:560:36 Unresolved reference 'LibraryViewType'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:124:54 Unresolved reference 'recentHistory'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:131:48 Argument type mismatch: actual type is 'String', but 'List<Song>' was expected.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:136:34 Argument type mismatch: actual type is 'String', but 'List<Song>' was expected.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:140:28 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:140:32 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:141:13 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:141:39 Unresolved reference 'artistLanding'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:142:11 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:30 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:41 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:41 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:54 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:54 Operator call 'component1()' is ambiguous for destructuring of type 'uninferred ??? (Unknown type for type parameter T)'. Applicable candidates:
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:143:54 Operator call 'component2()' is ambiguous for destructuring of type 'uninferred ??? (Unknown type for type parameter T)'. Applicable candidates:
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:19 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:19 Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:36 Argument type mismatch: actual type is 'Map.Entry<uninferred K (of fun <K, V> Map.Entry<K, V>.copy), uninferred V (of fun <K, V> Map.Entry<K, V>.copy)>', but 'ArtistPage' was expected.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:39 Cannot infer type for type parameter 'K'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:39 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:39 This declaration needs opt-in. Its usage must be marked with '@kotlin.ExperimentalStdlibApi' or '@OptIn(kotlin.ExperimentalStdlibApi::class)'
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:44 No parameter with name 'name' found.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:54 Unresolved reference 'name'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:66 Unresolved reference 'name'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:144:77 Unresolved reference 'browseId'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:149:14 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:149:14 Cannot infer type for type parameter 'K'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:149:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:149:51 Unresolved reference 'name'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:155:49 Unresolved reference 'size'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:155:73 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:155:73 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:155:77 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:155:82 Unresolved reference 'name'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:167:40 Argument type mismatch: actual type is 'String', but 'List<Song>' was expected.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:169:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:169:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:169:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:170:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:170:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:170:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:180:25 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:180:39 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:180:43 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:181:50 Argument type mismatch: actual type is 'String', but 'List<Song>' was expected.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:268:34 Unresolved reference 'watchQueue'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:286:24 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:286:50 Unresolved reference 'watchQueue'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:287:41 Unresolved reference 'recentHistory'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:288:45 None of the following candidates is applicable:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:289:34 Cannot infer type for value parameter 'seed'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:291:35 Unresolved reference 'watchQueue'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:291:85 Unresolved reference 'videoId'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:291:111 Unresolved reference 'videoId'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:295:36 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:295:36 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:297:13 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:299:29 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:299:40 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:302:44 Cannot infer type for type parameter 'R'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:302:44 Cannot infer type for type parameter 'C'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:302:50 Cannot infer type for type parameter 'E'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:302:66 Unresolved reference 'videoId'.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:302:96 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/shared/src/jvmSharedMain/kotlin/com/pebblify/data/TopPicks.kt:305:26 None of the following candidates is applicable:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
+  Unresolved reference. None of the following candidates is applicable because of a receiver type mismatch:
 ```
 
 ## Gradle said
 
 ```
+* What went wrong:
+Execution failed for task ':shared:compileReleaseKotlinAndroid'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.btapi.BuildToolsApiCompilationWork
+   > Compilation error. See log for more details
+
+* Try:
 ```
