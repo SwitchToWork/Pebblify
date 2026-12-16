@@ -2449,6 +2449,14 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         val file = java.io.File(getApplication<Application>().filesDir, TOP_PICKS_FILE)
         val slot = topPicksSlot()
         topPicksJob = viewModelScope.launch {
+            // The body is wrapped, not the launch.
+            //
+            // runCatching around `viewModelScope.launch { … }` catches nothing: the launch
+            // returns a Job immediately and the body runs later on the main dispatcher,
+            // where a throw reaches the scope's handler and takes the process down. That is
+            // exactly what the crash log showed — loadTopPicks$1 under startTopPicks under
+            // MainViewModel.<init>.
+            try {
             _topPicksLoading.value = true
             val stored = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
                 runCatching { file.takeIf { it.exists() }?.readText() }.getOrNull()
@@ -2540,6 +2548,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                         )
                     }
                 }
+            }
+            } catch (t: Throwable) {
+                // A row that cannot be built is not worth a dead app. Swallowed here
+                // because the coroutine has nowhere else to put it.
+                _topPicksLoading.value = false
             }
         }
     }
