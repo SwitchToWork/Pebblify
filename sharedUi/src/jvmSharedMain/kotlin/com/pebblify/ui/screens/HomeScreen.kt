@@ -1419,25 +1419,30 @@ private fun HeroShelf(
         // into a height, so the card keeps its shape however it was arrived at.
         val keys = rememberShelfKeys(shelf.items)
         BoxWithConstraints {
-            val cardWidth = heroCardWidth(maxWidth)
-            ShelfRow(
-                state = rememberLazyListState(),
-                contentPadding = PaddingValues(horizontal = PebbleDim.gutter),
-                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            // Two cards to a row, stacked down the page — the shape a video feed uses,
+            // rather than a horizontal run of posters. A shelf is a set of things to
+            // choose from, and a column of large cards shows more of each at once.
+            val cardWidth = (maxWidth - PebbleDim.gutter * 2 - 12.dp) / 2
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = PebbleDim.gutter),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                itemsIndexed(
-                    shelf.items,
-                    key = { index, _ -> keys[index] },
-                    contentType = { _, _ -> LazyContent.HERO_CARD },
-                ) { _, item ->
-                    HeroCard(
-                        item = item,
-                        onClick = { onItemClick(item) },
-                        onLongPress = onItemLongPress?.let { { it(item) } },
-                        modifier = Modifier.width(cardWidth),
-                        isCurrent = item.matchesCurrentlyPlaying(currentSong),
-                        isPlaying = item.matchesCurrentlyPlaying(currentSong) && isPlaying,
-                    )
+                shelf.items.chunked(2).forEachIndexed { rowIndex, pair ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        pair.forEachIndexed { colIndex, item ->
+                            val itemIndex = rowIndex * 2 + colIndex
+                            HeroCard(
+                                item = item,
+                                onClick = { onItemClick(item) },
+                                onLongPress = onItemLongPress?.let { { it(item) } },
+                                modifier = Modifier.width(cardWidth),
+                                isCurrent = item.matchesCurrentlyPlaying(currentSong),
+                                isPlaying = item.matchesCurrentlyPlaying(currentSong) && isPlaying,
+                            )
+                        }
+                    }
                 }
             }
         }
