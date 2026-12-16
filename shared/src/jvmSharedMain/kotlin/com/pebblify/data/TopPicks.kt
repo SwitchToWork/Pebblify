@@ -121,7 +121,7 @@ object TopPicks {
         recent: List<String> = emptyList(),
         random: Random = Random.Default,
     ): Build = coroutineScope {
-        val historyAsync = async { YtMusicRepository.recentHistory().getOrNull().orEmpty() }
+        val historyAsync = async { YtMusicRepository.history().getOrNull().orEmpty() }
         val mixesAsync = async { findMixes(homeShelves) }
 
         val history = historyAsync.await()
@@ -284,7 +284,7 @@ object TopPicks {
      */
     private suspend fun freshStation(pick: TopPick, target: WatchTarget): Result<List<Song>> = coroutineScope {
         val mixAsync = async { YtMusicRepository.watchQueue(target) }
-        val history = YtMusicRepository.recentHistory().getOrNull().orEmpty()
+        val history = YtMusicRepository.history().getOrNull().orEmpty()
         val seeds = history.take(SEED_POOL).shuffled().take(SEED_RADIOS)
         val radios = seeds.map { seed ->
             async {
