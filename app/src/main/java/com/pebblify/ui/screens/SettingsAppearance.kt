@@ -102,6 +102,36 @@ internal fun AppearanceSettings(
                 modifier = Modifier.padding(start = ROW_INSET, end = ROW_INSET, bottom = 14.dp),
             )
         }
+        // The way into the Home rows editor.
+        //
+        // The dialog was written and nothing opened it — the fourth time tonight a feature
+        // has been built and left unreachable, so it gets a door in the same commit that
+        // would otherwise have left it shut.
+        val layout by AppSettings.homeLayout.collectAsStateWithLifecycle()
+        var showHomeRows by remember { mutableStateOf(false) }
+        val homeRowsTitle = "Home rows"
+        row(homeRowsTitle, "home", "rows", "reorder", "hide", "layout", "sections") {
+            SettingsRow(
+                icon = PebblifyIcons.PlaylistAdd,
+                title = homeRowsTitle,
+                subtitle = if (layout.isDefault) {
+                    "Every row, in the feed's own order"
+                } else {
+                    "${layout.sections.count { it.visible }} of ${layout.sections.size} rows showing"
+                },
+                onClick = { showHomeRows = true },
+            )
+        }
+        if (showHomeRows) {
+            com.pebblify.ui.components.HomeLayoutDialog(
+                current = layout,
+                onDismiss = { showHomeRows = false },
+                onApply = {
+                    AppSettings.setHomeLayout(it)
+                    showHomeRows = false
+                },
+            )
+        }
         val accent by AppSettings.accentPreset.collectAsStateWithLifecycle()
         val customAccent by AppSettings.customAccent.collectAsStateWithLifecycle()
         val accentTitle = stringResource(R.string.accent_colour)
