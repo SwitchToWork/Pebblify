@@ -5267,8 +5267,23 @@ private fun RootPage(
     // The player has no way into this screen's sheets — its host is built at startup with
     // nothing of the screen in it — so it leaves the song in PlaylistPickRequest and the
     // picker opens here, the same one the song menu's Add to playlist opens.
-    // The playlist-request collector is off for now: it is one of the two startup hooks
-    // still being tested. Nothing else here changed.
+    // Restored. It was switched off while the startup crash was being bisected, and that is
+    // the only reason the centre button on the player did nothing: the button asks, and
+    // nothing was listening.
+    //
+    // Fully qualified on purpose — this file already has a private PlaylistPickRequest data
+    // class for the sheet's own state, and an unqualified name would resolve to that one.
+    LaunchedEffect(Unit) {
+        com.pebblify.ui.player.PlaylistPickRequest.song.collect { asked ->
+            if (asked != null) {
+                com.pebblify.ui.player.PlaylistPickRequest.clear()
+                viewModel.loadPlaylists()
+                sheets.playlistPick.songs = listOf(asked)
+                sheets.playlistPick.title = null
+                sheets.playlistPick.artwork = null
+            }
+        }
+    }
     val podcastUi = inputs.podcastUi
     val replay = inputs.replay
     val pageActions = inputs.pageActions
