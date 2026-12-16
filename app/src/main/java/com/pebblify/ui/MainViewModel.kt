@@ -2491,7 +2491,42 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      */
     fun refresh(feed: Feed) {
         if (feed in _refreshing.value) return
-        if (feed == Feed.LIBRARY && !_signedIn.value) return
+        // A library on this device needs no account.
+        //
+        // This returned without a session, so Library stayed on its first state forever
+        // and a listener who had not signed in had no library at all — while their own
+        // playlists and downloads sat on the phone.
+        if (feed == Feed.LIBRARY && !_signedIn.value) {
+            val local = com.pebblify.data.spotify.LocalPlaylistStore.playlists.value
+                .filterNot { it.isFolder }
+            val songs = local.flatMap { it.songs }.distinctBy { it.videoId }
+            val shelves = if (local.isEmpty()) {
+                emptyList()
+            } else {
+                listOf(
+                    HomeShelf(
+                        title = "Your playlists",
+                        items = local.map { p ->
+                            ShelfItem(
+                                title = p.title,
+                                subtitle = "${p.songs.size} songs",
+                                thumbnailUrl = p.songs.firstOrNull()?.thumbnailUrl,
+                                videoId = null,
+                                browseId = p.browseId,
+                            )
+                        },
+                    ),
+                )
+            }
+            _library.value = UiState.Success(
+                LibraryPage(
+                    likedSongs = emptyList(),
+                    librarySongs = songs,
+                    shelves = shelves,
+                ),
+            )
+            return
+        }
         val identity = listenerKey()
         if (feed == Feed.EXPLORE) exploreRequested = true
         _refreshing.value = _refreshing.value + feed
