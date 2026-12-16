@@ -148,6 +148,25 @@ val SFProDisplay = FontFamily(
  * point of doing it in the theme rather than in each screen: two pages written
  * a month apart cannot drift, because neither of them chose a size.
  */
+/**
+ * Pebble's corner scale, mapped onto Material's five sizes.
+ *
+ * Without this every Material component — buttons, dialogs, cards, chips, text
+ * fields — falls back to Material's own radii, which is why they read as another
+ * app's controls sitting on a Pebble page. The two apps this was modelled on both
+ * apply it; this one never did.
+ */
+@Composable
+private fun pebbleShapes(): androidx.compose.material3.Shapes = remember {
+    androidx.compose.material3.Shapes(
+        extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+        small = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+        medium = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+        large = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+        extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
+    )
+}
+
 private val BitChordTypography = Typography(
     displayLarge = TextStyle(fontWeight = FontWeight.W700, fontSize = 34.sp, letterSpacing = (-0.9).sp, lineHeight = 38.sp),
     displayMedium = TextStyle(fontWeight = FontWeight.W700, fontSize = 30.sp, letterSpacing = (-0.7).sp, lineHeight = 34.sp),
@@ -291,6 +310,9 @@ fun BitChordTheme(
             // accent appeared to do nothing.
             colorScheme = scheme,
             typography = BitChordTypography.withFamily(family),
+            // The corner scale, so a Material button is a Pebble pill rather than
+            // Material's own radius.
+            shapes = pebbleShapes(),
         ) {
             // Pebble's roles, on top of the Material scheme. Every surface that is
             // not about a song — Settings, an empty library, a first run — wears
