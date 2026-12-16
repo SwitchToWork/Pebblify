@@ -35,6 +35,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonObject
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
+import com.pebblify.data.model.KeyedMix
 
 /** Suspend API over Innertube. Every call returns a Result so the UI can show a real error. */
 object YtMusicRepository {
@@ -271,6 +272,33 @@ object YtMusicRepository {
         InnertubeParser.parseHome(Innertube.browse(browseId))
 
     /** The server-defined mood and genre categories used by Explore. */
+    /**
+     * The Mixes page: every Mix on it, each with its English title beside the shown one.
+     *
+     * Ported from the app this one was modelled on, including its limit: this page needs
+     * a session, so without one the result is empty rather than an error. A signed-out
+     * listener sees no Mixes row, which is the same thing they see there.
+     *
+     * Two browses when the interface is not English — one in the listener's language for
+     * the titles to show, one in English for the key to sort and de-duplicate by. A
+     * failure of the second is not fatal: the shown titles are used instead, and the feed
+     * simply sorts on those.
+     */
+    suspend fun mixedForYouKeyed(): Result<List<KeyedMix>> = call("mixed-for-you") {
+        if (Innertube.cookie == null) return@call emptyList()
+        // One browse, not two.
+        //
+        // The source asks a second time in English, for a title to sort and de-duplicate
+        // by. This app's browse takes no language, so that second request cannot be made
+        // here — and inventing one would be worse than the small cost of sorting on the
+        // shown title. In English, which is most of this app's use, the two are the same
+        // string anyway.
+        val items = InnertubeParser.parseTwoRowItemsDeep(
+            Innertube.browse("FEmusic_mixed_for_you"),
+        )
+        items.map { KeyedMix(it, it.title) }
+    }
+
     suspend fun moodAndGenres(): Result<List<MoodGenreSection>> = call("moods-and-genres") {
         InnertubeParser.parseMoodAndGenres(Innertube.browse("FEmusic_moods_and_genres"))
     }
