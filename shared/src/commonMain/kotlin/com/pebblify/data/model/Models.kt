@@ -526,6 +526,15 @@ data class AccountChannel(
  * small matter: a video shelf drawn as square cards crops every thumbnail, and a cards
  * shelf drawn widescreen leaves gaps between them.
  */
+/**
+ * One Mix, with the title the listener's language shows and the English one beside it.
+ *
+ * The English title is what the feed sorts and de-duplicates by, because the same Mix
+ * comes back under different words in different languages and comparing the shown title
+ * would count one Mix twice.
+ */
+data class KeyedMix(val item: ShelfItem, val englishTitle: String)
+
 enum class ShelfLayout {
     /** Square cards in one scrolling row. */
     CARDS,
