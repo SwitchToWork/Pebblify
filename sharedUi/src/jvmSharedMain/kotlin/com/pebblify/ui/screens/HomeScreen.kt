@@ -117,6 +117,7 @@ import com.pebblify.ui.player.MeshPalette
 import com.pebblify.ui.player.PlayerSettings
 import com.pebblify.ui.player.rememberFlowVideo
 import com.pebblify.ui.pebble.PebbleWash
+import com.pebblify.data.settings.AppSettings
 
 /** How far the Listen now heading and feed sit above the shared top inset. */
 private val HOME_TITLE_LIFT = 28.dp
@@ -229,6 +230,8 @@ fun HomeScreen(
     leadingCardsAsTiles: Boolean = false,
 ) {
     val recentsViewType by AppUi.host.homeRecentsViewType.collectAsStateWithLifecycle()
+    // Read here, not inside the shelf list: that scope is not composable.
+    val homeLayout by AppSettings.homeLayout.collectAsStateWithLifecycle()
 
     PullToRefresh(
         refreshing = refreshing,
@@ -351,6 +354,7 @@ fun HomeScreen(
                             // things rather than as a poster followed by some rows.
                             firstIsHero = false,
                             recentsViewType = recentsViewType,
+                        layout = homeLayout,
                             onRecentsViewTypeToggle = {
                                 AppUi.host.setHomeRecentsViewType(
                                     if (recentsViewType == LibraryViewType.LIST) {
