@@ -14,6 +14,7 @@ import kotlinx.coroutines.launch
 object AndroidAppUiHost : AppUiHost {
     override val swipeToPlayNext = AppSettings.swipeToPlayNext
     override val homeRecentsViewType = AppSettings.homeRecentsViewType
+    override val homeLayout = AppSettings.homeLayout
     override fun setHomeRecentsViewType(value: LibraryViewType) = AppSettings.setHomeRecentsViewType(value)
     override val libraryPlaylistsViewType = AppSettings.libraryPlaylistsViewType
     override fun setLibraryPlaylistsViewType(value: LibraryViewType) =

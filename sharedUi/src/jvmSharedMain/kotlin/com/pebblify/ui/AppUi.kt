@@ -20,6 +20,15 @@ interface AppUiHost {
     /** Home's Recents shelf as a paged list of rows or as a row of cards. */
     val homeRecentsViewType: StateFlow<LibraryViewType>
 
+    /**
+     * The listener's order and visibility for Home's rows.
+     *
+     * Carried here rather than read from the settings object, because that object lives in
+     * the app module and this one cannot see it — the same reason the recents view type is
+     * on this interface.
+     */
+    val homeLayout: StateFlow<com.pebblify.data.model.HomeLayout>
+
     fun setHomeRecentsViewType(value: LibraryViewType)
 
     /** The Library's Playlists shelf as a row of cards or as a list of rows. */
