@@ -51,6 +51,64 @@ val AccentRed = Color(0xFFFA2D48)
  * `ProvidePebblePal` in the Pebble package); the sage values here are what the
  * app wears when there is no artwork to read, which is most of it.
  */
+/**
+ * The whole palette, mapped into Material's scheme.
+ *
+ * This app overrode only the accent roles and the surfaces, so everything else a Material
+ * component asks for — tertiary, error, errorContainer, surfaceTint, inverseSurface, the
+ * surface containers, the outlines — came from Material's defaults. A red that is
+ * Material's red rather than Pebble's danger, a tertiary that is Material's purple rather
+ * than Pebble's ok: small things individually, and together the reason controls read as
+ * another app's on a Pebble page.
+ *
+ * Ported whole from the app this was modelled on.
+ */
+private fun com.pebblify.ui.pebble.PebblePal.toColorScheme(): ColorScheme {
+    val base = if (dark) darkColorScheme() else lightColorScheme()
+    val onColor: (Color) -> Color = { if (it.luminance() > 0.55f) Color.Black else Color.White }
+    val lerp: (Color, Color, Float) -> Color = { a, b, t ->
+        androidx.compose.ui.graphics.lerp(a, b, t)
+    }
+    return base.copy(
+        primary = accent,
+        onPrimary = onAccent,
+        primaryContainer = soft,
+        onPrimaryContainer = accentDeep,
+        inversePrimary = accentDeep,
+        secondary = accent,
+        onSecondary = onAccent,
+        secondaryContainer = soft,
+        onSecondaryContainer = accentDeep,
+        tertiary = accentDeep,
+        onTertiary = onColor(accentDeep),
+        tertiaryContainer = soft,
+        onTertiaryContainer = accentDeep,
+        background = bg,
+        onBackground = ink,
+        surface = card,
+        onSurface = ink,
+        surfaceVariant = panel,
+        onSurfaceVariant = muted,
+        surfaceTint = accent,
+        inverseSurface = ink,
+        inverseOnSurface = bg,
+        error = danger,
+        onError = onColor(danger),
+        errorContainer = lerp(danger, card, if (dark) 0.76f else 0.86f),
+        onErrorContainer = if (dark) lerp(danger, Color.White, 0.45f) else lerp(danger, Color.Black, 0.35f),
+        outline = hair,
+        outlineVariant = hair,
+        scrim = Color.Black,
+        surfaceBright = panel,
+        surfaceDim = bg,
+        surfaceContainerLowest = bg,
+        surfaceContainerLow = card,
+        surfaceContainer = card,
+        surfaceContainerHigh = panel,
+        surfaceContainerHighest = panel,
+    )
+}
+
 private val DarkColors = darkColorScheme(
     primary = SageDark.accent,
     onPrimary = Color(0xFF151515),
@@ -251,7 +309,12 @@ fun BitChordTheme(
         }
     }
     val scheme = remember(darkTheme, pitchBlack, accent) {
-        val base = if (pitchBlack) PitchColors else if (darkTheme) DarkColors else LightColors
+        // The palette's own scheme, not Material's with a few roles painted over.
+        //
+        // This is what makes every control on a page the page's colour: the tertiary, the
+        // error, the containers, the outlines and the tint all come from Pebble instead of
+        // from Material's defaults.
+        val base = pebblePal.toColorScheme()
         if (accent == null) {
             base
         } else {
