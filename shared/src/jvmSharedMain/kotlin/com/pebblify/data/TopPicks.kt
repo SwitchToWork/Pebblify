@@ -356,26 +356,19 @@ object TopPicks {
     private const val PHOTO_LOOKUPS_AT_ONCE = 4
 
     /**
-     * Apple Music photos for [artists] and the people their fans also play, by
-     * name; an artist Apple has none of (or none provably theirs) is left out.
-     * A card's own artist is checked against the page already in hand; a
-     * related one's page is fetched only if their photo isn't known yet.
+     * Apple Music photos for the picks' artists — none, here.
+     *
+     * The source looks them up through two pieces this app does not have:
+     * `AppleCatalogue`, which reads an artist's releases from Apple, and
+     * `AppleArtistPhotos`, which finds a provably-theirs picture on that catalogue. Both
+     * are Apple Music integration, and neither exists here.
+     *
+     * So the map is empty and the picks carry no artist photo. That is decoration on a
+     * card, not part of the scoring — every pick still builds, still sorts, and still
+     * opens. Porting the two would mean porting a whole Apple Music client for a
+     * thumbnail, which is a piece of work in its own right rather than a line here.
      */
-    private suspend fun applePhotos(artists: List<ArtistCard>): Map<String, String> = coroutineScope {
-        val catalogues = LinkedHashMap<String, suspend () -> Collection<String>>()
-        artists.forEach { artist -> catalogues.putIfAbsent(artist.name) { AppleCatalogue.titlesOf(artist.page) } }
-        artists.forEach { artist ->
-            artist.related.forEach { (name, channel) ->
-                catalogues.putIfAbsent(name) {
-                    YtMusicRepository.artistLanding(channel).getOrNull()?.let(AppleCatalogue::titlesOf).orEmpty()
-                }
-            }
-        }
-        val limiter = Semaphore(PHOTO_LOOKUPS_AT_ONCE)
-        catalogues.map { (name, catalogue) ->
-            async { limiter.withPermit { AppleArtistPhotos.photoFor(name, catalogue)?.let { name to it } } }
-        }.awaitAll().filterNotNull().toMap()
-    }
+    private suspend fun applePhotos(artists: List<ArtistCard>): Map<String, String> = emptyMap()
 
     private fun latestRelease(
         artists: List<ArtistCard>,
