@@ -138,7 +138,7 @@ object TopPicks {
         // an artist on the last row sits behind every artist that wasn't.
         val picked = selectArtists(ranked.take(ARTIST_POOL), ARTISTS, recentArtists, random)
         val pages = picked.map { artist ->
-            async { YtMusicRepository.artistLanding(artist.browseId!!).getOrNull() }
+            async { YtMusicRepository.artistPage(artist.browseId!!).getOrNull() }
         }.awaitAll()
         val artists = picked.zip(pages).mapNotNull { (ref, page) ->
             page?.let { ArtistCard(it.copy(name = it.name ?: ref.name), ref.browseId!!) }
@@ -259,13 +259,24 @@ object TopPicks {
     }
 
     /** The queue a card starts. Never called for [TopPickKind.LATEST_RELEASE], which opens a page. */
+    /**
+     * A station behind a pick.
+     *
+     * The source has a `watchQueue` that takes a whole watch target; this app's is
+     * `radio(videoId)`, which is the same request with one field. A pick with no video id
+     * has no station to start, so it fails rather than starting something arbitrary.
+     */
+    private suspend fun watchQueue(target: WatchTarget): Result<List<Song>> =
+        target.videoId?.let { YtMusicRepository.radio(it) }
+            ?: Result.failure(IllegalStateException("no station behind this pick"))
+
     suspend fun queue(pick: TopPick): Result<List<Song>> {
         if (pick.kind == TopPickKind.MOOD) return moodQueue(pick)
         val target = pick.watch ?: return Result.failure(IllegalStateException("no queue behind ${pick.kind}"))
         if (pick.kind == TopPickKind.PERSONAL_STATION || pick.kind == TopPickKind.DISCOVERY_STATION) {
             return freshStation(pick, target)
         }
-        return YtMusicRepository.watchQueue(target)
+        return watchQueue(target)
     }
 
     /**
@@ -283,12 +294,12 @@ object TopPicks {
      * Discover Mix), so what it adds stays new to the listener.
      */
     private suspend fun freshStation(pick: TopPick, target: WatchTarget): Result<List<Song>> = coroutineScope {
-        val mixAsync = async { YtMusicRepository.watchQueue(target) }
+        val mixAsync = async { watchQueue(target) }
         val history = YtMusicRepository.history().getOrNull().orEmpty()
         val seeds = history.take(SEED_POOL).shuffled().take(SEED_RADIOS)
         val radios = seeds.map { seed ->
             async {
-                YtMusicRepository.watchQueue(WatchTarget(playlistId = "RDAMVM${seed.videoId}", videoId = seed.videoId))
+                watchQueue(WatchTarget(playlistId = "RDAMVM${seed.videoId}", videoId = seed.videoId))
                     .getOrNull().orEmpty()
             }
         }
@@ -602,7 +613,7 @@ object TopPicks {
     private suspend fun findMixes(homeShelves: List<HomeShelf>): Map<Mix, ShelfItem> {
         val onHome = homeShelves.flatMap { it.items }.filter { it.isMix() }
         val mixes = onHome.takeIf { it.isNotEmpty() }
-            ?: YtMusicRepository.mixedForYou().getOrNull().orEmpty().filter { it.isMix() }
+            ?: YtMusicRepository.mixedForYouKeyed().map { mixes -> mixes.map { it.item } }.getOrNull().orEmpty().filter { it.isMix() }
         if (mixes.isEmpty()) return emptyMap()
         val found = mutableMapOf<Mix, ShelfItem>()
         mixes.forEach { item ->
@@ -676,7 +687,7 @@ object TopPicks {
                 val playlistId = item.browseId!!.removePrefix("VL")
                 // As a watch queue, so YouTube hands over each official video's
                 // song version directly; the playlist page only lists videos.
-                YtMusicRepository.playlistAsAudio(playlistId).getOrNull()?.takeIf { it.isNotEmpty() }
+                YtMusicRepository.playlistEntries(playlistId).getOrNull()?.takeIf { it.isNotEmpty() }
                     ?: YtMusicRepository.browseSongs(item.browseId!!).getOrNull()?.songs.orEmpty()
             }
         }.awaitAll().flatten()
