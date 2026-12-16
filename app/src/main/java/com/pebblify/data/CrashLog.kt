@@ -76,6 +76,17 @@ object CrashLog {
             append(trace.toString())
             append('\n')
         }
+        // Also to the app's external folder, which a file manager can open.
+        //
+        // The internal copy needs adb or a rooted phone to reach, so a crash on a phone
+        // with no PC was unreadable — which is exactly the position this was reported
+        // from. Android/data/<package>/files is reachable by any file manager.
+        runCatching {
+            context.getExternalFilesDir(null)?.let { dir ->
+                dir.mkdirs()
+                java.io.File(dir, FILE_NAME).writeText(report)
+            }
+        }
         val target = file(context)
         val existing = runCatching { if (target.isFile) target.readText() else "" }.getOrDefault("")
         val combined = existing + report
