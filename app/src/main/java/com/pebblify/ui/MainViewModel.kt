@@ -2680,7 +2680,29 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * as one flag: a pull on Library while Home is still refreshing in the
      * background shouldn't leave the wrong tab showing a loader.
      */
-    enum class Feed { HOME, EXPLORE, LIBRARY, PODCASTS }
+    enum class Feed { HOME, EXPLORE, LIBRARY, PODCASTS, MIXES }
+
+    // ── Mixes ────────────────────────────────────────────────────
+    //
+    // The one feed that needs a session: its page is behind the account. Empty rather
+    // than an error when there is none, so a signed-out listener sees no row.
+    private val _mixes = MutableStateFlow<UiState<List<com.pebblify.data.model.KeyedMix>>>(UiState.Success(emptyList()))
+    val mixes: StateFlow<UiState<List<com.pebblify.data.model.KeyedMix>>> = _mixes.asStateFlow()
+
+    fun loadMixes() {
+        if (!_signedIn.value) {
+            _mixes.value = UiState.Success(emptyList())
+            return
+        }
+        val identity = listenerKey()
+        viewModelScope.launch {
+            val state = YtMusicRepository.mixedForYouKeyed().fold(
+                onSuccess = { UiState.Success(it) },
+                onFailure = { UiState.Error(it.message.orEmpty()) },
+            )
+            if (identity == listenerKey()) _mixes.value = state
+        }
+    }
 
     private val _refreshing = MutableStateFlow(emptySet<Feed>())
     val refreshing: StateFlow<Set<Feed>> = _refreshing.asStateFlow()
@@ -2741,6 +2763,7 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
                     fetchPodcasts()
                     ensurePodcastSectionsFetched(force = true)
                 }
+                Feed.MIXES -> loadMixes()
             }
             _refreshing.value = _refreshing.value - feed
         }
