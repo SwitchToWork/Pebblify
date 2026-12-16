@@ -879,7 +879,8 @@ object AppSettings {
      * renumbering the four tabs after them, and a stored tab index that no longer means
      * what it did is a worse bug than a dead constant.
      */
-    val podcastsEnabled = MutableStateFlow(false)
+    // BISECT: back on, to test whether hiding the two tabs is what closes the app.
+    val podcastsEnabled = MutableStateFlow(true)
 
     /**
      * How strong the [liquidGlass] material is,
@@ -1939,7 +1940,7 @@ object AppSettings {
         // The two tabs were asked for to be removed, so a stored true from before that
         // would have brought them back on the next launch — which is exactly the kind of
         // setting that silently survives the feature it belongs to.
-        podcastsEnabled.value = false
+        podcastsEnabled.value = prefs.getBoolean(KEY_PODCASTS_ENABLED, true)
         liquidGlassIntensity.value = prefs.getFloat(KEY_LIQUID_GLASS_INTENSITY, 1f)
             .coerceIn(MIN_LIQUID_GLASS_INTENSITY, MAX_LIQUID_GLASS_INTENSITY)
         glassPerformance.value = prefs.getBoolean(KEY_GLASS_PERFORMANCE, false)
