@@ -272,6 +272,27 @@ object AppSettings {
      * default to Lossless; the mobile plan is the user's to budget, not ours
      * to assume.
      */
+    /**
+     * The listener's own order and visibility for Home's rows.
+     *
+     * Empty is the default and means "everything the feed offers, in the order it
+     * arrives", so a new shelf appears without anyone having to toggle it on.
+     */
+    val homeLayout = MutableStateFlow(com.pebblify.data.model.HomeLayout.Default)
+
+    fun setHomeLayout(layout: com.pebblify.data.model.HomeLayout) {
+        homeLayout.value = layout
+        prefs.edit()
+            .putString(
+                "home_layout",
+                kotlinx.serialization.json.Json.encodeToString(
+                    com.pebblify.data.model.HomeLayout.serializer(),
+                    layout,
+                ),
+            )
+            .apply()
+    }
+
     val audioQualityWifi = MutableStateFlow(AudioQuality.LOSSLESS)
     val audioQualityCellular = MutableStateFlow(AudioQuality.LOSSLESS)
 
