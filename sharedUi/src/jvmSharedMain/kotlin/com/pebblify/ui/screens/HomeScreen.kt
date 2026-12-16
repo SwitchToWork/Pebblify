@@ -415,6 +415,8 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
     firstIsHero: Boolean = true,
     recentsViewType: LibraryViewType,
     onRecentsViewTypeToggle: () -> Unit,
+    /** The listener's order and visibility for these rows. */
+    layout: com.pebblify.data.model.HomeLayout = com.pebblify.data.model.HomeLayout.Default,
 ) {
     // Built once rather than per row: Quick Picks is pinned to the top, so at
     // most one shelf ever asks for it.
@@ -488,7 +490,13 @@ private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexedShelves(
     // known to send the same row twice — and a key given twice is a crash,
     // so the second one is counted off.
     val keyCounts = mutableMapOf<String, Int>()
-    shelves.forEachIndexed { index, shelf ->
+    // The listener's own order and visibility.
+    //
+    // A row is hidden or moved by its stable key — a reserved one for the built-in rows,
+    // its title for a YouTube shelf — so a choice survives refetches, restarts and new
+    // shelves appearing above it. An empty layout leaves everything exactly as it arrives.
+    val arranged = if (layout.isDefault) shelves else layout.applyTo(shelves)
+    arranged.forEachIndexed { index, shelf ->
         val base = "shelf:" + shelf.title + ":" + (shelf.items.firstOrNull()?.videoId
             ?: shelf.items.firstOrNull()?.browseId ?: index)
         val seen = keyCounts.getOrDefault(base, 0)

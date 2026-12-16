@@ -37,6 +37,28 @@ data class HomeLayout(
     fun isVisible(key: String): Boolean =
         sections.firstOrNull { it.key == key }?.visible ?: true
 
+    /**
+     * These shelves in the listener's order, with hidden rows dropped.
+     *
+     * Rows the layout has never seen keep their place in the feed and follow the last
+     * one that does, which is what makes a new shelf appear rather than vanish: the
+     * layout only ever says something about rows that were there when it was written.
+     */
+    fun applyTo(shelves: List<com.pebblify.data.model.HomeShelf>): List<com.pebblify.data.model.HomeShelf> {
+        val rank = sections.withIndex().associate { (i, pref) -> pref.key to i }
+        return shelves
+            .filter { isVisible(keyForShelf(it.title)) }
+            .sortedBy { rank[keyForShelf(it.title)] ?: Int.MAX_VALUE }
+    }
+
+    /** The key a shelf is known by: its reserved key, or its title. */
+    fun keyForShelf(title: String): String = when {
+        title.equals("Top Picks for You", ignoreCase = true) -> TOP_PICKS
+        title.equals("Find Your Mood", ignoreCase = true) -> FIND_YOUR_MOOD
+        title.equals("Recently played", ignoreCase = true) -> RECENTS
+        else -> shelfKey(title)
+    }
+
     companion object {
         val Default = HomeLayout()
 
