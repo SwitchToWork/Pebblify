@@ -129,6 +129,7 @@ import com.pebblify.data.stats.ArtistFacts
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
+import kotlinx.coroutines.flow.first
 
 /** What the Search tab searches: YouTube Music, or the Local Music folder on this device. */
 

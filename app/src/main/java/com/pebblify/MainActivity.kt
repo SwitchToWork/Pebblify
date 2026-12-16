@@ -3569,6 +3569,9 @@ internal fun BitChordApp(
             MainViewModel.Feed.EXPLORE -> explorePull
             MainViewModel.Feed.LIBRARY -> libraryPull
             MainViewModel.Feed.PODCASTS -> podcastPull
+            // Mixes has no pull-to-refresh of its own: it loads with Explore, and that
+            // page's pull is the one that refreshes it.
+            MainViewModel.Feed.MIXES -> explorePull
             null -> null
         }
 
