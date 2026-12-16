@@ -41,6 +41,12 @@ kotlin {
     androidTarget {
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
+            // Repeated from the extension block below, and it has to be.
+            //
+            // A target that sets compilerOptions does not inherit the extension's
+            // freeCompilerArgs, so compileReleaseKotlinAndroid compiled without the flag and
+            // failed on ktor's 2.3 metadata while every other target passed.
+            freeCompilerArgs.add("-Xskip-metadata-version-check")
         }
     }
 
