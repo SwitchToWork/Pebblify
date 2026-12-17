@@ -1420,7 +1420,14 @@ fun NowPlayingScreen(
         // for it; here the last sung line stays up rather than the words vanishing.
         val shownLine = remember(currentIndex, lines) {
             val at = lines.getOrNull(currentIndex)
-            if (at != null && !at.isGap) at else lines.take(currentIndex + 1).lastOrNull { !it.isGap }
+            when {
+                // Before the first line — every track that opens on an intro. There is nothing
+                // behind the playhead to hold, so the first sung line is what is coming.
+                currentIndex < 0 -> lines.firstOrNull { !it.isGap }
+                at != null && !at.isGap -> at
+                // A gap: hold the last line that was actually sung.
+                else -> lines.take(currentIndex + 1).lastOrNull { !it.isGap }
+            }
         }
         // The player's own fling, on the whole screen — the same modifier the portrait player
         // hangs at 2083. Returning early skipped it, which is why a sideways swipe did nothing
