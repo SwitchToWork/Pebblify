@@ -329,6 +329,8 @@ import kotlinx.coroutines.yield
 import org.jetbrains.compose.resources.Font as composeFont
 import org.jetbrains.compose.resources.painterResource
 import androidx.compose.material3.Shapes
+import androidx.compose.material3.ColorScheme
+import com.pebblify.ui.pebble.PebblePalette
 
 /**
  * The margin every page keeps from the window's edge.
@@ -419,23 +421,60 @@ private const val PARTY_AUTOPLAY_ECHO_TIMEOUT_MS = 5_000L
 /** The phone gives one empty station response a delayed second chance. */
 private const val AUTOPLAY_EMPTY_REFRESH_DELAY_MS = 2_000L
 
-/** The phone's dark scheme, which the shared pages are drawn against. */
-internal fun desktopColorScheme() = darkColorScheme(
-    primary = DesktopAccent,
-    // Black on the accent, now that the accent is white.
-    onPrimary = Color.Black,
-    primaryContainer = Color.White.copy(alpha = 0.16f),
-    onPrimaryContainer = Color.White,
-    background = DesktopBackground,
-    onBackground = Color.White,
-    surface = DesktopSurface,
-    onSurface = Color.White,
-    surfaceVariant = DesktopSurfaceRaised,
-    onSurfaceVariant = DesktopSecondary,
-    outline = Color(0xFF2C2C2E),
-    outlineVariant = DesktopDivider,
-    surfaceTint = DesktopAccent,
-)
+/**
+ * The palette's scheme, the same one Android builds.
+ *
+ * This was a hand-painted scheme over Material's defaults: an accent, a background, a surface
+ * and three lines. Everything else a Material control asks for — tertiary, error, the
+ * containers, inverseSurface, the four surface containers — came from Material rather than from
+ * Pebble, which is why the two builds read as the same app in different clothes.
+ *
+ * The mapping is Android's, role for role, so a dialog on the desktop is the dialog on the
+ * phone.
+ */
+internal fun desktopColorScheme(): ColorScheme {
+    val pal = PebblePalette.sage(dark = true)
+    fun onColor(c: Color) = if (androidx.compose.ui.graphics.luminance(c) > 0.55f) Color.Black else Color.White
+    fun mix(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t)
+    return darkColorScheme(
+        primary = pal.accent,
+        onPrimary = pal.onAccent,
+        primaryContainer = pal.soft,
+        onPrimaryContainer = pal.accentDeep,
+        inversePrimary = pal.accentDeep,
+        secondary = pal.accent,
+        onSecondary = pal.onAccent,
+        secondaryContainer = pal.soft,
+        onSecondaryContainer = pal.accentDeep,
+        tertiary = pal.accentDeep,
+        onTertiary = onColor(pal.accentDeep),
+        tertiaryContainer = pal.soft,
+        onTertiaryContainer = pal.accentDeep,
+        background = pal.bg,
+        onBackground = pal.ink,
+        surface = pal.card,
+        onSurface = pal.ink,
+        surfaceVariant = pal.panel,
+        onSurfaceVariant = pal.muted,
+        surfaceTint = pal.accent,
+        inverseSurface = pal.ink,
+        inverseOnSurface = pal.bg,
+        error = pal.danger,
+        onError = onColor(pal.danger),
+        errorContainer = mix(pal.danger, pal.card, 0.76f),
+        onErrorContainer = mix(pal.danger, Color.White, 0.45f),
+        outline = pal.hair,
+        outlineVariant = pal.hair,
+        scrim = Color.Black,
+        surfaceBright = pal.panel,
+        surfaceDim = pal.bg,
+        surfaceContainerLowest = pal.bg,
+        surfaceContainerLow = pal.card,
+        surfaceContainer = pal.card,
+        surfaceContainerHigh = pal.panel,
+        surfaceContainerHighest = pal.panel,
+    )
+}
 
 @Composable
 internal fun desktopTypography(): Typography {
