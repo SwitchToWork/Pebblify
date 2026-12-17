@@ -1402,18 +1402,26 @@ fun NowPlayingScreen(
     if (oneHand) {
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
-        val offset by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
-        val at = position.positionMs + offset
         val lines = lyrics.orEmpty()
-        // The line being sung — or the first one, when the playhead has not reached it yet.
+        // The panel's own selection, not a second one.
         //
-        // lastOrNull alone showed nothing for the opening seconds of every track, because no
-        // line has started at 0:09. A lyrics panel shows what is coming; so does this now.
-        val currentIndex = remember(at, lines) {
-            val found = lines.indexOfLast { it.timeMs <= at }
-            if (found >= 0) found else if (lines.isEmpty()) -1 else 0
+        // It picked the line from the raw playhead, which arrives twice a second — so a line
+        // changed late by up to half a second, and on a track whose words move faster than that
+        // it appeared not to change at all. The panel reads clock.longValue, a per-frame clock,
+        // and so does this now: same playhead, same clock, same index.
+        val oneHandPlayhead = rememberLyricPlayhead(position, lineSynced = lines.any { it.isWordSynced })
+        val oneHandClock = rememberLyricClock(position, oneHandPlayhead, isPlaying)
+        val currentIndex by remember(lines) {
+            derivedStateOf {
+                lines.indexOfLast { it.timeMs <= oneHandClock.longValue }
+            }
         }
-        val current = lines.getOrNull(currentIndex)
+        // A gap line is an empty one — an intro, an instrumental break. The panel shows the note
+        // for it; here the last sung line stays up rather than the words vanishing.
+        val shownLine = remember(currentIndex, lines) {
+            val at = lines.getOrNull(currentIndex)
+            if (at != null && !at.isGap) at else lines.take(currentIndex + 1).lastOrNull { !it.isGap }
+        }
         // The player's own fling, on the whole screen — the same modifier the portrait player
         // hangs at 2083. Returning early skipped it, which is why a sideways swipe did nothing
         // here while it changed the track everywhere else.
@@ -1435,8 +1443,9 @@ fun NowPlayingScreen(
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
-            lyricLine = current?.text,
-            lyricLineObject = current,
+            lyricLine = shownLine?.text,
+            lyricLineObject = shownLine,
+            clock = oneHandClock,
             position = position,
             durationMs = durationMs,
             hasPrevious = hasPrevious,

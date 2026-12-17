@@ -58,6 +58,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.MaterialTheme
 import com.pebblify.data.model.CARD_ART_PX
 import com.pebblify.ui.theme.rememberNowPlayingPalette
+import androidx.compose.runtime.MutableLongState
 
 /**
  * The player, arranged for one hand.
@@ -88,6 +89,8 @@ fun OneHandPlayer(
     lyricLineObject: LyricLine? = null,
     /** The playhead the lyric clock runs on. */
     position: PlaybackPosition,
+    /** The running lyric clock, so the line and its words share one time. */
+    clock: MutableLongState,
     onSeek: (Long) -> Unit,
     onPlayPause: () -> Unit,
     onPrevious: () -> Unit,
@@ -278,8 +281,7 @@ fun OneHandPlayer(
         lyricLineObject?.let { line ->
             OneHandLyricLine(
                 line = line,
-                position = position,
-                isPlaying = isPlaying,
+                clock = clock,
                 style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 modifier = Modifier
                     .align(Alignment.TopStart)
