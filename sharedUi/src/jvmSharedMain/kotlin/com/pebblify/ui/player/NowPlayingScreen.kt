@@ -1400,10 +1400,17 @@ fun NowPlayingScreen(
     // tweak, so it replaces this one instead of adjusting it.
     val oneHand by PlayerPlatform.host.oneHandPlayer.collectAsStateWithLifecycle()
     if (oneHand) {
+        // The line being sung, found here rather than further down: this branch returns before
+        // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
+        val offset by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
+        val current = remember(position.positionMs, lyrics, offset) {
+            lyrics?.lastOrNull { it.timeMs <= position.positionMs + offset }
+        }
         OneHandPlayer(
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
+            lyricLine = current?.text,
             durationMs = durationMs,
             hasPrevious = hasPrevious,
             hasNext = hasNext,

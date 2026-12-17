@@ -1856,6 +1856,7 @@ object AppSettings {
         }.getOrDefault(AccentPreset.SAGE)
         customAccent.value = prefs.getString(KEY_ACCENT_CUSTOM, null) ?: AccentPreset.SAGE.hex
         wavyProgress.value = prefs.getBoolean(KEY_WAVY_PROGRESS, false)
+        oneHandPlayer.value = prefs.getBoolean(KEY_ONE_HAND_PLAYER, false)
         appIconFollowsTheme.value = prefs.getBoolean(KEY_ICON_FOLLOWS_THEME, false)
         localFavourites.value = readLocalFavourites()
         // Classipod is gone. Anyone who had it selected is moved to the Pebble
@@ -2615,6 +2616,12 @@ object AppSettings {
     fun setWavyProgress(value: Boolean) {
         wavyProgress.value = value
         prefs.edit().putBoolean(KEY_WAVY_PROGRESS, value).apply()
+    }
+
+    /** The one-hand player, remembered across launches like every other switch. */
+    fun setOneHandPlayer(value: Boolean) {
+        oneHandPlayer.value = value
+        prefs.edit().putBoolean(KEY_ONE_HAND_PLAYER, value).apply()
     }
 
     fun setAccentPreset(value: AccentPreset) {
@@ -3795,6 +3802,7 @@ object AppSettings {
     private const val KEY_DIRECT_LYRICS = "direct_lyrics"
     private const val KEY_APPLE_CLOCK_LYRICS = "apple_clock_lyrics"
     private const val KEY_WAVY_PROGRESS = "wavy_progress"
+    private const val KEY_ONE_HAND_PLAYER = "one_hand_player"
     private const val KEY_LOCAL_FAVOURITES = "local_favourites"
     private const val KEY_LOCAL_FAVOURITES_LEGACY = "local_favourites_ids"
     private const val KEY_ACCENT_CUSTOM = "accent_custom"

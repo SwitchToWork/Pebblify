@@ -109,6 +109,23 @@ internal fun NowPlayingSettings(
             )
         }
 
+        // The player arranged for one hand: artwork to an arc, every control on the right rail.
+        val oneHand by AppSettings.oneHandPlayer.collectAsStateWithLifecycle()
+        row("one hand", "onehand", "player", "layout", "arc", "rail", "reach") {
+            SettingsRow(
+                icon = PebblifyIcons.Person,
+                title = "One-hand player",
+                subtitle = "Artwork to an arc, every control on the right, inside thumb reach",
+                trailing = {
+                    SettingsSwitch(
+                        checked = oneHand,
+                        onCheckedChange = AppSettings::setOneHandPlayer,
+                    )
+                },
+                onClick = { AppSettings.setOneHandPlayer(!oneHand) },
+            )
+        }
+
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(
