@@ -2724,6 +2724,15 @@ internal fun CurrentLyricLine(
      * surface where this is the reading matter needs the line to wrap.
      */
     maxLines: Int = 1,
+    /**
+     * How far the line travels as it changes, as a fraction of its own height.
+     *
+     * The player's strip moves a little because it is one line in a column and the movement reads
+     * as the sheet scrolling. A surface showing three lines at reading size cannot afford it: the
+     * outgoing and incoming lines are both several rows tall, so sliding one past the other draws
+     * them through each other for the whole transition. At zero they cross-fade in place instead.
+     */
+    slideFraction: Float = 0.18f,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2826,10 +2835,10 @@ internal fun CurrentLyricLine(
                     )
                 } else {
                     (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
-                        slideInVertically(animationSpec = tween(duration, easing = FastOutSlowInEasing)) { height -> (height * 0.35f).toInt() })
+                        slideInVertically(animationSpec = tween(duration, easing = FastOutSlowInEasing)) { height -> (height * slideFraction).toInt() })
                         .togetherWith(
                             fadeOut(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
-                                slideOutVertically(animationSpec = tween(duration, easing = FastOutSlowInEasing)) { height -> -(height * 0.35f).toInt() }
+                                slideOutVertically(animationSpec = tween(duration, easing = FastOutSlowInEasing)) { height -> -(height * slideFraction).toInt() }
                         ).using(
                             SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> tween(duration, easing = FastOutSlowInEasing) })
                         )

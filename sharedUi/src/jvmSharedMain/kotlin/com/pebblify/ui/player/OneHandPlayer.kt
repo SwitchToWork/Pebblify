@@ -305,6 +305,10 @@ internal fun OneHandPlayer(
                 // Nothing to open here: the line is the whole lyrics surface.
                 showChevron = false,
                 maxLines = 3,
+                // Cross-fade in place. At reading size a slide draws the outgoing and incoming
+                // lines through each other for the whole transition, because both are several
+                // rows tall and the movement is a fraction of that.
+                slideFraction = 0f,
             )
         }
 
