@@ -57,7 +57,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.ui.graphics.luminance
 import com.pebblify.data.model.CARD_ART_PX
 
 /**
@@ -152,26 +151,19 @@ fun OneHandPlayer(
         val arcCtrlXPx = with(density) { (w * 0.33f).toPx() }
         val arcCtrlYPx = with(density) { (h * 0.55f).toPx() }
 
-        // The full player's backdrop, not a copy of it.
+        // The mesh, which is the backdrop the main player actually uses.
         //
-        // This is the composable the normal mode puts behind its chrome: it prepares the sleeve
-        // once, tones it for a dark theme, and lays its own three-stop scrim over it. My blurred
-        // AsyncImage plus a scrim of my own was an approximation of that, and approximations of a
-        // backdrop read as a different backdrop — which is exactly what you saw at the foot.
-        // Cloned from the player, line for line: the same theme test, the same preparation, the
-        // same call. The theme was hardcoded true here, which is a difference that only shows on
-        // a light theme — and a difference that only shows sometimes is the kind that survives.
-        val backdropDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
-        val blurImage = rememberFullArtworkBlurImage(
-            imageUrl = song.thumbnailUrl,
-            artPx = CARD_ART_PX,
-            prepare = true,
-            darkTheme = backdropDark,
-        )
-        FullArtworkBlurBackdrop(
-            image = blurImage,
+        // FullArtworkBlurBackdrop is for surfaces with no artwork edge to continue from — the
+        // lyrics panel, the queue, a tablet. The main player's backdrop is the mesh: it holds the
+        // sleeve's bottom row above the seam and turns the rest of the cover upside down below
+        // it, so the page reads as the picture carrying on rather than as a blur of it. I used the
+        // wrong one, which is why the foot was a different colour and a different texture.
+        val mesh = rememberArtworkMesh(imageUrl = song.thumbnailUrl)
+        ArtworkMeshBackdrop(
+            mesh = mesh,
             modifier = Modifier.fillMaxSize(),
-            darkTheme = backdropDark,
+            // The arc is the artwork's edge here, so it is where the mesh changes over.
+            seam = { leftY },
         )
 
         // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
