@@ -321,7 +321,7 @@ fun OneHandPlayer(
             Spacer(Modifier.height(9.dp))
             Box(
                 Modifier
-                    .size(54.dp)
+                    .size(56.dp)
                     .clip(CircleShape)
                     .background(accent)
                     // It had no click handler at all: a circle, a colour and an icon, and nothing
@@ -368,16 +368,11 @@ private fun RailButton(
 ) {
     Box(
         Modifier
-            .size(46.dp)
+            // 48dp is the smallest a finger is reliable on; these were 46.
+            .size(48.dp)
             .clip(CircleShape)
             .background(fill)
-            .then(
-                if (enabled) {
-                    Modifier.androidxClickable(onClick)
-                } else {
-                    Modifier
-                },
-            ),
+            .clickable(enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
         Icon(
@@ -389,8 +384,6 @@ private fun RailButton(
     }
 }
 
-private fun Modifier.androidxClickable(onClick: () -> Unit): Modifier =
-    this.clickable(onClick = onClick)
 
 private fun fmt(ms: Long): String {
     val total = (ms / 1000).coerceAtLeast(0)
