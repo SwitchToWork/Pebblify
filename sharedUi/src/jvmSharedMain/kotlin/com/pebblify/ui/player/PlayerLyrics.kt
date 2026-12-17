@@ -2703,6 +2703,20 @@ internal fun CurrentLyricLine(
     durationMs: Long,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    /**
+     * How the line is set.
+     *
+     * The player's strip sits above a scrubber and is set small on purpose. A surface where this
+     * line is the whole reading matter — the one-hand player — needs it at reading size, and
+     * everything else about the strip (the clock, the index, the hand-over) stays the same.
+     */
+    type: TextStyle = PebbleType.row,
+    /**
+     * The disclosure chevron, which says this strip opens the full lyrics screen.
+     *
+     * A surface that does not open anything should not promise that it does.
+     */
+    showChevron: Boolean = true,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2710,7 +2724,7 @@ internal fun CurrentLyricLine(
     // [computeNowPlayingPalette].
     val ink = LocalPlayerLyrics.current ?: LocalPlayerInk.current.value
     val alphas = LocalPlayerAlphas.current
-    val lineStyle = PebbleType.row.copy(
+    val lineStyle = type.copy(
         shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
     )
     if (!isSynced) {
@@ -2844,14 +2858,16 @@ internal fun CurrentLyricLine(
                 )
             }
         }
-        Spacer(Modifier.width(6.dp))
-        // Disclosure hint: this strip opens the full lyrics screen.
-        Icon(
-            imageVector = PebblifyIcons.Chevron,
-            contentDescription = null,
-            tint = ink.copy(alpha = 0.5f),
-            modifier = Modifier.size(14.dp),
-        )
+        if (showChevron) {
+            Spacer(Modifier.width(6.dp))
+            // Disclosure hint: this strip opens the full lyrics screen.
+            Icon(
+                imageVector = PebblifyIcons.Chevron,
+                contentDescription = null,
+                tint = ink.copy(alpha = 0.5f),
+                modifier = Modifier.size(14.dp),
+            )
+        }
     }
 }
 
