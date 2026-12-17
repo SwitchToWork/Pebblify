@@ -1402,49 +1402,8 @@ fun NowPlayingScreen(
     if (oneHand) {
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
-        val lines = lyrics.orEmpty()
-        // The panel's own selection, not a second one.
-        //
-        // It picked the line from the raw playhead, which arrives twice a second — so a line
-        // changed late by up to half a second, and on a track whose words move faster than that
-        // it appeared not to change at all. The panel reads clock.longValue, a per-frame clock,
-        // and so does this now: same playhead, same clock, same index.
-        val oneHandPlayhead = rememberLyricPlayhead(position, lineSynced = lines.any { it.isWordSynced })
-        val oneHandClock = rememberLyricClock(position, oneHandPlayhead, isPlaying)
-        // Keyed on the clock as well as the list.
-        //
-        // derivedStateOf holds whatever the lambda captured when it was created, so keying only
-        // on `lines` meant a clock that was ever replaced left this reading a dead one — the index
-        // froze at whatever it was, and the lyrics stopped changing entirely. That is a silent
-        // failure: nothing throws, the line just never moves.
-        // The clock where it is running, the playhead where it is not.
-        //
-        // A lyric clock holds whenever playback reads as paused, buffering, or the app is not
-        // judged foreground — and a held clock means a frozen line, with nothing thrown to say
-        // so. The playhead keeps arriving either way, so taking the later of the two cannot make
-        // the lyrics wrong; it only stops them stopping. Worst case the line changes on the
-        // playhead's own half-second beat instead of per frame.
-        val currentIndex by remember(lines, oneHandClock) {
-            derivedStateOf {
-                val clockMs = oneHandClock.longValue
-                val floorMs = position.positionMs
-                val at = if (clockMs > floorMs) clockMs else floorMs
-                lines.indexOfLast { it.timeMs <= at }
-            }
-        }
-        // A gap line is an empty one — an intro, an instrumental break. The panel shows the note
-        // for it; here the last sung line stays up rather than the words vanishing.
-        val shownLine = remember(currentIndex, lines) {
-            val at = lines.getOrNull(currentIndex)
-            when {
-                // Before the first line — every track that opens on an intro. There is nothing
-                // behind the playhead to hold, so the first sung line is what is coming.
-                currentIndex < 0 -> lines.firstOrNull { !it.isGap }
-                at != null && !at.isGap -> at
-                // A gap: hold the last line that was actually sung.
-                else -> lines.take(currentIndex + 1).lastOrNull { !it.isGap }
-            }
-        }
+        // The strip picks its own line: it is given the lyrics, the clock and the playhead.
+        val oneHandPlayhead = rememberLyricPlayhead(position)
         // The player's own fling, on the whole screen — the same modifier the portrait player
         // hangs at 2083. Returning early skipped it, which is why a sideways swipe did nothing
         // here while it changed the track everywhere else.
@@ -1466,10 +1425,10 @@ fun NowPlayingScreen(
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
-            lyricLine = shownLine?.text,
-            lyricLineObject = shownLine,
-            clock = oneHandClock,
+            lyrics = lyrics.orEmpty(),
+            trackKey = position,
             position = position,
+            playhead = oneHandPlayhead,
             durationMs = durationMs,
             hasPrevious = hasPrevious,
             hasNext = hasNext,

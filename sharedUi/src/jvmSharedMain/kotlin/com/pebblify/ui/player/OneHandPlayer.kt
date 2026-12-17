@@ -47,7 +47,6 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.Surface
-import com.pebblify.data.lyrics.LyricLine
 import com.pebblify.playback.PlaybackPosition
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -58,7 +57,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.MaterialTheme
 import com.pebblify.data.model.CARD_ART_PX
 import com.pebblify.ui.theme.rememberNowPlayingPalette
-import androidx.compose.runtime.MutableLongState
+import com.pebblify.data.lyrics.LyricLine
 
 /**
  * The player, arranged for one hand.
@@ -83,14 +82,13 @@ fun OneHandPlayer(
     hasPrevious: Boolean,
     hasNext: Boolean,
     isLiked: Boolean,
-    /** The line being sung, if the track has synced lyrics. */
-    lyricLine: String? = null,
-    /** The same line as an object, which is what the animation needs. */
-    lyricLineObject: LyricLine? = null,
+    /** The track's lyrics, in full: the strip below picks the line itself. */
+    lyrics: List<LyricLine> = emptyList(),
+    /** What the lyric clock is keyed on — the track. */
+    trackKey: Any,
     /** The playhead the lyric clock runs on. */
     position: PlaybackPosition,
-    /** The running lyric clock, so the line and its words share one time. */
-    clock: MutableLongState,
+    playhead: LyricPlayhead,
     onSeek: (Long) -> Unit,
     onPlayPause: () -> Unit,
     onPrevious: () -> Unit,
@@ -278,22 +276,23 @@ fun OneHandPlayer(
 
         // The sung line, directly under the arc — the panel's own call, so it sweeps, glows and
         // rises exactly as it does there.
-        lyricLineObject?.let { line ->
-            OneHandLyricLine(
-                line = line,
-                clock = clock,
-                style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+        if (lyrics.isNotEmpty()) {
+            // The player's own strip, not a second one.
+            //
+            // CurrentLyricLine owns the clock, the index, the transition and the gaps, and the
+            // normal player has been using it all along. Every fault this screen had with its
+            // lyrics — the late line, the blank intro, the frozen index, the transition that was
+            // longer than the gap between lines — came from my copy of it.
+            CurrentLyricLine(
+                lines = lyrics,
+                trackKey = trackKey,
+                playhead = playhead,
+                isPlaying = isPlaying,
+                durationMs = durationMs,
+                onClick = {},
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    // Just under the arc's lowest point, which is where the wash begins, and
-                    // stopping short of the rail so a long line cannot run under the buttons.
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
-                    // Bounded, and clipped.
-                    //
-                    // A wrapped line of four rows grew straight into the artist and title at
-                    // the foot of the screen — the two ran through each other. The space
-                    // between the arc and the footer is what the lyrics may have; past that
-                    // they stop rather than spill.
                     .heightIn(max = h * 0.22f)
                     .clipToBounds(),
             )

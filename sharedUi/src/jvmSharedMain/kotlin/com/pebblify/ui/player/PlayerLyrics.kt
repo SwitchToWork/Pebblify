@@ -2695,7 +2695,7 @@ private fun String.stripParens(): String = replace("(", "").replace(")", "").tri
  * fade, respecting [PlayerSettings.reduceAnimation].
  */
 @Composable
-private fun CurrentLyricLine(
+internal fun CurrentLyricLine(
     lines: List<LyricLine>,
     trackKey: Any,
     playhead: LyricPlayhead,
@@ -3169,81 +3169,4 @@ internal fun rememberLyricsTranslation(
         toggleTranslation = toggleTranslation,
         toggleRomanization = toggleRomanization,
     )
-}
-
-
-/**
- * One line of lyrics for a surface that is not the panel.
- *
- * This is the panel's own call, not a paraphrase of it: the same PanelVoice, the same playhead, the
- * same clock, the same bloom that fades in and out with the line rather than switching. An earlier
- * version of this went to SweptLyricLine directly and lost the ink, the dim tail and the glow
- * setting, which is why the one-hand player's lyrics looked nothing like the rest of the app.
- */
-@Composable
-internal fun OneHandLyricLine(
-    line: LyricLine,
-    clock: MutableLongState,
-    style: TextStyle,
-    modifier: Modifier = Modifier,
-) {
-    val glowing by PlayerSettings.textGlow.collectAsStateWithLifecycle()
-    val glow by animateFloatAsState(
-        targetValue = if (glowing) GLOW_ALPHA else 0f,
-        animationSpec = tween(durationMillis = 420),
-        label = "oneHandLyricGlow",
-    )
-    // The hand-over between lines, which is the panel's own transition — see its AnimatedContent
-    // at 2798. Without it a new line replaced the old one in a single frame, so the words appeared
-    // from nowhere instead of rising in as the last one left.
-    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
-    AnimatedContent(
-        targetState = line,
-        transitionSpec = {
-            // 180ms, not the panel's 340.
-            //
-            // The panel shows a column of lines, so a third of a second of fade is one line
-            // arriving among others. This shows ONE line: for those 340ms the old line is still
-            // mostly what you read, so every change felt late by that much — and on a fast verse,
-            // where lines are closer together than the transition, the outgoing one never
-            // finished leaving and the words appeared not to change at all.
-            val duration = if (reduceAnimation) 0 else 180
-            if (reduceAnimation) {
-                (fadeIn(snap()) togetherWith fadeOut(snap())).using(
-                    SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() }),
-                )
-            } else {
-                (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
-                    slideInVertically(
-                        animationSpec = tween(duration, easing = FastOutSlowInEasing),
-                    ) { height -> (height * 0.18f).toInt() })
-                    .togetherWith(
-                        fadeOut(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
-                            slideOutVertically(
-                                animationSpec = tween(duration, easing = FastOutSlowInEasing),
-                            ) { height -> -(height * 0.18f).toInt() },
-                    ).using(
-                    SizeTransform(
-                        clip = false,
-                        sizeAnimationSpec = { _, _ -> tween(duration, easing = FastOutSlowInEasing) },
-                    ),
-                )
-            }
-        },
-        label = "oneHandLyricTransition",
-        modifier = modifier,
-    ) { shown ->
-        PanelVoice(
-            line = shown,
-            clock = clock,
-            style = style,
-            isActive = true,
-            sung = false,
-            synced = true,
-            browsing = false,
-            glowAlpha = glow,
-            room = GLOW_ROOM,
-            alignEnd = false,
-        )
-    }
 }
