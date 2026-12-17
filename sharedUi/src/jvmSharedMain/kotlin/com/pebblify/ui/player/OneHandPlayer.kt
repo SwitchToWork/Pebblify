@@ -48,14 +48,12 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.Surface
-import androidx.compose.ui.graphics.Brush
 import com.pebblify.data.lyrics.LyricLine
 import com.pebblify.playback.PlaybackPosition
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.ui.draw.blur
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clipToBounds
 
@@ -105,7 +103,6 @@ fun OneHandPlayer(
     val accent = palette.accent
     val ink = palette.onBackground
     val quiet = palette.onBackgroundVariant
-    val page = palette.background
     val rail = palette.elevated
     // The glyph on the accent: whichever of black or white this record's accent can carry.
     val onAccent = if (accent.red * 0.299f + accent.green * 0.587f + accent.blue * 0.114f > 0.55f) {
@@ -131,7 +128,8 @@ fun OneHandPlayer(
     BoxWithConstraints(
         modifier
             .fillMaxSize()
-            .background(page)
+            // No fill here: the backdrop lays its own fallback under the blur, the same one the
+            // normal player uses.
             // No status-bar inset on the root: the full player runs its artwork under the
             // status bar, and insetting here left a band of flat page colour above the picture
             // that the normal mode does not have. Nothing in this layout sits high enough to go
@@ -151,19 +149,20 @@ fun OneHandPlayer(
         val arcCtrlXPx = with(density) { (w * 0.33f).toPx() }
         val arcCtrlYPx = with(density) { (h * 0.55f).toPx() }
 
-        // The sleeve again, blurred, behind the whole page.
+        // The full player's backdrop, not a copy of it.
         //
-        // The old player blurs the artwork under its chrome and that is what the page reads as.
-        // The one-hand player used the palette's wash instead — a flat colour derived from the
-        // picture, which is not the same thing and does not look like it: a colour has no
-        // structure, and the eye can tell a blur from a fill at a glance.
-        AsyncImage(
-            model = song.thumbnailUrl,
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            modifier = Modifier
-                .fillMaxSize()
-                .blur(64.dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded),
+        // This is the composable the normal mode puts behind its chrome: it prepares the sleeve
+        // once, tones it for a dark theme, and lays its own three-stop scrim over it. My blurred
+        // AsyncImage plus a scrim of my own was an approximation of that, and approximations of a
+        // backdrop read as a different backdrop — which is exactly what you saw at the foot.
+        val blurImage = rememberFullArtworkBlurImage(
+            imageUrl = song.thumbnailUrl,
+            darkTheme = true,
+        )
+        FullArtworkBlurBackdrop(
+            image = blurImage,
+            modifier = Modifier.fillMaxSize(),
+            darkTheme = true,
         )
 
         // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
@@ -196,32 +195,6 @@ fun OneHandPlayer(
                 moveTo(a.x, a.y)
                 quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
             }
-            // A scrim over the blurred sleeve: enough to read the lyrics on, not enough to
-            // turn the blur back into a flat colour — which is what it was.
-            val below = Path().apply {
-                val a = arc.point(0f)
-                val b = arc.point(1f)
-                moveTo(a.x, a.y)
-                quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
-                lineTo(size.width, size.height)
-                lineTo(0f, size.height)
-                close()
-            }
-            // The full player's own scrim, stop for stop: three positions at 0, 0.55 and 1 with
-            // the alphas the backdrop uses. A two-stop gradient of my own was close enough to
-            // look wrong — the sleeve came through too strongly at the top and not enough at the
-            // foot, which is the opposite of what the scrim is for.
-            drawPath(
-                below,
-                brush = Brush.verticalGradient(
-                    0f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[0], 0f, 0f),
-                    0.55f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[1], 0f, 0f),
-                    1f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[2], 0f, 0f),
-                    startY = arc.point(0f).y,
-                    endY = size.height,
-                ),
-            )
-
             drawPath(track, color = quiet.copy(alpha = 0.6f), style = Stroke(width = 3.dp.toPx()))
             val played = Path().apply {
                 val a = arc.pointAtFraction(0f)
