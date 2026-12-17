@@ -46,6 +46,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.ui.graphics.GenericShape
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
 
 /**
  * The player, arranged for one hand.
@@ -229,12 +232,26 @@ fun OneHandPlayer(
 
         // The sung line, where the eye already is.
         if (!lyricLine.isNullOrBlank()) {
+            // The word being sung is drawn heavier than the rest of the line — the effect the
+            // reference has, and the reason the lyrics are the hero rather than a strip.
+            val styled = remember(lyricLine, lyricProgress) {
+                val words = lyricLine!!.split(' ')
+                val at = (lyricProgress * words.size).toInt().coerceIn(0, words.size - 1)
+                buildAnnotatedString {
+                    words.forEachIndexed { index, word ->
+                        if (index > 0) append(' ')
+                        withStyle(SpanStyle(fontWeight = if (index == at) FontWeight.Black else FontWeight.SemiBold)) {
+                            append(word)
+                        }
+                    }
+                }
+            }
             Text(
-                lyricLine!!,
+                styled,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = h * 0.70f, end = 96.dp),
-                style = PebbleType.title.copy(fontWeight = FontWeight.Bold),
+                style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 color = ink,
                 maxLines = 3,
             )

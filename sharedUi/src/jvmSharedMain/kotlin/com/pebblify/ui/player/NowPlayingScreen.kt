@@ -1403,14 +1403,30 @@ fun NowPlayingScreen(
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
         val offset by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
-        val current = remember(position.positionMs, lyrics, offset) {
-            lyrics?.lastOrNull { it.timeMs <= position.positionMs + offset }
+        val at = position.positionMs + offset
+        val lines = lyrics.orEmpty()
+        // The line being sung — or the first one, when the playhead has not reached it yet.
+        //
+        // lastOrNull alone showed nothing for the opening seconds of every track, because no
+        // line has started at 0:09. A lyrics panel shows what is coming; so does this now.
+        val currentIndex = remember(at, lines) {
+            val found = lines.indexOfLast { it.timeMs <= at }
+            if (found >= 0) found else if (lines.isEmpty()) -1 else 0
+        }
+        val current = lines.getOrNull(currentIndex)
+        // How far through that line, for the word-level weight.
+        val progressInLine = remember(at, current) {
+            val line = current ?: return@remember 0f
+            val next = lines.getOrNull(currentIndex + 1)?.timeMs ?: durationMs
+            val span = (next - line.timeMs).coerceAtLeast(1L)
+            ((at - line.timeMs).toFloat() / span).coerceIn(0f, 1f)
         }
         OneHandPlayer(
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
             lyricLine = current?.text,
+            lyricProgress = progressInLine,
             durationMs = durationMs,
             hasPrevious = hasPrevious,
             hasNext = hasNext,
