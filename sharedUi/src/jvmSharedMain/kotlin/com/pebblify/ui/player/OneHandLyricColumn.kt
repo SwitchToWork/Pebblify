@@ -37,6 +37,8 @@ internal fun OneHandLyricColumn(
     lines: List<LyricLine>,
     clock: MutableLongState,
     type: TextStyle,
+    /** The ink the lines are set in — the player's own, not the page's. */
+    ink: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
     /** How many lines to show, centred on the one being sung. */
     window: Int = 5,
@@ -63,21 +65,34 @@ internal fun OneHandLyricColumn(
             val index = start + offset
             if (line.isGap) return@forEachIndexed
             val state = LyricLineStates.of(index, activeIndex)
-            Text(
-                text = line.text,
-                style = type,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.graphicsLayer {
-                    val scale = LyricLineStates.restingScale(state)
-                    scaleX = scale
-                    scaleY = scale
-                    // Left-aligned growth, so a zooming line does not push its own start off the
-                    // edge it is anchored to.
-                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
-                    alpha = LyricLineStates.restingAlpha(state)
-                },
-            )
+            val layer = Modifier.graphicsLayer {
+                val scale = LyricLineStates.restingScale(state)
+                scaleX = scale
+                scaleY = scale
+                // Left-aligned growth, so a zooming line does not push its own start off the
+                // edge it is anchored to.
+                transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                alpha = LyricLineStates.restingAlpha(state)
+            }
+            if (state == LyricLineState.ACTIVE) {
+                // Only the line being sung blooms. A halo behind every line would be a page of
+                // haloes with no way to tell which one to read.
+                BloomingLyricLine(
+                    text = line.text,
+                    style = type.copy(fontWeight = LyricLineStates.restingWeight(state)),
+                    color = ink,
+                    modifier = layer,
+                )
+            } else {
+                Text(
+                    text = line.text,
+                    style = type.copy(fontWeight = LyricLineStates.restingWeight(state)),
+                    color = ink,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = layer,
+                )
+            }
         }
     }
 }

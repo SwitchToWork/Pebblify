@@ -295,6 +295,7 @@ internal fun OneHandPlayer(
                 lines = lyrics,
                 clock = rememberLyricClock(trackKey, playhead, isPlaying),
                 type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+                ink = ink,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
