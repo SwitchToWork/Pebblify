@@ -45,12 +45,14 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.graphics.GenericShape
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import com.pebblify.ui.theme.rememberArtworkPalette
 import com.pebblify.data.lyrics.LyricWord
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.platform.LocalDensity
 
 /**
  * The player, arranged for one hand.
@@ -130,20 +132,14 @@ fun OneHandPlayer(
         // The arc, in dp, so the drawing, the touch and the labels all agree on where it is.
         val leftY = h * 0.64f
         val rightY = h * 0.49f
-        val arcShape = remember(w, h) {
-            GenericShape { size, _ ->
-                moveTo(0f, size.height * 0.64f)
-                quadraticBezierTo(
-                    size.width * 0.33f,
-                    size.height * 0.55f,
-                    size.width,
-                    size.height * 0.49f,
-                )
-                lineTo(size.width, 0f)
-                lineTo(0f, 0f)
-                close()
-            }
-        }
+        // The arc in pixels, from the screen's height — not the image's. A Shape is asked to
+        // draw inside its own bounds, and the arc is measured against the whole screen, so the
+        // cover is clipped with a path instead.
+        val density = LocalDensity.current
+        val arcLeftPx = with(density) { leftY.toPx() }
+        val arcRightPx = with(density) { rightY.toPx() }
+        val arcCtrlXPx = with(density) { (w * 0.33f).toPx() }
+        val arcCtrlYPx = with(density) { (h * 0.55f).toPx() }
 
         // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
         // which is the whole idea: one shape, not a picture with a divider under it.
@@ -155,7 +151,16 @@ fun OneHandPlayer(
                 .fillMaxWidth()
                 .height(h * 0.68f)
                 .align(Alignment.TopCenter)
-                .clip(arcShape),
+                .drawWithContent {
+                    val floor = Path().apply {
+                        moveTo(0f, arcLeftPx)
+                        quadraticBezierTo(arcCtrlXPx, arcCtrlYPx, size.width, arcRightPx)
+                        lineTo(size.width, 0f)
+                        lineTo(0f, 0f)
+                        close()
+                    }
+                    clipPath(floor) { this@drawWithContent.drawContent() }
+                },
         )
 
         Canvas(Modifier.fillMaxSize()) {
