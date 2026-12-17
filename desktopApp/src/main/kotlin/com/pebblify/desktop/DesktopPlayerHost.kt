@@ -216,6 +216,26 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
      * Speed is a plain multiplier held in memory; the per-track offset is read and written
      * against the track's own key, which is what the phone does.
      */
+    /**
+     * The lyric engines, and the automix analysis hook.
+     *
+     * Six switches the shared interface gained for the phone's lyrics panel, plus a hook with a
+     * default body. The desktop never declared any of them, so the module stopped compiling when
+     * they were added — and it had no build to say so.
+     *
+     * The defaults match the phone's: the old panel on, the newer engines off, since a switch
+     * that starts on is a change nobody asked for.
+     */
+    override val appleLyrics = MutableStateFlow(false)
+    override val echoLyrics = MutableStateFlow(false)
+    override val appleClockLyrics = MutableStateFlow(false)
+    override val bitChordLyrics = MutableStateFlow(false)
+    override val directLyrics = MutableStateFlow(false)
+    override val autoTranslateLyrics = MutableStateFlow(false)
+
+    /** The phone runs an analysis pass here; the desktop's automix needs none. */
+    override fun forceAutomixAnalysis() = Unit
+
     override val lyricsSpeed = MutableStateFlow(1f)
 
     override fun setLyricsSpeed(value: Float) {
