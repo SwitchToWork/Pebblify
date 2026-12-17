@@ -116,63 +116,73 @@ internal fun AboutAppPage() {
         // Read from Telegram's own public preview page — there is no open API for a channel's
         // member count, so the page it serves to a browser is the source. Until it loads the
         // handle stands in, which needs no network at all.
-        SettingsGroup(header = "Support") {
-            var channel by remember { mutableStateOf<com.pebblify.data.TelegramChannel?>(null) }
+        SettingsGroup(header = "Channels") {
+            // Every channel, not one. The support channel is where a problem is reported and
+            // the maintainer's is where the work is talked about, so both are here, each with
+            // its own live picture and member line read from Telegram's preview page.
+            var loaded by remember { mutableStateOf<Map<String, com.pebblify.data.TelegramChannel>>(emptyMap()) }
             LaunchedEffect(Unit) {
-                channel = runCatching {
-                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                        com.pebblify.data.fetchTelegramChannel()
-                    }
-                }.getOrNull()
+                loaded = com.pebblify.data.TELEGRAM_CHANNELS.associate { (handle, _) ->
+                    handle to runCatching {
+                        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                            com.pebblify.data.fetchTelegramChannel(handle)
+                        }
+                    }.getOrNull()
+                }.filterValues { it != null }
+                    .mapValues { it.value!! }
             }
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable { openLink(context, com.pebblify.data.TELEGRAM_CHANNEL_URL) }
-                    .padding(horizontal = 18.dp, vertical = 13.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(
-                    Modifier.size(46.dp).clip(CircleShape).background(pebble.soft),
-                    contentAlignment = Alignment.Center,
+            com.pebblify.data.TELEGRAM_CHANNELS.forEachIndexed { index, (handle, url) ->
+                if (index > 0) RowDivider()
+                val channel = loaded[handle]
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { openLink(context, url) }
+                        .padding(horizontal = 18.dp, vertical = 13.dp),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    val photo = channel?.photoUrl
-                    if (photo != null) {
-                        coil3.compose.AsyncImage(
-                            model = photo,
-                            contentDescription = null,
-                            contentScale = ContentScale.Crop,
-                            modifier = Modifier.fillMaxSize(),
+                    Box(
+                        Modifier.size(46.dp).clip(CircleShape).background(pebble.soft),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        val photo = channel?.photoUrl
+                        if (photo != null) {
+                            coil3.compose.AsyncImage(
+                                model = photo,
+                                contentDescription = null,
+                                contentScale = ContentScale.Crop,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                        } else {
+                            Icon(
+                                imageVector = PebblifyIcons.Forum,
+                                contentDescription = null,
+                                tint = pebble.accentDeep,
+                                modifier = Modifier.size(22.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            channel?.title ?: handle,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onBackground,
+                            maxLines = 1,
                         )
-                    } else {
-                        Icon(
-                            imageVector = PebblifyIcons.Forum,
-                            contentDescription = null,
-                            tint = pebble.accentDeep,
-                            modifier = Modifier.size(22.dp),
+                        Text(
+                            // Telegram's own wording while it lasts, the handle until it arrives.
+                            channel?.members ?: "@$handle",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                }
-                Spacer(Modifier.width(14.dp))
-                Column(Modifier.weight(1f)) {
                     Text(
-                        channel?.title ?: "WorkFluentlySupport",
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onBackground,
-                        maxLines = 1,
-                    )
-                    Text(
-                        // Telegram's own wording while it lasts, the handle until it arrives.
-                        channel?.members ?: "@WorkFluentlySupport",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        "Join",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = pebble.accent,
                     )
                 }
-                Text(
-                    "Join",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = pebble.accent,
-                )
             }
         }
 
@@ -353,7 +363,9 @@ private fun Change(title: String, detail: String) {
     }
 }
 
-private const val TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
+// The creator row opens the maintainer's own channel, not the support one: the row
+// is about the person, and that is where the person posts.
+private const val TELEGRAM_URL = "https://t.me/MockUpToAlive"
 
 /** Opens a link, or does nothing when no app can take it. */
 private fun openLink(context: android.content.Context, url: String) {

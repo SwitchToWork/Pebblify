@@ -13,6 +13,21 @@ data class TelegramChannel(
 internal const val TELEGRAM_CHANNEL = "WorkFluentlySupport"
 internal const val TELEGRAM_CHANNEL_URL = "https://t.me/$TELEGRAM_CHANNEL"
 
+/** The maintainer's own channel, shown beside the support one. */
+internal const val TELEGRAM_DEV_CHANNEL = "MockUpToAlive"
+internal const val TELEGRAM_DEV_CHANNEL_URL = "https://t.me/$TELEGRAM_DEV_CHANNEL"
+
+/**
+ * Both channels, in the order they are shown.
+ *
+ * Support first because that is where a problem is reported; the maintainer's own channel
+ * second, because it is where the work is talked about.
+ */
+val TELEGRAM_CHANNELS: List<Pair<String, String>> = listOf(
+    TELEGRAM_CHANNEL to TELEGRAM_CHANNEL_URL,
+    TELEGRAM_DEV_CHANNEL to TELEGRAM_DEV_CHANNEL_URL,
+)
+
 private val Title = Regex("""<meta property="og:title" content="([^"]+)"""")
 private val Photo = Regex("""<meta property="og:image" content="([^"]+)"""")
 private val Members = Regex("""tgme_page_extra">([^<]+)<""")
@@ -28,8 +43,10 @@ private val Members = Regex("""tgme_page_extra">([^<]+)<""")
  * need the network. Nothing is cached: the number is only shown when it was just read,
  * because a member count that is a day old is worse than no count.
  */
-fun fetchTelegramChannel(): TelegramChannel? = runCatching {
-    val conn = (URL(TELEGRAM_CHANNEL_URL).openConnection() as HttpURLConnection).apply {
+fun fetchTelegramChannel(
+    handle: String = TELEGRAM_CHANNEL,
+): TelegramChannel? = runCatching {
+    val conn = (URL("https://t.me/$handle").openConnection() as HttpURLConnection).apply {
         connectTimeout = 8_000
         readTimeout = 8_000
         setRequestProperty("Accept-Language", "en")

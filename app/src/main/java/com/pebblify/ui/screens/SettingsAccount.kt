@@ -73,5 +73,15 @@ internal fun AccountSettings(
                 onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
             )
         }
+        // The maintainer's own channel, beside the support one — the same pair the About page
+        // and the end of setup show, so the two do not disagree about where to go.
+        row("MockUpToAlive", "channel", "dev", "telegram", "updates") {
+            SettingsRow(
+                icon = PebblifyIcons.Forum,
+                title = "MockUpToAlive",
+                subtitle = "The maintainer's channel — updates and work in progress",
+                onClick = { openCommunityLink(context, COMMUNITY_DEV_TELEGRAM_URL) },
+            )
+        }
     }
 }

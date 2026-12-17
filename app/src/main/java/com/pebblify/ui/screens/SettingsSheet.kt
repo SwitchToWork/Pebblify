@@ -720,6 +720,9 @@ internal fun AccountCard(
 /** Support and release notes. */
 internal const val COMMUNITY_TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
 
+/** The maintainer's own channel, shown beside the support one. */
+internal const val COMMUNITY_DEV_TELEGRAM_URL = "https://t.me/MockUpToAlive"
+
 
 internal fun openCommunityLink(context: Context, url: String) {
     runCatching {
