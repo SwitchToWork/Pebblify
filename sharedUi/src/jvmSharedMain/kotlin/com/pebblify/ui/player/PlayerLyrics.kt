@@ -3196,17 +3196,50 @@ internal fun OneHandLyricLine(
         animationSpec = tween(durationMillis = 420),
         label = "oneHandLyricGlow",
     )
-    PanelVoice(
-        line = line,
-        clock = clock,
-        style = style,
-        isActive = true,
-        sung = false,
-        synced = true,
-        browsing = false,
-        glowAlpha = glow,
-        room = GLOW_ROOM,
-        alignEnd = false,
+    // The hand-over between lines, which is the panel's own transition — see its AnimatedContent
+    // at 2798. Without it a new line replaced the old one in a single frame, so the words appeared
+    // from nowhere instead of rising in as the last one left.
+    val reduceAnimation by PlayerSettings.reduceAnimation.collectAsStateWithLifecycle()
+    AnimatedContent(
+        targetState = line,
+        transitionSpec = {
+            val duration = if (reduceAnimation) 0 else 340
+            if (reduceAnimation) {
+                (fadeIn(snap()) togetherWith fadeOut(snap())).using(
+                    SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() }),
+                )
+            } else {
+                (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
+                    slideInVertically(
+                        animationSpec = tween(duration, easing = FastOutSlowInEasing),
+                    ) { height -> (height * 0.35f).toInt() })
+                    .togetherWith(
+                        fadeOut(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
+                            slideOutVertically(
+                                animationSpec = tween(duration, easing = FastOutSlowInEasing),
+                            ) { height -> -(height * 0.35f).toInt() },
+                    ).using(
+                    SizeTransform(
+                        clip = false,
+                        sizeAnimationSpec = { _, _ -> tween(duration, easing = FastOutSlowInEasing) },
+                    ),
+                )
+            }
+        },
+        label = "oneHandLyricTransition",
         modifier = modifier,
-    )
+    ) { shown ->
+        PanelVoice(
+            line = shown,
+            clock = clock,
+            style = style,
+            isActive = true,
+            sung = false,
+            synced = true,
+            browsing = false,
+            glowAlpha = glow,
+            room = GLOW_ROOM,
+            alignEnd = false,
+        )
+    }
 }
