@@ -12,7 +12,21 @@ import kotlinx.coroutines.flow.MutableStateFlow
 object UpdatePageRequest {
     val open = MutableStateFlow(false)
 
+    /**
+     * What changed, without the check.
+     *
+     * The update page answers "should I install this"; this one answers "what changed in the
+     * build I already have". Same source, different question, so they are different screens
+     * rather than one screen with a mode.
+     */
+    val whatsNew = MutableStateFlow(false)
+
     fun request() { open.value = true }
 
-    fun clear() { open.value = false }
+    fun requestWhatsNew() { whatsNew.value = true }
+
+    fun clear() {
+        open.value = false
+        whatsNew.value = false
+    }
 }

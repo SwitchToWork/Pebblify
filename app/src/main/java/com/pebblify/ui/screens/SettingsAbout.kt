@@ -187,6 +187,41 @@ internal fun AboutAppPage() {
         }
 
         SettingsGroup(header = "This build") {
+            // What changed, one tap from the version it changed to. The update page answers
+            // "should I install"; this answers "what did I just get".
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew() }
+                    .padding(horizontal = 18.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    imageVector = PebblifyIcons.Spark,
+                    contentDescription = null,
+                    tint = pebble.accentDeep,
+                    modifier = Modifier.size(22.dp),
+                )
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        "What's new",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    Text(
+                        "What changed in this build, and the ones before it",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    "Open",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = pebble.accent,
+                )
+            }
+            RowDivider()
             // Seven taps here opens the Hall of Fame and asks for the password.
             //
             // A plain build number. The seven taps that used to open the Hall of Fame

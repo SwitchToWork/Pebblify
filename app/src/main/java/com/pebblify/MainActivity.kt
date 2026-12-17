@@ -513,6 +513,8 @@ class MainActivity : AppCompatActivity() {
             // children of this screen and cannot draw over it themselves.
             val showUpdatePage by com.pebblify.ui.screens.UpdatePageRequest.open
                 .collectAsStateWithLifecycle()
+            val showWhatsNew by com.pebblify.ui.screens.UpdatePageRequest.whatsNew
+                .collectAsStateWithLifecycle()
             var onboardingReveal by remember { mutableFloatStateOf(0f) }
             val replayOnboarding by OnboardingState.replay.collectAsStateWithLifecycle()
             LaunchedEffect(replayOnboarding) {
@@ -736,6 +738,11 @@ class MainActivity : AppCompatActivity() {
                     // opened on purpose, and it carries the action that replaces the app.
                     if (showUpdatePage) {
                         com.pebblify.ui.screens.UpdateScreen(
+                            onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
+                        )
+                    }
+                    if (showWhatsNew) {
+                        com.pebblify.ui.screens.WhatsNewScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
                         )
                     }
