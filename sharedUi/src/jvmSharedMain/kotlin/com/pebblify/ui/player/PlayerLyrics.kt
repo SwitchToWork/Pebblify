@@ -670,7 +670,7 @@ private fun nanosToMs(nanos: Long): Double = nanos / 1_000_000.0
  * whole line would recompose sixty times a second.
  */
 @Composable
-private fun rememberLyricClock(
+internal fun rememberLyricClock(
     trackKey: Any,
     playhead: LyricPlayhead,
     isPlaying: Boolean,
@@ -763,7 +763,7 @@ private const val SAME_CLOCK_NANOS = 250_000_000L
  * note rather than a drop shadow sitting under the line.
  */
 @Composable
-private fun SweptLyricLine(
+internal fun SweptLyricLine(
     line: LyricLine,
     clock: MutableLongState,
     style: TextStyle,
@@ -3168,5 +3168,39 @@ internal fun rememberLyricsTranslation(
         status = status,
         toggleTranslation = toggleTranslation,
         toggleRomanization = toggleRomanization,
+    )
+}
+
+
+/**
+ * One line of lyrics, swept, glowing and rising, for a surface that is not the panel.
+ *
+ * The one-hand player shows a single line where the eye already is, and it should move like the
+ * panel's does — the sung word lit, the halo bleeding past the letter, the line rising as it
+ * arrives. Those three are what [SweptLyricLine] already does; this is the door to it, so the
+ * player does not grow a second, approximate copy of the animation.
+ */
+@Composable
+internal fun OneHandLyricLine(
+    line: LyricLine,
+    position: PlaybackPosition,
+    isPlaying: Boolean,
+    style: TextStyle,
+    ink: Color,
+    modifier: Modifier = Modifier,
+) {
+    val playhead = rememberLyricPlayhead(position, lineSynced = line.isWordSynced)
+    val clock = rememberLyricClock(line, playhead, isPlaying)
+    SweptLyricLine(
+        line = line,
+        clock = clock,
+        style = style,
+        dimAlpha = 1f,
+        ink = ink,
+        modifier = modifier,
+        glowAlpha = 0.55f,
+        glowRoom = 10.dp,
+        feather = true,
+        rise = true,
     )
 }

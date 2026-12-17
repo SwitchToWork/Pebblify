@@ -1414,21 +1414,13 @@ fun NowPlayingScreen(
             if (found >= 0) found else if (lines.isEmpty()) -1 else 0
         }
         val current = lines.getOrNull(currentIndex)
-        // How far through that line, for the word-level weight.
-        val progressInLine = remember(at, current) {
-            val line = current ?: return@remember 0f
-            val next = lines.getOrNull(currentIndex + 1)?.timeMs ?: durationMs
-            val span = (next - line.timeMs).coerceAtLeast(1L)
-            ((at - line.timeMs).toFloat() / span).coerceIn(0f, 1f)
-        }
         OneHandPlayer(
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
             lyricLine = current?.text,
-            lyricWords = current?.words.orEmpty(),
-            lyricPositionMs = at,
-            lyricProgress = progressInLine,
+            lyricLineObject = current,
+            position = position,
             durationMs = durationMs,
             hasPrevious = hasPrevious,
             hasNext = hasNext,

@@ -45,17 +45,15 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.withStyle
 import com.pebblify.ui.theme.rememberArtworkPalette
-import com.pebblify.data.lyrics.LyricWord
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Brush
+import com.pebblify.data.lyrics.LyricLine
+import com.pebblify.playback.PlaybackPosition
 
 /**
  * The player, arranged for one hand.
@@ -82,18 +80,10 @@ fun OneHandPlayer(
     isLiked: Boolean,
     /** The line being sung, if the track has synced lyrics. */
     lyricLine: String? = null,
-    /**
-     * That line's words, with the times they are sung.
-     *
-     * The weight follows these rather than spreading the line's duration evenly across its
-     * words: a line is not a metronome, and "Do **you** think" has to land on *you* when *you*
-     * is sung, not when a third of the line has passed.
-     */
-    lyricWords: List<LyricWord> = emptyList(),
-    /** Where the playhead is, for picking the word out of [lyricWords]. */
-    lyricPositionMs: Long = 0L,
-    /** Fallback when there are no word times: how far through the line, 0f to 1f. */
-    lyricProgress: Float = 0f,
+    /** The same line as an object, which is what the animation needs. */
+    lyricLineObject: LyricLine? = null,
+    /** The playhead the lyric clock runs on. */
+    position: PlaybackPosition,
     onSeek: (Long) -> Unit,
     onPlayPause: () -> Unit,
     onPrevious: () -> Unit,
@@ -259,47 +249,17 @@ fun OneHandPlayer(
             color = ink,
         )
 
-        // The sung line, where the eye already is.
-        if (!lyricLine.isNullOrBlank()) {
-            // The word being sung is drawn heavier than the rest of the line — the effect the
-            // reference has, and the reason the lyrics are the hero rather than a strip.
-            val styled = remember(lyricLine, lyricWords, lyricPositionMs, lyricProgress) {
-                val timed = lyricWords
-                if (timed.isNotEmpty()) {
-                    // The word being sung, from its own times.
-                    val singing = timed.indexOfLast { it.startMs <= lyricPositionMs }
-                        .let { if (it >= 0) it else 0 }
-                    buildAnnotatedString {
-                        timed.forEachIndexed { index, word ->
-                            if (index > 0 && !word.text.startsWith(" ")) append(' ')
-                            withStyle(
-                                SpanStyle(
-                                    fontWeight = if (index == singing) FontWeight.Black else FontWeight.SemiBold,
-                                ),
-                            ) { append(word.text) }
-                        }
-                    }
-                } else {
-                    val words = lyricLine!!.split(' ')
-                    val at = (lyricProgress * words.size).toInt().coerceIn(0, words.size - 1)
-                buildAnnotatedString {
-                    words.forEachIndexed { index, word ->
-                        if (index > 0) append(' ')
-                        withStyle(SpanStyle(fontWeight = if (index == at) FontWeight.Black else FontWeight.SemiBold)) {
-                            append(word)
-                        }
-                    }
-                    }
-                }
-            }
-            Text(
-                styled,
+        // The sung line, where the eye already is — the panel's own sweep, glow and rise.
+        lyricLineObject?.let { line ->
+            OneHandLyricLine(
+                line = line,
+                position = position,
+                isPlaying = isPlaying,
+                style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+                ink = ink,
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = h * 0.70f, end = 96.dp),
-                style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
-                color = ink,
-                maxLines = 3,
             )
         }
 
