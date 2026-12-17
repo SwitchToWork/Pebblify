@@ -49,6 +49,7 @@ import androidx.compose.ui.graphics.GenericShape
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
+import com.pebblify.ui.theme.rememberArtworkPalette
 
 /**
  * The player, arranged for one hand.
@@ -83,9 +84,23 @@ fun OneHandPlayer(
     onNext: () -> Unit,
     onToggleLike: () -> Unit,
 ) {
-    val accent = androidx.compose.material3.MaterialTheme.colorScheme.primary
-    val ink = androidx.compose.material3.MaterialTheme.colorScheme.onBackground
-    val quiet = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant
+    // From the sleeve, at run time, like every other surface in the app.
+    //
+    // These were Material's scheme, which is why the play button came out blue on a record whose
+    // cover is lilac and green. The palette reads the artwork once and hands back the colours the
+    // rest of the app is already using for this track.
+    val palette = rememberArtworkPalette(imageUrl = song.thumbnailUrl)
+    val accent = palette.accent
+    val ink = palette.onBackground
+    val quiet = palette.onBackgroundVariant
+    val page = palette.background
+    val rail = palette.elevated
+    // The glyph on the accent: whichever of black or white this record's accent can carry.
+    val onAccent = if (accent.red * 0.299f + accent.green * 0.587f + accent.blue * 0.114f > 0.55f) {
+        Color.Black
+    } else {
+        Color.White
+    }
     var scrubbing by remember { mutableStateOf<Float?>(null) }
     val progress = when {
         scrubbing != null -> scrubbing!!
@@ -96,7 +111,7 @@ fun OneHandPlayer(
     BoxWithConstraints(
         Modifier
             .fillMaxSize()
-            .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
+            .background(page)
             .windowInsetsPadding(WindowInsets.statusBars),
     ) {
         val w = maxWidth
@@ -263,11 +278,12 @@ fun OneHandPlayer(
         ) {
             RailButton(
                 icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
+                fill = rail,
                 tint = if (isLiked) accent else ink,
                 onClick = onToggleLike,
             )
             Spacer(Modifier.height(9.dp))
-            RailButton(icon = PebblifyIcons.Previous, enabled = hasPrevious, onClick = onPrevious)
+            RailButton(icon = PebblifyIcons.Previous, fill = rail, tint = ink, enabled = hasPrevious, onClick = onPrevious)
             Spacer(Modifier.height(9.dp))
             Box(
                 Modifier.size(54.dp).clip(CircleShape).background(accent),
@@ -276,12 +292,12 @@ fun OneHandPlayer(
                 Icon(
                     if (isPlaying) PebblifyIcons.Pause else PebblifyIcons.Play,
                     contentDescription = if (isPlaying) "Pause" else "Play",
-                    tint = androidx.compose.material3.MaterialTheme.colorScheme.onPrimary,
+                    tint = onAccent,
                     modifier = Modifier.size(22.dp),
                 )
             }
             Spacer(Modifier.height(9.dp))
-            RailButton(icon = PebblifyIcons.Next, enabled = hasNext, onClick = onNext)
+            RailButton(icon = PebblifyIcons.Next, fill = rail, tint = ink, enabled = hasNext, onClick = onNext)
         }
 
         Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 42.dp)) {
@@ -304,15 +320,17 @@ fun OneHandPlayer(
 @Composable
 private fun RailButton(
     icon: androidx.compose.ui.graphics.vector.ImageVector,
+    /** The rail's fill, from this record's sleeve. */
+    fill: Color,
+    tint: Color,
     enabled: Boolean = true,
-    tint: Color = androidx.compose.material3.MaterialTheme.colorScheme.onBackground,
     onClick: () -> Unit,
 ) {
     Box(
         Modifier
             .size(46.dp)
             .clip(CircleShape)
-            .background(androidx.compose.material3.MaterialTheme.colorScheme.surface)
+            .background(fill)
             .then(
                 if (enabled) {
                     Modifier.androidxClickable(onClick)
