@@ -5,8 +5,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,17 +62,18 @@ internal fun UpdateSettingsPage() {
         checking = false
     }
 
-    LazyColumn(
-        modifier = Modifier.fillMaxWidth(),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(
-            start = PebbleDim.gutter,
-            end = PebbleDim.gutter,
-            top = 8.dp,
-            bottom = PebbleDim.navClearance,
-        ),
+    // A plain Column, not a LazyColumn.
+    //
+    // The settings sheet draws its pages inside Column(Modifier.verticalScroll(...)), and a
+    // lazy list inside a vertically scrolling parent is measured with an infinite height
+    // constraint and throws. The sheet scrolls; this page only has to lay itself out.
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(start = PebbleDim.gutter, end = PebbleDim.gutter, bottom = PebbleDim.navClearance),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        item {
+        run {
             Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
                 Text(
                     "Pebblify $versionName",
@@ -90,7 +89,7 @@ internal fun UpdateSettingsPage() {
                 )
             }
         }
-        item {
+        run {
             SettingsRow(
                 icon = com.pebblify.ui.pebble.PebblifyIcons.Refresh,
                 title = if (checking) "Checking…" else "Check for updates",
@@ -111,7 +110,7 @@ internal fun UpdateSettingsPage() {
         // ever return. An empty list is the loading state; nothing is drawn for it.
         if (sections.isEmpty()) {
             if (loaded) {
-                item {
+                run {
                     Text(
                         "The changelog could not be read. It lives in the repository, so it " +
                             "is there when there is a network.",
@@ -124,7 +123,7 @@ internal fun UpdateSettingsPage() {
             // What's new is this version; the changelog is everything before it. Two headings
             // rather than one long list, because "what changed in the build I am holding" and
             // "what changed over the project's life" are different questions.
-            item {
+            run {
                 Text(
                     "What's new",
                     style = MaterialTheme.typography.titleSmall,
@@ -132,11 +131,9 @@ internal fun UpdateSettingsPage() {
                     modifier = Modifier.padding(top = 14.dp, bottom = 2.dp),
                 )
             }
-            item(key = sections.first().title) {
-                SectionBlock(sections.first())
-            }
+            SectionBlock(sections.first())
             if (sections.size > 1) {
-                item {
+                run {
                     Text(
                         "Changelog",
                         style = MaterialTheme.typography.titleSmall,
@@ -144,7 +141,7 @@ internal fun UpdateSettingsPage() {
                         modifier = Modifier.padding(top = 18.dp, bottom = 2.dp),
                     )
                 }
-                items(sections.drop(1), key = { it.title }) { section ->
+                sections.drop(1).forEach { section ->
                     SectionBlock(section)
                 }
             }
