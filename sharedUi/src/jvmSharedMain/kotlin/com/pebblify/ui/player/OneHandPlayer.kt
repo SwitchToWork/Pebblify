@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
+import androidx.compose.material3.Surface
 
 /**
  * The player, arranged for one hand.
@@ -319,22 +320,22 @@ fun OneHandPlayer(
             Spacer(Modifier.height(9.dp))
             RailButton(icon = PebblifyIcons.Previous, fill = rail, tint = ink, enabled = hasPrevious, onClick = onPrevious)
             Spacer(Modifier.height(9.dp))
-            Box(
-                Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(accent)
-                    // It had no click handler at all: a circle, a colour and an icon, and nothing
-                    // to press. The one control that matters most was the only dead one.
-                    .clickable(onClick = onPlayPause),
-                contentAlignment = Alignment.Center,
+            // A Surface with an onClick, not a Box with a clickable I have to remember to add.
+            // The Box version shipped once without a handler and the mode looked dead.
+            Surface(
+                onClick = onPlayPause,
+                shape = CircleShape,
+                color = accent,
+                modifier = Modifier.size(56.dp),
             ) {
-                Icon(
-                    if (isPlaying) PebblifyIcons.Pause else PebblifyIcons.Play,
-                    contentDescription = if (isPlaying) "Pause" else "Play",
-                    tint = onAccent,
-                    modifier = Modifier.size(22.dp),
-                )
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    Icon(
+                        if (isPlaying) PebblifyIcons.Pause else PebblifyIcons.Play,
+                        contentDescription = if (isPlaying) "Pause" else "Play",
+                        tint = onAccent,
+                        modifier = Modifier.size(22.dp),
+                    )
+                }
             }
             Spacer(Modifier.height(9.dp))
             RailButton(icon = PebblifyIcons.Next, fill = rail, tint = ink, enabled = hasNext, onClick = onNext)
@@ -366,21 +367,21 @@ private fun RailButton(
     enabled: Boolean = true,
     onClick: () -> Unit,
 ) {
-    Box(
-        Modifier
-            // 48dp is the smallest a finger is reliable on; these were 46.
-            .size(48.dp)
-            .clip(CircleShape)
-            .background(fill)
-            .clickable(enabled = enabled, onClick = onClick),
-        contentAlignment = Alignment.Center,
+    Surface(
+        onClick = onClick,
+        enabled = enabled,
+        shape = CircleShape,
+        color = fill,
+        modifier = Modifier.size(48.dp),
     ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (enabled) tint else tint.copy(alpha = 0.35f),
-            modifier = Modifier.size(20.dp),
-        )
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = if (enabled) tint else tint.copy(alpha = 0.35f),
+                modifier = Modifier.size(20.dp),
+            )
+        }
     }
 }
 
