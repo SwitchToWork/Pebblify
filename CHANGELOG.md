@@ -3,7 +3,7 @@
 What changed in each build, newest first. The update page reads this file, so a change is
 recorded here when it is made rather than when a build is cut.
 
-## 3.3.1
+## v1.0.0
 
 - Lastwave added as a lyrics engine, alongside the ones already there.
 - The support channel appears on the About page and at the end of setup, with its live member
@@ -14,7 +14,7 @@ recorded here when it is made rather than when a build is cut.
 - Builds are signed with one committed key, so an update installs over the previous one
   instead of asking for an uninstall.
 
-## 3.3.0
+## v0.9.0
 
 - The BitChord feature set: Top Picks, Find Your Mood, the Home rows editor, Mixes.
 - Pitch black as its own theme, not a variant of dark.

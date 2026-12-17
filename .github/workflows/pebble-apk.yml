@@ -270,6 +270,13 @@ jobs:
       # Taken from the newest section of CHANGELOG.md, not written here. The dialog's "What's
       # new" is the release body, so a body saying "Built from <sha>" is a body that tells the
       # listener nothing — which is exactly what it said before this step existed.
+      - name: Read the version
+        if: success()
+        run: |
+          v=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts | head -1)
+          echo "PEBBLE_VERSION=$v" >> "$GITHUB_ENV"
+          echo "version: $v"
+
       - name: Take the notes from the changelog
         if: success() && github.event_name == 'workflow_dispatch' && inputs.release
         run: |
@@ -290,8 +297,13 @@ jobs:
         if: success() && github.event_name == 'workflow_dispatch' && inputs.release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ github.run_number }}
-          name: Pebblify ${{ github.run_number }}
+          # The version, with the run appended.
+          #
+          # A tag of just the run number — v426 — normalises to "426", and the checker compares
+          # that against versionName "1.0.0" and concludes 426 is newer. So every build would
+          # have looked like an update. The version leads, the run keeps the tag unique.
+          tag_name: v${{ env.PEBBLE_VERSION }}.${{ github.run_number }}
+          name: Pebblify ${{ env.PEBBLE_VERSION }} (${{ github.run_number }})
           body_path: release-notes.md
           files: out/*.apk
           draft: false

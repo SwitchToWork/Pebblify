@@ -276,7 +276,7 @@ internal fun AboutAppPage() {
         // ── What changed ──────────────────────────────────────────
         SettingsGroup(
             header = "What changed",
-            footer = "Everything below is this build's own work, on top of Auris 3.3.",
+            footer = "Everything below is this build's own work, on top of Auris.",
         ) {
             Change("A design language of its own", "A tinted page, flat cards at three radii, one 20dp gutter, one type scale, and OneGitSans.")
             RowDivider()
