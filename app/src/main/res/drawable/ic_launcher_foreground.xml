@@ -1,40 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  The library mark from the tab bar, as the launcher icon.
+  The library symbol, as the launcher icon.
 
-  Three slanted bars with rounded ends — the same glyph the Library tab draws,
-  so the app wears the icon it already taught you to recognise.
+  This is PebblifyIcons.Library — the path the Library tab draws — rather than the three-bar
+  glyph that was here before. The bars were a drawing of a library; this is the library mark
+  the app actually uses everywhere else, so the icon on the home screen and the icon in the
+  tab bar are now the same shape.
 
-  Adaptive icons are a 108dp canvas with a 72dp safe zone in the middle; the
-  group below scales the 24dp glyph up by three and centres it there, which is
-  why the artwork is not drawn at 108.
+  Adaptive icons are a 108dp canvas with a 72dp safe zone in the middle. The outer group
+  scales the 960-unit symbol to 60% and centres it, so the mark sits inside the zone the
+  launcher will not crop; the inner group is the symbol's own translate, because Material's
+  paths are drawn upward from the baseline.
 -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <!--
-      Scale 2.4, not 3.
-
-      At three the 24dp glyph fills 72 of the 108 units, so the bars ran to the
-      edges of the safe zone and the slanted third one was cropped by a circular
-      mask. The tab bar draws the same mark with air around it; 2.4 leaves that
-      air, and the translate centres what is left.
-    -->
+    android:viewportWidth="960"
+    android:viewportHeight="960">
     <group
-        android:translateX="25.2"
-        android:translateY="25.2"
-        android:scaleX="2.4"
-        android:scaleY="2.4">
-        <path
-            android:fillColor="#FFB3D489"
-            android:pathData="M4 4.5A1.5 1.5 0 0 1 5.5 3h0.8A1.7 1.7 0 0 1 8 4.7V20H5.5A1.5 1.5 0 0 1 4 18.5z" />
-        <path
-            android:fillColor="#FFB3D489"
-            android:pathData="M9.6 3.6a1.4 1.4 0 0 1 1.6-1l0.6 0.1a1.5 1.5 0 0 1 1.2 1.7L11.4 20H9.6z" />
-        <path
-            android:fillColor="#FFB3D489"
-            android:pathData="M14.4 4.4a1.4 1.4 0 0 1 1.6-1l1.6 0.4a1.5 1.5 0 0 1 1.1 1.8l-2 13.6-3.2-0.7z" />
+        android:scaleX="0.6"
+        android:scaleY="0.6"
+        android:translateX="192"
+        android:translateY="192">
+        <group android:translateY="960">
+            <path
+                android:fillColor="#FFFFFFFF"
+                android:pathData="M500-360q42 0 71-29t29-71v-220h80q17 0 28.5-11.5T720-720q0-17-11.5-28.5T680-760h-80q-17 0-28.5 11.5T560-720v180q-13-10-28-15t-32-5q-42 0-71 29t-29 71q0 42 29 71t71 29ZM320-240q33 0 56.5-23.5T240-320v-480q0-33 23.5-56.5T320-880h480q33 0 56.5 23.5T880-800v480q0 33-23.5 56.5T800-240H320ZM160-80q-33 0-56.5-23.5T80-160v-520q0-17 11.5-28.5T120-720q17 0 28.5 11.5T160-680v520h520q17 0 28.5 11.5T720-120q0 17-11.5 28.5T680-80H160Z" />
+        </group>
     </group>
 </vector>
