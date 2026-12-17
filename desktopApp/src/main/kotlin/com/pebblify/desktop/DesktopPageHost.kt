@@ -110,6 +110,7 @@ internal class DesktopPageListStates(
 internal fun DesktopPageHost(
     destination: DesktopDestination,
     onNavigate: (DesktopDestination) -> Unit,
+    versionName: String,
     contentPadding: PaddingValues,
     pages: DesktopPagesState,
     overlays: DesktopOverlays,
@@ -305,6 +306,12 @@ internal fun DesktopPageHost(
         )
         destination == DesktopDestination.WHATS_NEW -> com.pebblify.ui.screens.WhatsNewScreen(
             onClose = { onNavigate(DesktopDestination.SETTINGS) },
+        )
+
+        destination == DesktopDestination.ABOUT -> DesktopAboutPage(
+            version = versionName,
+            osName = System.getProperty("os.name").orEmpty(),
+            osVersion = System.getProperty("os.version").orEmpty(),
         )
 
         destination == DesktopDestination.EXPLORE -> ExploreScreen(

@@ -547,6 +547,7 @@ internal enum class DesktopDestination(val id: String, val label: String) {
     SETTINGS("settings", "Settings"),
     // The shared page, the same one the phone shows.
     WHATS_NEW("whats-new", "What's new"),
+    ABOUT("about", "About"),
 }
 
 internal enum class DesktopRepeatMode {
@@ -3260,6 +3261,7 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
                         else -> DesktopPageHost(
                             destination = destination,
                             onNavigate = ::selectDestination,
+                            versionName = "1.0.0",
                             contentPadding = contentPadding,
                             pages = pages,
                             overlays = overlays,
@@ -3681,6 +3683,9 @@ private fun DesktopSidebar(
             }
             DesktopSidebarItem(PebblifyIcons.Spark, "What's new", destination == DesktopDestination.WHATS_NEW) {
                 onDestinationSelected(DesktopDestination.WHATS_NEW)
+            }
+            DesktopSidebarItem(PebblifyIcons.Info, "About", destination == DesktopDestination.ABOUT) {
+                onDestinationSelected(DesktopDestination.ABOUT)
             }
             Spacer(Modifier.height(6.dp))
             HorizontalDivider(color = desktopChromeDivider())
