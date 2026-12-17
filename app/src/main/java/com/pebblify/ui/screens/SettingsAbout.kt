@@ -74,20 +74,17 @@ internal fun AboutAppPage() {
                     .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
-                    Modifier
+                // The maintainer's own picture. It was an initial on a disc, which is what
+                // the page fell back to when a picture resource was suspected of closing it;
+                // the file is in the tree and decodes, so the picture is back.
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(com.pebblify.R.drawable.dev_avatar),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    modifier = Modifier
                         .size(46.dp)
-                        .clip(CircleShape)
-                        .background(pebble.soft),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        "B",
-                        style = PebbleType.row,
-                        fontWeight = FontWeight.Bold,
-                        color = pebble.accentDeep,
-                    )
-                }
+                        .clip(CircleShape),
+                )
                 Spacer(Modifier.width(14.dp))
                 Column(Modifier.weight(1f)) {
                     Text(
