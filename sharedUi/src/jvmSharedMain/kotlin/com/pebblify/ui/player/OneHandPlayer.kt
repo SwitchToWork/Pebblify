@@ -286,35 +286,20 @@ internal fun OneHandPlayer(
             // CurrentLyricLine owns the clock, the index, the transition and the gaps, and the
             // normal player has been using it all along. Every fault this screen had with its
             // lyrics — the late line, the blank intro, the frozen index, the transition that was
-            // longer than the gap between lines — came from my copy of it.
-            CurrentLyricLine(
+            // longer than the gap between lines — came from that copy. None of that logic is
+            // here now: the index is taken from the clock exactly as the strip takes it.
+            //
+            // A column, not one line: five lines with the sung one lit, as this screen showed
+            // before it was moved onto the player's strip.
+            OneHandLyricColumn(
                 lines = lyrics,
-                trackKey = trackKey,
-                playhead = playhead,
-                isPlaying = isPlaying,
-                durationMs = durationMs,
-                onClick = {},
+                clock = rememberLyricClock(trackKey, playhead, isPlaying),
+                type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
                     .heightIn(max = h * 0.46f)
                     .clipToBounds(),
-                // Reading size, not the strip's small size: on that screen the line sits above a
-                // scrubber and is one detail among several. Here it is the thing you read.
-                type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
-                // Nothing to open here: the line is the whole lyrics surface.
-                showChevron = false,
-                // Five, which is what this screen showed before: a verse line repeated five
-                // times was five lines on screen, not three and an ellipsis.
-                maxLines = 5,
-                // Cross-fade in place. At reading size a slide draws the outgoing and incoming
-                // lines through each other for the whole transition, because both are several
-                // rows tall and the movement is a fraction of that.
-                slideFraction = 0f,
-                // The sung part leads and the rest recedes, as it did before. The strip's own
-                // 0.55 keeps one line above a scrubber legible; over five lines it leaves the
-                // whole block reading as one weight.
-                dimAlpha = 0.34f,
             )
         }
 
