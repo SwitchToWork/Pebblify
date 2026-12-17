@@ -58,6 +58,7 @@ import androidx.compose.material3.MaterialTheme
 import com.pebblify.data.model.CARD_ART_PX
 import com.pebblify.ui.theme.rememberNowPlayingPalette
 import com.pebblify.data.lyrics.LyricLine
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * The player, arranged for one hand.
@@ -94,6 +95,8 @@ internal fun OneHandPlayer(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onToggleLike: () -> Unit,
+    /** Opens the artist page, as the same line does in the full player. */
+    onOpenArtist: (browseId: String?, name: String) -> Unit,
     /** Carries the player's own gestures — the horizontal fling that skips tracks. */
     modifier: Modifier = Modifier,
 ) {
@@ -348,8 +351,14 @@ internal fun OneHandPlayer(
         }
 
         Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 42.dp)) {
+            // The artist opens the artist page, which is what it does in the full player. It was
+            // plain text here — the whole foot of this screen was drawn and never wired.
             Text(
                 song.artist.orEmpty(),
+                modifier = Modifier
+                    .clip(RoundedCornerShape(8.dp))
+                    .clickable { onOpenArtist(song.artistId, song.artist) }
+                    .padding(vertical = 2.dp),
                 style = PebbleType.caption,
                 color = quiet,
                 fontWeight = FontWeight.SemiBold,

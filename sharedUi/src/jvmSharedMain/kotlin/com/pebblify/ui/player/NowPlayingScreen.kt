@@ -1438,6 +1438,7 @@ fun NowPlayingScreen(
             onPrevious = onPrevious,
             onNext = onNext,
             onToggleLike = onToggleLike,
+            onOpenArtist = onOpenArtist,
         )
         return
     }
