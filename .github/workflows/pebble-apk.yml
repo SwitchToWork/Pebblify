@@ -271,7 +271,7 @@ jobs:
       # new" is the release body, so a body saying "Built from <sha>" is a body that tells the
       # listener nothing — which is exactly what it said before this step existed.
       - name: Take the notes from the changelog
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.release
         run: |
           {
             # The first "## " section: its heading and its bullets, stopping at the next one.
@@ -282,8 +282,12 @@ jobs:
           } > release-notes.md
           echo "notes:"; cat release-notes.md
 
+      # Off unless asked for, and a dispatch is the only thing that asks.
+      #
+      # I had this running on every green build, which published a release nobody requested.
+      # A release is public and permanent; it is the user's to cut, not the build's.
       - name: Publish the release
-        if: success()
+        if: success() && github.event_name == 'workflow_dispatch' && inputs.release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
