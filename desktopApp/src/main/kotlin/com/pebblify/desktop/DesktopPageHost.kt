@@ -308,6 +308,11 @@ internal fun DesktopPageHost(
             onClose = { onNavigate(DesktopDestination.SETTINGS) },
         )
 
+        destination == DesktopDestination.UPDATE -> DesktopUpdatePage(
+            version = versionName,
+            onClose = { onNavigate(DesktopDestination.SETTINGS) },
+        )
+
         destination == DesktopDestination.ABOUT -> DesktopAboutPage(
             version = versionName,
             osName = System.getProperty("os.name").orEmpty(),

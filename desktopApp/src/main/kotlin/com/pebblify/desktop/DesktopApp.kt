@@ -548,6 +548,7 @@ internal enum class DesktopDestination(val id: String, val label: String) {
     // The shared page, the same one the phone shows.
     WHATS_NEW("whats-new", "What's new"),
     ABOUT("about", "About"),
+    UPDATE("update", "Update"),
 }
 
 internal enum class DesktopRepeatMode {
@@ -3686,6 +3687,9 @@ private fun DesktopSidebar(
             }
             DesktopSidebarItem(PebblifyIcons.Info, "About", destination == DesktopDestination.ABOUT) {
                 onDestinationSelected(DesktopDestination.ABOUT)
+            }
+            DesktopSidebarItem(PebblifyIcons.Refresh, "Update", destination == DesktopDestination.UPDATE) {
+                onDestinationSelected(DesktopDestination.UPDATE)
             }
             Spacer(Modifier.height(6.dp))
             HorizontalDivider(color = desktopChromeDivider())
