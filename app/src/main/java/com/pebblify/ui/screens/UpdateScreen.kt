@@ -35,6 +35,9 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 
 /**
  * The update page, full screen.
@@ -160,7 +163,16 @@ fun UpdateScreen(onClose: () -> Unit) {
                     )
                 }
                 // Room for the action bar, so the last line is not trapped under it.
-                Box(Modifier.size(1.dp).padding(bottom = 88.dp))
+                //
+                // This was Box(size(1.dp).padding(bottom = 88.dp)), which reserves one dp: size()
+                // pins the box, and padding inside a pinned box adds nothing to the layout. The
+                // last line of the changelog sat under the button because the space meant for it
+                // was never there.
+                Spacer(
+                    Modifier
+                        .height(96.dp)
+                        .navigationBarsPadding(),
+                )
             }
         }
 
