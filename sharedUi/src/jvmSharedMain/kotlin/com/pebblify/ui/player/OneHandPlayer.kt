@@ -54,6 +54,9 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.graphics.Brush
 import com.pebblify.data.lyrics.LyricLine
 import com.pebblify.playback.PlaybackPosition
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 
 /**
  * The player, arranged for one hand.
@@ -111,11 +114,19 @@ fun OneHandPlayer(
         Color.White
     }
     var scrubbing by remember { mutableStateOf<Float?>(null) }
-    val progress = when {
-        scrubbing != null -> scrubbing!!
-        durationMs > 0 -> (positionMs.toFloat() / durationMs).coerceIn(0f, 1f)
-        else -> 0f
-    }
+    // The playhead arrives about twice a second, so a bar drawn straight from it moves in steps.
+    //
+    // Between readings the track is still playing, and the eye can see that it is: the bar should
+    // be sliding, not ticking. A linear tween over one reporting interval carries it from the last
+    // reading to the new one at the rate the music is actually going, which is why it is linear —
+    // any easing would make the bar breathe in and out of the beat.
+    val reported = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
+    val glided by animateFloatAsState(
+        targetValue = reported,
+        animationSpec = tween(durationMillis = 480, easing = LinearEasing),
+        label = "arcProgress",
+    )
+    val progress = scrubbing ?: glided
 
     BoxWithConstraints(
         Modifier
