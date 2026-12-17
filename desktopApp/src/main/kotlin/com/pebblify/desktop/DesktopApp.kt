@@ -580,6 +580,14 @@ internal enum class DesktopRepeatMode {
  */
 fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
     val scope = rememberCoroutineScope()
+    // First run. Asked of the store rather than remembered, so finishing it stays finished
+    // across restarts and a cleared preferences file asks again.
+    val persistenceForSetup = remember { DesktopPersistence() }
+    var showSetup by remember {
+        androidx.compose.runtime.mutableStateOf(
+            !persistenceForSetup.boolean(DesktopPersistence.KEY_SETUP_DONE, false),
+        )
+    }
     // Filled once the audio engine exists. Local playback helpers use this single hook so every
     // transport and queue gesture reaches Listen Together without duplicating protocol logic.
     val partySyncHolder = remember { arrayOfNulls<DesktopPartySync>(1) }
@@ -3290,6 +3298,17 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
 
             }
         }
+
+            // First run, over everything. It sits inside the Box added with the app, so it
+            // covers it rather than following it down the screen.
+            if (showSetup) {
+                DesktopSetup(
+                    onFinished = {
+                        persistenceForSetup.saveBoolean(DesktopPersistence.KEY_SETUP_DONE, true)
+                        showSetup = false
+                    },
+                )
+            }
         }
         }
     }
