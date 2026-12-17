@@ -713,6 +713,26 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
      * is on disk — and one that fails outright with the connection off, which
      * is what made a downloaded song show nothing offline.
      */
+    /**
+     * Takes the offset a second lyric sheet implies, when nothing better is known.
+     *
+     * The lookup compares the winning sheet against the runner-up and publishes the difference.
+     * A listener's own offset always wins: this only fills a track that has none, and never
+     * overwrites a correction somebody made by ear. A sheet whose error grows across the song is
+     * left alone — that is a tempo mismatch, and an offset would fix the first verse and break
+     * the last.
+     */
+    init {
+        viewModelScope.launch {
+            LyricsRepository.lastCalibration.collect { measured ->
+                val (videoId, calibration) = measured ?: return@collect
+                if (calibration.drifting) return@collect
+                if (AppSettings.hasLyricsOffsetForTrack(videoId)) return@collect
+                AppSettings.setLyricsOffsetForTrack(videoId, calibration.offsetMs)
+            }
+        }
+    }
+
     fun loadLyrics(
         videoId: String,
         title: String,

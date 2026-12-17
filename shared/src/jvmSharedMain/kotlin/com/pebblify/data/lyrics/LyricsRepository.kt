@@ -165,6 +165,8 @@ object LyricsRepository {
 
         try {
             var lineSynced: Result? = null
+            var reference: Result? = null
+            var measured: LyricsCalibration.Calibration? = null
             for ((source, job) in racing) {
                 // If we already found a line-synced or better result, skip Genius completely
                 if (lineSynced != null && source == LyricsSource.GENIUS) continue
@@ -174,8 +176,21 @@ object LyricsRepository {
                 if (!prioritizeSyllableSync && found.lines.any { it.timeMs > 0 }) {
                     return@coroutineScope found
                 }
-                if (lineSynced == null) lineSynced = found
+                if (lineSynced == null) {
+                    lineSynced = found
+                } else if (reference == null && found.lines.any { it.timeMs > 0 }) {
+                    // The runner-up, kept only as a reference. Two sheets that disagree by a
+                    // constant say what the offset is; one sheet on its own says nothing.
+                    reference = found
+                }
             }
+            // Measured, not guessed: what the second sheet would have to be shifted by to agree
+            // with the one being shown. Nothing is applied here — the app decides, because the
+            // offset it writes is per track and it owns the store.
+            if (reference != null && lineSynced != null) {
+                measured = LyricsCalibration.measure(lineSynced!!.lines, reference!!.lines)
+            }
+            measured?.let { lastCalibration.value = videoId to it }
             lineSynced
         } finally {
             // Whoever lost the race is no longer worth waiting on, and
@@ -237,6 +252,16 @@ object LyricsRepository {
      * are the extension's own — Apple's timings, word by word — parsed by
      * [ExtensionLyrics].
      */
+    /**
+     * What the last lookup learned about this track's timing, by video id.
+     *
+     * Published rather than returned, because the lookup's answer is the lyrics and nothing else;
+     * the offset is a second, smaller fact that the app may or may not want. A sheet that agrees
+     * with its runner-up publishes nothing at all.
+     */
+    val lastCalibration = kotlinx.coroutines.flow.MutableStateFlow<
+        Pair<String, LyricsCalibration.Calibration>?>(null)
+
     fun interface ExtensionProvider {
         /** The lines for this track, or null when there are none. */
         suspend fun lyrics(

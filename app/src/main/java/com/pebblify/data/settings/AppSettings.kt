@@ -2898,6 +2898,17 @@ object AppSettings {
         lyricsOffsetMs.value = stored
     }
 
+    /** Whether this track already has an offset of its own. */
+    fun hasLyricsOffsetForTrack(trackId: String): Boolean =
+        trackId.isNotBlank() &&
+            prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, Int.MIN_VALUE) != Int.MIN_VALUE
+
+    /** Write an offset against one track, without touching the live value. */
+    fun setLyricsOffsetForTrack(trackId: String, offsetMs: Int) {
+        if (trackId.isBlank()) return
+        prefs.edit().putInt(KEY_LYRICS_OFFSET_TRACK + trackId, offsetMs).apply()
+    }
+
     /** Save the live offset against a track as well as globally. */
     fun saveLyricsOffsetForTrack(trackId: String) {
         if (trackId.isBlank()) return
