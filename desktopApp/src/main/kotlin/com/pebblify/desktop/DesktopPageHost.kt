@@ -123,7 +123,6 @@ internal fun DesktopPageHost(
     downloads: List<Song>,
     downloadInProgress: Set<String>,
     youtubeSignedIn: Boolean,
-    radioSeeds: List<ShelfItem>,
     searchHistory: List<SearchHistoryEntity>,
     replayHolder: String,
     libraryLinks: List<LibraryLink>,
@@ -302,44 +301,6 @@ internal fun DesktopPageHost(
             },
             onBack = { pages.openedPodcastShow = null },
             contentPadding = contentPadding,
-        )
-        destination == DesktopDestination.PODCASTS -> PodcastsScreen(
-            state = pages.podcastShows,
-            listState = podcastListState,
-            sections = pages.podcastSections,
-            searchQuery = pages.podcastSearchQuery,
-            onSearchQueryChange = { pages.podcastSearchQuery = it },
-            searchResults = pages.podcastSearchResults,
-            onShowClick = ::openPodcastShow,
-            onRetry = { pages.podcastReloads++ },
-            refreshing = false,
-            onRefresh = { pages.podcastReloads++ },
-            pullState = rememberPullToRefreshState(),
-            contentPadding = sharedPagePadding,
-            showTitle = false,
-        )
-        destination == DesktopDestination.RADIO -> RadioScreen(
-            state = pages.exploreState,
-            listState = radioListState,
-            // The Flow tile is a community feature the desktop has no account
-            // for; the rest of the page stands on its own.
-            flowItem = null,
-            onFlowClick = {},
-            seeds = radioSeeds,
-            onSeedClick = ::playRadioSeed,
-            onStationClick = { item ->
-                // The station's shelves are opened on Explore, which is where
-                // the phone opens them too.
-                selectDestination(DesktopDestination.EXPLORE)
-                openMoodGenre(item)
-            },
-            onStartStation = { selectDestination(DesktopDestination.SEARCH) },
-            onGenresClick = { selectDestination(DesktopDestination.EXPLORE) },
-            onRetry = { pages.exploreReloads++ },
-            refreshing = false,
-            onRefresh = { pages.exploreReloads++ },
-            pullState = rememberPullToRefreshState(),
-            contentPadding = sharedPagePadding,
         )
         destination == DesktopDestination.EXPLORE -> ExploreScreen(
             state = pages.exploreState,

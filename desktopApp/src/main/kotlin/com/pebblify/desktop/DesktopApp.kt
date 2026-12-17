@@ -538,8 +538,6 @@ internal fun pebbleShapes(): Shapes = remember {
 internal enum class DesktopDestination(val id: String, val label: String) {
     LISTEN_NOW("listen-now", "Home"),
     EXPLORE("explore", "Explore"),
-    RADIO("radio", "Radio"),
-    PODCASTS("podcasts", "Podcasts"),
     LIBRARY("library", "Library"),
     SEARCH("search", "Search"),
     HISTORY("history", "History"),
@@ -596,21 +594,6 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
     // Radio's seed row: what was played recently, so a station can be started from something the
     // listener already chose rather than a cold suggestion — the phone's own rule.
     // Worked out when the feed changes, not on every composition of the window.
-    val radioSeeds: List<ShelfItem> = remember(pages.homeState) {
-        (pages.homeState as? UiState.Success)?.data
-            ?.firstOrNull { shelf ->
-                shelf.title.trim().let { title ->
-                    title.equals("Recents", ignoreCase = true) ||
-                        title.equals("Recently played", ignoreCase = true) ||
-                        title.equals("Gần đây", ignoreCase = true) ||
-                        title.equals("最近", ignoreCase = true)
-                }
-            }
-            ?.items
-            ?.filter { it.videoId != null }
-            ?.take(10)
-            .orEmpty()
-    }
     val podcastListState = rememberLazyListState()
     // How many pages of the feed the app fetches on its own. YouTube's Home continuation never runs
     // dry, so following it as far as the scroll goes means another request every time the tail comes
@@ -2412,34 +2395,13 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
     }
 
     LaunchedEffect(destination, pages.exploreReloads) {
-        // Radio's stations are the explore shelves, so both pages ask for the same thing.
-        if ((destination == DesktopDestination.EXPLORE || destination == DesktopDestination.RADIO) &&
+        if (destination == DesktopDestination.EXPLORE &&
             (pages.exploreState is UiState.Loading || pages.exploreReloads > 0)
         ) {
             loadExplore()
         }
     }
 
-    // The podcasts page loads its own two things: YouTube Music's shows, and Apple's catalogue
-    // shelves. Both are fetched once, when the page is opened.
-    LaunchedEffect(destination, pages.podcastReloads) {
-        if (destination != DesktopDestination.PODCASTS) return@LaunchedEffect
-        if (pages.podcastShows is UiState.Loading) {
-            DesktopSearchClient.podcastShows().fold(
-                onSuccess = { shows ->
-                    pages.podcastShows = if (shows.isEmpty()) {
-                        UiState.Error("No podcasts to show right now")
-                    } else {
-                        UiState.Success(shows)
-                    }
-                },
-                onFailure = { pages.podcastShows = UiState.Error(it.message ?: "Could not load the podcasts") },
-            )
-        }
-        if ((pages.podcastSections as? UiState.Success)?.data.isNullOrEmpty()) {
-            fetchPodcastShelves { shelves -> pages.podcastSections = UiState.Success(shelves) }
-        }
-    }
 
     // The search on the podcasts page covers Apple's catalogue, which is where the shows are.
     LaunchedEffect(pages.podcastSearchQuery) {
@@ -3308,7 +3270,6 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
                             downloads = library.downloads,
                             downloadInProgress = downloadInProgress,
                             youtubeSignedIn = account.youtubeSignedIn,
-                            radioSeeds = radioSeeds,
                             searchHistory = searchHistory,
                             replayHolder = replayHolder,
                             libraryLinks = libraryLinks,
@@ -3707,12 +3668,6 @@ private fun DesktopSidebar(
             }
             DesktopSidebarItem(BitChordIcons.Explore, "Explore", destination == DesktopDestination.EXPLORE) {
                 onDestinationSelected(DesktopDestination.EXPLORE)
-            }
-            DesktopSidebarItem(Icons.Rounded.Radio, "Radio", destination == DesktopDestination.RADIO) {
-                onDestinationSelected(DesktopDestination.RADIO)
-            }
-            DesktopSidebarItem(Icons.Rounded.Podcasts, "Podcasts", destination == DesktopDestination.PODCASTS) {
-                onDestinationSelected(DesktopDestination.PODCASTS)
             }
             DesktopSidebarItem(BitChordIcons.Library, "Library", destination == DesktopDestination.LIBRARY) {
                 onDestinationSelected(DesktopDestination.LIBRARY)
