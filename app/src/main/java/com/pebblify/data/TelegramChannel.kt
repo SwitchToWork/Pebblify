@@ -24,8 +24,10 @@ internal const val TELEGRAM_DEV_CHANNEL_URL = "https://t.me/$TELEGRAM_DEV_CHANNE
  * second, because it is where the work is talked about.
  */
 val TELEGRAM_CHANNELS: List<Pair<String, String>> = listOf(
-    TELEGRAM_CHANNEL to TELEGRAM_CHANNEL_URL,
+    // MockUpToAlive first: it is the channel the listener is pointed at, so it takes the top
+    // row. The support channel stays below it — added to, not replaced.
     TELEGRAM_DEV_CHANNEL to TELEGRAM_DEV_CHANNEL_URL,
+    TELEGRAM_CHANNEL to TELEGRAM_CHANNEL_URL,
 )
 
 private val Title = Regex("""<meta property="og:title" content="([^"]+)"""")

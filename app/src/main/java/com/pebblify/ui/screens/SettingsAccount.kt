@@ -65,22 +65,21 @@ internal fun AccountSettings(
     val context = LocalContext.current
     SearchableSettingsGroup(search, header = stringResource(R.string.community_header)) {
         val telegramTitle = "Telegram support"
-        row(telegramTitle, "community", "support", "telegram", "help") {
-            SettingsRow(
-                icon = PebblifyIcons.Forum,
-                title = telegramTitle,
-                subtitle = "Ask a question or report a bug",
-                onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
-            )
-        }
-        // The maintainer's own channel, beside the support one — the same pair the About page
-        // and the end of setup show, so the two do not disagree about where to go.
+        // MockUpToAlive first, support below it: added to the list, not swapped for it.
         row("MockUpToAlive", "channel", "dev", "telegram", "updates") {
             SettingsRow(
                 icon = PebblifyIcons.Forum,
                 title = "MockUpToAlive",
                 subtitle = "The maintainer's channel — updates and work in progress",
                 onClick = { openCommunityLink(context, COMMUNITY_DEV_TELEGRAM_URL) },
+            )
+        }
+        row(telegramTitle, "community", "support", "telegram", "help") {
+            SettingsRow(
+                icon = PebblifyIcons.Forum,
+                title = telegramTitle,
+                subtitle = "Ask a question or report a bug",
+                onClick = { openCommunityLink(context, COMMUNITY_TELEGRAM_URL) },
             )
         }
     }

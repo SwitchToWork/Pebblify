@@ -363,9 +363,7 @@ private fun Change(title: String, detail: String) {
     }
 }
 
-// The creator row opens the maintainer's own channel, not the support one: the row
-// is about the person, and that is where the person posts.
-private const val TELEGRAM_URL = "https://t.me/MockUpToAlive"
+private const val TELEGRAM_URL = "https://t.me/WorkFluentlySupport"
 
 /** Opens a link, or does nothing when no app can take it. */
 private fun openLink(context: android.content.Context, url: String) {
