@@ -53,6 +53,7 @@ import com.pebblify.data.lyrics.LyricWord
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.zIndex
 
 /**
  * The player, arranged for one hand.
@@ -126,36 +127,6 @@ fun OneHandPlayer(
             .fillMaxSize()
             .background(page)
             .windowInsetsPadding(WindowInsets.statusBars)
-            // The seek gesture, on the root and declared first.
-            //
-            // It was a band over the arc with an offset — a view in the middle of the screen that
-            // taps could land on, and one whose y had to be corrected by hand. Here it is behind
-            // everything: the rail, the lyrics and the labels are drawn after it, so they are
-            // hit-tested first and keep their taps.
-            .pointerInput(durationMs) {
-                detectDragGestures(
-                    onDragStart = { local ->
-                        scrubbing = arcFractionAt(
-                            touch = local,
-                            width = size.width.toFloat(),
-                            height = size.height.toFloat(),
-                        )
-                    },
-                    onDragEnd = {
-                        scrubbing?.let { onSeek((it * durationMs).toLong()) }
-                        scrubbing = null
-                    },
-                    onDragCancel = { scrubbing = null },
-                    onDrag = { change, _ ->
-                        scrubbing = arcFractionAt(
-                            touch = change.position,
-                            width = size.width.toFloat(),
-                            height = size.height.toFloat(),
-                        )
-                        change.consume()
-                    },
-                )
-            },
     ) {
         val w = maxWidth
         val h = maxHeight
@@ -240,6 +211,38 @@ fun OneHandPlayer(
             drawPath(played, color = ink, style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round))
         }
 
+        // The seek strip: the arc's own band, stopping short of the rail.
+        //
+        // It was on the root, which meant a gesture node over the entire screen — every control
+        // underneath it had to win a hit test it should never have been in. It is a strip on the
+        // arc now, and it does not reach the right edge where the rail is.
+        Box(
+            Modifier
+                .align(Alignment.TopStart)
+                .fillMaxWidth(0.66f)
+                .height(h * 0.20f)
+                .offset(y = leftY - h * 0.10f)
+                .pointerInput(durationMs, h) {
+                    fun at(p: Offset) = arcFractionAt(
+                        touch = Offset(p.x, p.y + (leftY - h * 0.10f).toPx()),
+                        width = size.width / 0.66f,
+                        height = h.toPx(),
+                    )
+                    detectDragGestures(
+                        onDragStart = { scrubbing = at(it) },
+                        onDragEnd = {
+                            scrubbing?.let { onSeek((it * durationMs).toLong()) }
+                            scrubbing = null
+                        },
+                        onDragCancel = { scrubbing = null },
+                        onDrag = { change, _ ->
+                            scrubbing = at(change.position)
+                            change.consume()
+                        },
+                    )
+                },
+        )
+
         // The times, sitting on the arc's two ends as in the design.
         Text(
             fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
@@ -299,7 +302,12 @@ fun OneHandPlayer(
         }
 
         Column(
-            modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = 96.dp),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 14.dp, bottom = 96.dp)
+                // Above everything, whatever else is drawn later. A control that cannot be
+                // pressed because something transparent is over it is the failure this mode had.
+                .zIndex(2f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             RailButton(
