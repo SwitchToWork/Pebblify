@@ -154,6 +154,11 @@ enum class LyricsSource(
         baseDetail = "Whole lines, from clashgram.org — free and key-less",
         wordSynced = false,
     ),
+    NETEASE(
+        baseLabel = "NetEase",
+        baseDetail = "The Chinese catalogue, for J-Pop, K-Pop and C-Pop",
+        wordSynced = true,
+    ),
     MUSIXMATCH(
         baseLabel = "Musixmatch",
         baseDetail = "Whole lines, from the biggest lyrics database there is",
