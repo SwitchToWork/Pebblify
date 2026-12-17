@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.zIndex
 import androidx.compose.material3.Surface
+import androidx.compose.ui.graphics.Brush
 
 /**
  * The player, arranged for one hand.
@@ -110,6 +111,9 @@ fun OneHandPlayer(
     val quiet = palette.onBackgroundVariant
     val page = palette.background
     val rail = palette.elevated
+    // What a blur wide enough to lose the picture leaves behind: the colour the sleeve's own
+    // bottom edge comes to. Used below the arc so the page reads as that blur carrying on.
+    val wash = palette.wash
     // The glyph on the accent: whichever of black or white this record's accent can carry.
     val onAccent = if (accent.red * 0.299f + accent.green * 0.587f + accent.blue * 0.114f > 0.55f) {
         Color.Black
@@ -173,33 +177,30 @@ fun OneHandPlayer(
                 moveTo(a.x, a.y)
                 quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
             }
-            drawPath(track, color = quiet.copy(alpha = 0.6f), style = Stroke(width = 3.dp.toPx()))
-            val count = 26
-            for (i in 0..count) {
-                val t = i / count.toFloat()
-                val p = arc.point(t)
-                val p2 = arc.point((t + 0.004f).coerceAtMost(1f))
-                val dx = p2.x - p.x
-                val dy = p2.y - p.y
-                val len = hypot(dx, dy).takeIf { it > 0f } ?: 1f
-                val nx = -dy / len
-                val ny = dx / len
-                val len2 = if (i % 4 == 0) 13.dp.toPx() else 8.dp.toPx()
-                // Started a little inside the track rather than on its centre line.
-                //
-                // From the centre the tick's first half hides under the track and what is left
-                // reads as a row of dashes floating below the bar — two shapes, not one. A few
-                // dp of overlap is what makes them a single object, which is the whole point of
-                // ticks on an arc.
-                val bite = 3.dp.toPx()
-                drawLine(
-                    color = quiet.copy(alpha = 0.6f),
-                    start = Offset(p.x - nx * bite, p.y - ny * bite),
-                    end = Offset(p.x + nx * len2, p.y + ny * len2),
-                    strokeWidth = 2.5.dp.toPx(),
-                    cap = StrokeCap.Round,
-                )
+            // Under the arc: the sleeve's own blur carrying on, not a second surface.
+            //
+            // The palette's wash is the colour a blur wide enough to lose the picture leaves
+            // behind, so a page that starts there where the artwork stops reads as that blur
+            // continuing. Fading it into the page colour keeps the eye from finding an edge.
+            val below = Path().apply {
+                val a = arc.point(0f)
+                val b = arc.point(1f)
+                moveTo(a.x, a.y)
+                quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
             }
+            drawPath(
+                below,
+                brush = Brush.verticalGradient(
+                    colors = listOf(wash, wash.copy(alpha = 0.55f), page),
+                    startY = arc.point(0f).y,
+                    endY = arc.point(0f).y + size.height * 0.42f,
+                ),
+            )
+
+            drawPath(track, color = quiet.copy(alpha = 0.6f), style = Stroke(width = 3.dp.toPx()))
             val played = Path().apply {
                 val a = arc.pointAtFraction(0f)
                 moveTo(a.x, a.y)
@@ -247,13 +248,13 @@ fun OneHandPlayer(
         // The times, sitting on the arc's two ends as in the design.
         Text(
             fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = leftY - 26.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = leftY - 44.dp),
             style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
             color = ink,
         )
         Text(
             fmt(durationMs),
-            modifier = Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = rightY - 26.dp),
+            modifier = Modifier.align(Alignment.TopEnd).padding(end = 20.dp, top = rightY - 44.dp),
             style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
             color = ink,
         )
