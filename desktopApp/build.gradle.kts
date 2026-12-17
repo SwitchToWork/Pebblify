@@ -591,11 +591,11 @@ compose.desktop {
                 TargetFormat.Deb,
                 TargetFormat.Rpm,
             )
-            packageName = "BitChord"
+            packageName = "Pebblify"
             packageVersion = nativePackageVersion
-            description = if (targetOs == "windows") "BitChord" else "Aesthetic YouTube Music client"
-            vendor = "BitChord contributors"
-            copyright = "Copyright © 2026 BitChord contributors"
+            description = "A lossless-first music player for desktop"
+            vendor = "MockUpToAlive"
+            copyright = "Copyright © 2026 BonkerUnkil (Bonki), owned by MockUpToAlive"
 
             modules(
                 "java.base",

@@ -9,7 +9,7 @@ on:
       version:
         description: "Version to stamp into the packages, without the leading v"
         required: false
-        default: "2.3.5-desktop"
+        default: "1.0.0"
       run_tests:
         description: "Run the shared and desktop test suites first"
         type: boolean
@@ -100,7 +100,7 @@ jobs:
       - name: The native libraries and the models are in the jar
         shell: bash
         run: |
-          jar=$(ls desktopApp/build/compose/binaries/main/app/BitChord/app/desktopApp*.jar)
+          jar=$(ls desktopApp/build/compose/binaries/main/app/Pebblify/app/desktopApp*.jar)
           jar tf "$jar" | grep -q 'native/bitchord_analysis.dll'
           jar tf "$jar" | grep -q 'native/bitchord_window.dll'
           jar tf "$jar" | grep -q 'native/bitchord_smtc.dll'
@@ -111,8 +111,8 @@ jobs:
           # from the release file jlink writes.
           runtime=""
           for candidate in \
-            desktopApp/build/compose/binaries/main/app/BitChord/runtime/release \
-            desktopApp/build/compose/binaries/main/app/BitChord/lib/runtime/release; do
+            desktopApp/build/compose/binaries/main/app/Pebblify/runtime/release \
+            desktopApp/build/compose/binaries/main/app/Pebblify/lib/runtime/release; do
             if [ -f "$candidate" ]; then runtime="$candidate"; break; fi
           done
           test -n "$runtime"
@@ -123,13 +123,13 @@ jobs:
         run: |
           $v = "${{ steps.version.outputs.value }}"
           New-Item -ItemType Directory -Force dist | Out-Null
-          Copy-Item desktopApp/build/compose/binaries/main/msi/*.msi "dist/BitChord-$v-windows-x64.msi"
-          Copy-Item desktopApp/build/compose/binaries/main/exe/*.exe "dist/BitChord-$v-windows-x64-setup.exe"
+          Copy-Item desktopApp/build/compose/binaries/main/msi/*.msi "dist/Pebblify-$v-windows-x64.msi"
+          Copy-Item desktopApp/build/compose/binaries/main/exe/*.exe "dist/Pebblify-$v-windows-x64-setup.exe"
           # The app image: its own runtime, so it runs on a machine with no Java installed.
-          7z a -tzip -mx=5 "dist/BitChord-$v-windows-x64-appimage.zip" `
-            "desktopApp/build/compose/binaries/main/app/BitChord/*" | Out-Null
+          7z a -tzip -mx=5 "dist/Pebblify-$v-windows-x64-appimage.zip" `
+            "desktopApp/build/compose/binaries/main/app/Pebblify/*" | Out-Null
           # The jars-only folder: small, but it needs a Java 21 runtime on the machine.
-          Copy-Item desktopApp/build/distributions/BitChord-$v-windows-portable.zip "dist/BitChord-$v-windows-x64-portable.zip"
+          Copy-Item desktopApp/build/distributions/Pebblify-$v-windows-portable.zip "dist/Pebblify-$v-windows-x64-portable.zip"
           Get-ChildItem dist | Format-Table Name, Length
 
       - uses: actions/upload-artifact@v4
