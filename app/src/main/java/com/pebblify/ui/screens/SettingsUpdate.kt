@@ -50,6 +50,16 @@ internal fun UpdateSettingsPage() {
         loaded = true
     }
 
+    // The row above only sets the flag; the ask happens here. Above the list because a
+    // LazyListScope lambda is not composable, and an effect inside one does not compile.
+    LaunchedEffect(checking) {
+        if (!checking) return@LaunchedEffect
+        AppUpdateChecker.check(context)
+        result = AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
+            ?: "You are on the newest build"
+        checking = false
+    }
+
     LazyColumn(
         modifier = Modifier.fillMaxWidth(),
         contentPadding = androidx.compose.foundation.layout.PaddingValues(
@@ -88,16 +98,6 @@ internal fun UpdateSettingsPage() {
                     }
                 },
             )
-        }
-        // The click above only sets the flag; the ask itself happens here so it survives
-        // recomposition and is cancelled with the page.
-        if (checking) {
-            LaunchedEffect(Unit) {
-                AppUpdateChecker.check(context)
-                result = AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
-                    ?: "You are on the newest build"
-                checking = false
-            }
         }
         if (loaded && sections.isEmpty()) {
             item {
