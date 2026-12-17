@@ -74,7 +74,21 @@ internal fun OneHandLyricColumn(
                 transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
                 alpha = LyricLineStates.restingAlpha(state)
             }
-            if (state == LyricLineState.ACTIVE) {
+            if (line.isWordSynced) {
+                // The karaoke sweep, which is the animation that makes word-synced sheets worth
+                // having: the words fill as they are sung rather than the whole line changing at
+                // once. It is the app's own renderer, driven by the same clock.
+                SweptLyricLine(
+                    line = line,
+                    clock = clock,
+                    style = type.copy(fontWeight = LyricLineStates.restingWeight(state)),
+                    dimAlpha = LyricLineStates.restingAlpha(state),
+                    ink = ink,
+                    maxLines = 2,
+                    rise = false,
+                    modifier = layer,
+                )
+            } else if (state == LyricLineState.ACTIVE) {
                 // Only the line being sung blooms. A halo behind every line would be a page of
                 // haloes with no way to tell which one to read.
                 BloomingLyricLine(
