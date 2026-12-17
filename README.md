@@ -12,11 +12,19 @@
 
 [![Latest release](https://img.shields.io/github/v/release/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
 [![Downloads](https://img.shields.io/github/downloads/SwitchToWork/Pebblify/total?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/releases)
+[![Stars](https://img.shields.io/github/stars/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/stargazers)
 [![License](https://img.shields.io/github/license/SwitchToWork/Pebblify?style=for-the-badge&labelColor=0d1117)](https://github.com/SwitchToWork/Pebblify/blob/main/LICENSE)
 
 <br/>
 
-[**About**](#about) · [**Features**](#features) · [**What's new**](#whats-new) · [**Install**](#install) · [**Build**](#build) · [**Credits**](#credits)
+[![Telegram support](https://img.shields.io/badge/Telegram-Support-111111?style=for-the-badge&labelColor=229ED9&logo=telegram&logoColor=white)](https://t.me/WorkFluentlySupport)
+[![Telegram channel](https://img.shields.io/badge/Telegram-Channel-111111?style=for-the-badge&labelColor=229ED9&logo=telegram&logoColor=white)](https://t.me/MockUpToAlive)
+[![Issues](https://img.shields.io/badge/Issues-Open-111111?style=for-the-badge&labelColor=F2F5EA&logo=github&logoColor=111111)](https://github.com/SwitchToWork/Pebblify/issues)
+[![Donate](https://img.shields.io/badge/Donate-Nano%20%C2%B7%20USDC%20%C2%B7%20ZEC-111111?style=for-the-badge&labelColor=F2F5EA)](#support)
+
+<br/>
+
+[**About**](#about) · [**Features**](#features) · [**What's new**](#whats-new) · [**Install**](#install) · [**Build**](#build) · [**Support**](#support) · [**Credits**](#credits)
 
 ---
 
@@ -71,6 +79,26 @@ JDK 17+, the Android SDK, then:
 ```
 
 The APK lands in `app/build/outputs/apk/dev/release/`.
+
+## Support
+
+Pebblify is free and open source, and it is staying that way. A star, a bug report or a pull
+request is worth as much as a donation.
+
+- **Telegram support** — [@WorkFluentlySupport](https://t.me/WorkFluentlySupport)
+- **Telegram channel** — [@MockUpToAlive](https://t.me/MockUpToAlive)
+- **Issues** — [github.com/SwitchToWork/Pebblify/issues](https://github.com/SwitchToWork/Pebblify/issues)
+
+<details>
+<summary><b>Donations</b></summary>
+
+| Asset | Address |
+|---|---|
+| **Nano (XNO)** — instant, feeless, no minimum | `nano_1zqdw3qf1z8k3jx8jintaiwpo3yz7zqh1me4ph5j439ts8hsppx8dzy4xcsz` |
+| **USDC on Base** (EVM) | `0x3f262ee685ced4a8270cece45ebdfdb2b18f54b5` |
+| **Zcash (ZEC)** — shielded unified address | `u1z9k30yyvy63f5w0jypt02kvvw6dcpcgprlhzmsgc57mw6qc8rtuc5tfd9ny4atqhr448udexhkuc8xgl0z5rd9njuxnwl7kh2ahqwcqlydt9dpr4t40eawr5st74as5jed669993epsnwuejnrwv4yrkx065pqvmt0cr8gdwggcv2djp` |
+
+</details>
 
 ## Credits
 
