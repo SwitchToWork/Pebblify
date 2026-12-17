@@ -2891,11 +2891,27 @@ object AppSettings {
     }
 
     /** Load a track's saved offset into the live value, so the sheet shows it. */
+    /**
+     * Put this track's offset into the live value, or the shared one when it has none.
+     *
+     * It used to return early for a track with no offset of its own — which left the live value
+     * at whatever the *previous* track had set. One corrected song then leaked its correction
+     * onto every song played after it until another corrected song overwrote it, and the amount
+     * depended on the order they were played in. That is the shape of a bug that looks like "some
+     * songs are ahead, some are behind, and never by the same amount".
+     *
+     * Falling back to the shared value is also what makes a Bluetooth correction work: earbuds
+     * lag the same on every track, so one number should hold for all of them, with a track's own
+     * offset winning where it exists.
+     */
     fun loadLyricsOffsetForTrack(trackId: String) {
-        if (trackId.isBlank()) return
-        val stored = prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, Int.MIN_VALUE)
-        if (stored == Int.MIN_VALUE) return
-        lyricsOffsetMs.value = stored
+        val shared = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
+        val stored = if (trackId.isBlank()) {
+            Int.MIN_VALUE
+        } else {
+            prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, Int.MIN_VALUE)
+        }
+        lyricsOffsetMs.value = if (stored == Int.MIN_VALUE) shared else stored
     }
 
     /** Whether this track already has an offset of its own. */
