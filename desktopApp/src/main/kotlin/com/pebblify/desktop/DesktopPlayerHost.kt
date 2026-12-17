@@ -179,6 +179,10 @@ internal object DesktopPlayerHost : PlayerHost {
  * The shared player's settings, as flows the desktop window feeds from its own
  * state. What the desktop has no setting for keeps the phone's default.
  */
+private const val MIN_LYRICS_SPEED = 0.5f
+private const val MAX_LYRICS_SPEED = 2f
+private const val KEY_LYRICS_OFFSET_TRACK = "lyrics_offset_"
+
 internal object DesktopPlayerSettings : PlayerSettingsSource {
     private val persistence by lazy { DesktopPersistence() }
 
@@ -203,6 +207,30 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
     override val lyricsOffsetMs = MutableStateFlow(
         persistence.int(KEY_LYRICS_OFFSET, 0).coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS),
     )
+
+    /**
+     * The lyric speed multiplier, and a per-track offset.
+     *
+     * These four were added to the shared interface for the phone's lyrics panel and the desktop
+     * never implemented them, so the module stopped compiling the moment it was first built.
+     * Speed is a plain multiplier held in memory; the per-track offset is read and written
+     * against the track's own key, which is what the phone does.
+     */
+    override val lyricsSpeed = MutableStateFlow(1f)
+
+    override fun setLyricsSpeed(value: Float) {
+        lyricsSpeed.value = value.coerceIn(MIN_LYRICS_SPEED, MAX_LYRICS_SPEED)
+    }
+
+    override fun loadLyricsOffsetForTrack(trackId: String) {
+        lyricsOffsetMs.value = persistence
+            .int("$KEY_LYRICS_OFFSET_TRACK$trackId", lyricsOffsetMs.value)
+            .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
+    }
+
+    override fun saveLyricsOffsetForTrack(trackId: String) {
+        persistence.saveInt("$KEY_LYRICS_OFFSET_TRACK$trackId", lyricsOffsetMs.value)
+    }
     override val lyricsSourceOrder = MutableStateFlow<List<LyricsSource>>(LyricsSource.offered)
 
     // A desktop is never on a metered link as far as this app can tell.

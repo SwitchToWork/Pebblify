@@ -1,4 +1,4 @@
-package com.music.bitchord.desktop.secrets;
+package com.pebblify.desktop.secrets;
 
 import java.util.List;
 import java.util.Map;
