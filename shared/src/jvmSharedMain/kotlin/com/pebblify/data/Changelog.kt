@@ -19,8 +19,13 @@ import okhttp3.Request
  */
 object Changelog {
 
+    // The branch the app is built from, not main.
+    //
+    // This read main, where the file does not exist — it was written on pebblify — so every
+    // reader got a 404 and the pages said the changelog could not be read. A file the app
+    // depends on has to come from the branch the app ships from.
     private const val URL =
-        "https://raw.githubusercontent.com/SwitchToWork/Pebblify/main/CHANGELOG.md"
+        "https://raw.githubusercontent.com/SwitchToWork/Pebblify/pebblify/CHANGELOG.md"
 
     private val cache = java.util.concurrent.atomic.AtomicReference<String?>(null)
 

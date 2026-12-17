@@ -31,6 +31,10 @@ import com.pebblify.data.AppUpdateChecker
 import com.pebblify.data.Changelog
 import com.pebblify.ui.pebble.PebbleDim
 import com.pebblify.ui.pebble.PebblifyIcons
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBars
 
 /**
  * The update page, full screen.
@@ -81,6 +85,11 @@ fun UpdateScreen(onClose: () -> Unit) {
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
+                    // These pages are full screen and draw from the top of the window, so the
+                    // title landed under the clock and the back arrow was unreadable. The inset
+                    // is the status bar's own height, which is the only number that is right on
+                    // every phone.
+                    .windowInsetsPadding(WindowInsets.statusBars)
                     .padding(horizontal = 12.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -160,6 +169,8 @@ fun UpdateScreen(onClose: () -> Unit) {
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
+                // And the gesture bar's, or the button sits under it.
+                .windowInsetsPadding(WindowInsets.navigationBars)
                 .background(MaterialTheme.colorScheme.surface)
                 .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
         ) {

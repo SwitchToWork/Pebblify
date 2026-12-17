@@ -29,6 +29,10 @@ import androidx.compose.ui.unit.dp
 import com.pebblify.data.Changelog
 import com.pebblify.ui.pebble.PebbleDim
 import com.pebblify.ui.pebble.PebblifyIcons
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.navigationBars
 
 /**
  * What changed, and nothing else.
@@ -59,6 +63,9 @@ fun WhatsNewScreen(onClose: () -> Unit) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
+                // Full screen, so it draws from the top of the window: without the status-bar
+                // inset the title sits under the clock and the back arrow is unreadable.
+                .windowInsetsPadding(WindowInsets.statusBars)
                 .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -111,7 +118,13 @@ fun WhatsNewScreen(onClose: () -> Unit) {
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Box(Modifier.size(1.dp).padding(bottom = PebbleDim.navClearance))
+            // Clearance for the gesture bar as well as the page's own foot.
+            Box(
+                Modifier
+                    .size(1.dp)
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(bottom = PebbleDim.navClearance),
+            )
         }
     }
 }
