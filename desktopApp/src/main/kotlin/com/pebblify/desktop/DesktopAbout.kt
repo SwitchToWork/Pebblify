@@ -21,7 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import bitchord.desktopapp.generated.resources.Res
+import pebblify.desktopapp.generated.resources.Res
 import com.pebblify.data.TelegramChannel
 import com.pebblify.data.TELEGRAM_CHANNELS
 import com.pebblify.data.fetchTelegramChannel
