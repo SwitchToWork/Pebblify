@@ -280,17 +280,19 @@ fun OneHandPlayer(
             color = ink,
         )
 
-        // The sung line, where the eye already is — the panel's own sweep, glow and rise.
+        // The sung line, directly under the arc — the panel's own call, so it sweeps, glows and
+        // rises exactly as it does there.
         lyricLineObject?.let { line ->
             OneHandLyricLine(
                 line = line,
                 position = position,
                 isPlaying = isPlaying,
                 style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
-                ink = ink,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(start = 22.dp, top = h * 0.70f, end = 96.dp),
+                    // Just under the arc's lowest point, which is where the wash begins, and
+                    // stopping short of the rail so a long line cannot run under the buttons.
+                    .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp),
             )
         }
 

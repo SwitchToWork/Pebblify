@@ -2463,7 +2463,7 @@ internal fun LyricsPanel(
  * longer gets cut off when the next line's stamp arrives mid-phrase.
  */
 @Composable
-private fun PanelVoice(
+internal fun PanelVoice(
     line: LyricLine,
     clock: MutableLongState,
     style: TextStyle,
@@ -3173,12 +3173,12 @@ internal fun rememberLyricsTranslation(
 
 
 /**
- * One line of lyrics, swept, glowing and rising, for a surface that is not the panel.
+ * One line of lyrics for a surface that is not the panel.
  *
- * The one-hand player shows a single line where the eye already is, and it should move like the
- * panel's does — the sung word lit, the halo bleeding past the letter, the line rising as it
- * arrives. Those three are what [SweptLyricLine] already does; this is the door to it, so the
- * player does not grow a second, approximate copy of the animation.
+ * This is the panel's own call, not a paraphrase of it: the same PanelVoice, the same playhead, the
+ * same clock, the same bloom that fades in and out with the line rather than switching. An earlier
+ * version of this went to SweptLyricLine directly and lost the ink, the dim tail and the glow
+ * setting, which is why the one-hand player's lyrics looked nothing like the rest of the app.
  */
 @Composable
 internal fun OneHandLyricLine(
@@ -3186,21 +3186,27 @@ internal fun OneHandLyricLine(
     position: PlaybackPosition,
     isPlaying: Boolean,
     style: TextStyle,
-    ink: Color,
     modifier: Modifier = Modifier,
 ) {
     val playhead = rememberLyricPlayhead(position, lineSynced = line.isWordSynced)
     val clock = rememberLyricClock(line, playhead, isPlaying)
-    SweptLyricLine(
+    val glowing by PlayerSettings.textGlow.collectAsStateWithLifecycle()
+    val glow by animateFloatAsState(
+        targetValue = if (glowing) GLOW_ALPHA else 0f,
+        animationSpec = tween(durationMillis = 420),
+        label = "oneHandLyricGlow",
+    )
+    PanelVoice(
         line = line,
         clock = clock,
         style = style,
-        dimAlpha = 1f,
-        ink = ink,
+        isActive = true,
+        sung = false,
+        synced = true,
+        browsing = false,
+        glowAlpha = glow,
+        room = GLOW_ROOM,
+        alignEnd = false,
         modifier = modifier,
-        glowAlpha = 0.55f,
-        glowRoom = 10.dp,
-        feather = true,
-        rise = true,
     )
 }
