@@ -137,7 +137,7 @@ fun OneHandPlayer(
                 moveTo(a.x, a.y)
                 quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
             }
-            drawPath(track, color = quiet.copy(alpha = 0.45f), style = Stroke(width = 3.dp.toPx()))
+            drawPath(track, color = quiet.copy(alpha = 0.6f), style = Stroke(width = 3.dp.toPx()))
             val count = 26
             for (i in 0..count) {
                 val t = i / count.toFloat()
@@ -149,9 +149,16 @@ fun OneHandPlayer(
                 val nx = -dy / len
                 val ny = dx / len
                 val len2 = if (i % 4 == 0) 13.dp.toPx() else 8.dp.toPx()
+                // Started a little inside the track rather than on its centre line.
+                //
+                // From the centre the tick's first half hides under the track and what is left
+                // reads as a row of dashes floating below the bar — two shapes, not one. A few
+                // dp of overlap is what makes them a single object, which is the whole point of
+                // ticks on an arc.
+                val bite = 3.dp.toPx()
                 drawLine(
                     color = quiet.copy(alpha = 0.6f),
-                    start = p,
+                    start = Offset(p.x - nx * bite, p.y - ny * bite),
                     end = Offset(p.x + nx * len2, p.y + ny * len2),
                     strokeWidth = 2.5.dp.toPx(),
                     cap = StrokeCap.Round,
