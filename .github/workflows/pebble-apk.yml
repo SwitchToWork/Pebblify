@@ -297,13 +297,14 @@ jobs:
         if: success() && github.event_name == 'workflow_dispatch' && inputs.release
         uses: softprops/action-gh-release@v2
         with:
-          # The version, with the run appended.
+          # Exactly the version.
           #
           # A tag of just the run number — v426 — normalises to "426", and the checker compares
-          # that against versionName "1.0.0" and concludes 426 is newer. So every build would
-          # have looked like an update. The version leads, the run keeps the tag unique.
-          tag_name: v${{ env.PEBBLE_VERSION }}.${{ github.run_number }}
-          name: Pebblify ${{ env.PEBBLE_VERSION }} (${{ github.run_number }})
+          # that against versionName "1.0.0" and concludes 426 is newer, so every build would
+          # have looked like an update. The tag is the version; cutting the same version twice
+          # refreshes that release rather than making a second one.
+          tag_name: v${{ env.PEBBLE_VERSION }}
+          name: Pebblify v${{ env.PEBBLE_VERSION }}
           body_path: release-notes.md
           files: out/*.apk
           draft: false
