@@ -1157,28 +1157,18 @@ internal fun DoneStep(
     artists: Int,
     footer: @Composable ColumnScope.() -> Unit,
 ) {
+    // The last page is the credits, not a receipt.
+    //
+    // It used to restate the four choices just made — sound, glass, catalogue, artists — under
+    // a heading and a paragraph. Nobody reads a summary of a form they have just filled in,
+    // and it pushed the one thing worth reading off the bottom of the screen. What is left is
+    // whose work this is and where to reach them.
     OnboardingPage(
         badge = { PageBadge(PebblifyIcons.CheckCircle) },
         title = if (name.isBlank()) "You're all set" else "You're all set, ${name.trim()}",
-        subtitle = "Everything here can be changed later — nothing is locked in.",
+        subtitle = null,
         footer = footer,
     ) {
-        SummaryChip("Sound", quality.label)
-        Spacer(Modifier.height(9.dp))
-        SummaryChip("Glass", if (liquidGlass) "Liquid glass" else "Solid")
-        Spacer(Modifier.height(9.dp))
-        SummaryChip("Catalogue", if (provider == HomeProvider.SPOTIFY) "Spotify" else "YouTube Music")
-        Spacer(Modifier.height(9.dp))
-        SummaryChip("Artists", if (artists == 0) "None yet" else "$artists picked")
-        Spacer(Modifier.height(20.dp))
-        Text(
-            text = "Pebblify is built for people who can hear the difference. Put on something with a real " +
-                "master and open the Automix panel.",
-            color = Onb.Subtitle,
-            fontSize = 13.sp,
-            lineHeight = 18.sp,
-        )
-
         // Who made it, at the end of setup.
         //
         // The source shows the developer on the last page of onboarding, so somebody

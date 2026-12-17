@@ -98,7 +98,15 @@ internal object Onb {
     val Title: Color @Composable get() = pebble.ink
     val Subtitle: Color @Composable get() = pebble.muted
     val Muted: Color @Composable get() = pebble.muted
-    val Faint: Color @Composable get() = pebble.hair
+    /**
+     * For text that is quiet, not for text that is invisible.
+     *
+     * This was `pebble.hair` — the colour of a divider — so every label that used it drew a
+     * border colour on a card and read as a smudge: the summary chips on the last page of
+     * setup, the CREATOR line, the empty-state placeholders. A hairline is meant to be the
+     * faintest thing on a page; type has a floor below which it stops being type.
+     */
+    val Faint: Color @Composable get() = pebble.muted
 
     /** The ink a primary control's label is drawn in — readable on the accent. */
     val Ink: Color @Composable get() = pebble.onAccent
