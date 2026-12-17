@@ -56,6 +56,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.ui.draw.blur
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.ui.draw.clipToBounds
 
 /**
  * The player, arranged for one hand.
@@ -300,7 +302,15 @@ fun OneHandPlayer(
                     .align(Alignment.TopStart)
                     // Just under the arc's lowest point, which is where the wash begins, and
                     // stopping short of the rail so a long line cannot run under the buttons.
-                    .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp),
+                    .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
+                    // Bounded, and clipped.
+                    //
+                    // A wrapped line of four rows grew straight into the artist and title at
+                    // the foot of the screen — the two ran through each other. The space
+                    // between the arc and the footer is what the lyrics may have; past that
+                    // they stop rather than spill.
+                    .heightIn(max = h * 0.22f)
+                    .clipToBounds(),
             )
         }
 
