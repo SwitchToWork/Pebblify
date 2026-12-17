@@ -91,6 +91,8 @@ fun OneHandPlayer(
     onPrevious: () -> Unit,
     onNext: () -> Unit,
     onToggleLike: () -> Unit,
+    /** Carries the player's own gestures — the horizontal fling that skips tracks. */
+    modifier: Modifier = Modifier,
 ) {
     // From the sleeve, at run time, like every other surface in the app.
     //
@@ -125,7 +127,7 @@ fun OneHandPlayer(
     val progress = scrubbing ?: glided
 
     BoxWithConstraints(
-        Modifier
+        modifier
             .fillMaxSize()
             .background(page)
             // No status-bar inset on the root: the full player runs its artwork under the

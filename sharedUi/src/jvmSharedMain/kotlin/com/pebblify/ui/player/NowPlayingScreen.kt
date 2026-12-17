@@ -1414,7 +1414,24 @@ fun NowPlayingScreen(
             if (found >= 0) found else if (lines.isEmpty()) -1 else 0
         }
         val current = lines.getOrNull(currentIndex)
+        // The player's own fling, on the whole screen — the same modifier the portrait player
+        // hangs at 2083. Returning early skipped it, which is why a sideways swipe did nothing
+        // here while it changed the track everywhere else.
+        val swipeDensity = LocalDensity.current
+        val swipe = Modifier.skipSwipeGesture(
+            pipelineOpen = false,
+            castOpen = castConnected,
+            panelScrolling = false,
+            controlsLocked = false,
+            swipeThreshold = with(swipeDensity) { 72.dp.toPx() },
+            haptics = rememberHaptics(),
+            onBlockedControl = onBlockedControl,
+            onNext = onNext,
+            onPrevious = onPrevious,
+            motion = rememberTrackChangeMotion(song.videoId),
+        )
         OneHandPlayer(
+            modifier = swipe,
             song = song,
             isPlaying = isPlaying,
             positionMs = position.positionMs,
