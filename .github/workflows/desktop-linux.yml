@@ -15,9 +15,13 @@ on:
         type: boolean
         required: false
         default: true
+  # Every push to the branch the app ships from, so a change to the desktop is compiled rather
+  # than discovered later. The desktop module is not built by the Android workflow, so without
+  # this a desktop-only change is never checked at all.
   push:
     branches:
       - "desktop/**"
+      - "pebblify"
 
 permissions:
   contents: read
@@ -59,7 +63,7 @@ jobs:
           echo "version: $v"
 
       - name: Tests
-        if: inputs.run_tests != false
+        if: inputs.run_tests != false || github.event_name == 'push'
         run: ./gradlew :shared:jvmTest :desktopApp:test "-Pbitchord.version=${{ steps.version.outputs.value }}"
 
       - name: Build the deb, the rpm and the portable folder

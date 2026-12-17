@@ -15,9 +15,13 @@ on:
         type: boolean
         required: false
         default: true
+  # Every push to the branch the app ships from, so a change to the desktop is compiled rather
+  # than discovered later. The desktop module is not built by the Android workflow, so without
+  # this a desktop-only change is never checked at all.
   push:
     branches:
       - "desktop/**"
+      - "pebblify"
 
 # Artifacts only. Nothing here publishes a release: the build lands as a workflow artifact that
 # can be downloaded and tried, and the tagged release workflow stays the only thing that cuts a
@@ -50,7 +54,7 @@ jobs:
         shell: bash
         run: |
           version="${{ inputs.version }}"
-          [ -n "$version" ] || version="2.3.5-desktop"
+          [ -n "$version" ] || version="1.0.0"
           echo "value=$version" >> "$GITHUB_OUTPUT"
           echo "Building $version"
 
@@ -87,7 +91,7 @@ jobs:
 
       - name: Tests
         # Run unless the run says otherwise; a push has no inputs, and the tests are the point.
-        if: inputs.run_tests != false
+        if: inputs.run_tests != false || github.event_name == 'push'
         run: .\gradlew.bat :shared:jvmTest :desktopApp:test "-Pbitchord.version=${{ steps.version.outputs.value }}"
 
       - name: Build the installer, the msi and the portable folders
