@@ -1,0 +1,146 @@
+package com.pebblify.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.pebblify.data.AppUpdateChecker
+import com.pebblify.data.Changelog
+import com.pebblify.ui.pebble.PebbleDim
+
+/**
+ * What version this is, and what changed to get here.
+ *
+ * The changelog is a file on main, read at runtime, so a section appears here when it is
+ * written — no build needed to change the words. The installed version comes from the package
+ * rather than from a constant, so it cannot drift from the APK it is describing.
+ *
+ * The check is the same AppUpdateChecker the launch dialog uses; this page only gives it a
+ * door to be opened on purpose.
+ */
+@Composable
+internal fun UpdateSettingsPage() {
+    val context = LocalContext.current
+    val versionName = remember {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull().orEmpty()
+    }
+    var sections by remember { mutableStateOf<List<Changelog.Section>>(emptyList()) }
+    var loaded by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var result by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        sections = Changelog.text()?.let { Changelog.parse(it) }.orEmpty()
+        loaded = true
+    }
+
+    LazyColumn(
+        modifier = Modifier.fillMaxWidth(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(
+            start = PebbleDim.gutter,
+            end = PebbleDim.gutter,
+            top = 8.dp,
+            bottom = PebbleDim.navClearance,
+        ),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        item {
+            Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
+                Text(
+                    "Pebblify $versionName",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                Text(
+                    "Builds are published as releases. The app checks the newest one and " +
+                        "offers it here and at launch.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+        }
+        item {
+            SettingsRow(
+                icon = com.pebblify.ui.pebble.PebblifyIcons.Refresh,
+                title = if (checking) "Checking…" else "Check for updates",
+                subtitle = result ?: "Ask the releases page now rather than at the next launch",
+                onClick = {
+                    if (!checking) {
+                        checking = true
+                        result = null
+                    }
+                },
+            )
+        }
+        // The click above only sets the flag; the ask itself happens here so it survives
+        // recomposition and is cancelled with the page.
+        if (checking) {
+            LaunchedEffect(Unit) {
+                AppUpdateChecker.check(context)
+                result = AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
+                    ?: "You are on the newest build"
+                checking = false
+            }
+        }
+        if (loaded && sections.isEmpty()) {
+            item {
+                Text(
+                    "The changelog could not be read. It lives in the repository, so it is " +
+                        "there when there is a network.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        } else {
+            item {
+                Text(
+                    "What's new",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 14.dp, bottom = 2.dp),
+                )
+            }
+            items(sections, key = { it.title }) { section ->
+                Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+                    Text(
+                        section.title,
+                        style = MaterialTheme.typography.titleMedium,
+                        color = MaterialTheme.colorScheme.onBackground,
+                    )
+                    section.bullets.forEach { bullet ->
+                        Row(Modifier.padding(top = 6.dp)) {
+                            Text(
+                                "\u2022",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                            Text(
+                                bullet,
+                                modifier = Modifier.padding(start = 10.dp),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -291,6 +291,10 @@ fun SettingsScreen(
             AboutAppPage()
         }
 
+        if (openCategory == SettingsCategory.UPDATE) {
+            UpdateSettingsPage()
+        }
+
         if (openCategory == SettingsCategory.PASS) {
             AurisPassHeader(account)
         }
@@ -879,6 +883,7 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.LANGUAGE -> PebblifyIcons.Globe
         SettingsCategory.ADVANCED -> PebblifyIcons.Sliders
         SettingsCategory.ABOUT -> PebblifyIcons.Info
+        SettingsCategory.UPDATE -> PebblifyIcons.Refresh
     }
 
 /**

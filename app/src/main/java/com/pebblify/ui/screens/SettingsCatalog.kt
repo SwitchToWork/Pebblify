@@ -48,6 +48,14 @@ enum class SettingsCategory(
      * they had, and burying it in a support list hides it.
      */
     ABOUT("about", R.string.settings_category_about),
+
+    /**
+     * What version this is, and what changed to get here.
+     *
+     * Its own page rather than a row under About: the changelog is long, and it is the one
+     * thing a listener opens on purpose after an update rather than scrolling past.
+     */
+    UPDATE("update", R.string.settings_category_update),
     ;
 
     companion object {
