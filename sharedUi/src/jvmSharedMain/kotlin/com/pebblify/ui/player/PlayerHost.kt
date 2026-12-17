@@ -283,6 +283,9 @@ interface PlayerSettingsSource {
      * inferred from the phone's size.
      */
     val oneHandPlayer: StateFlow<Boolean>
+
+    /** Set from the What's new page, where the mode is offered as something to try. */
+    fun setOneHandPlayer(value: Boolean)
     val versionAlignmentInProgress: StateFlow<Boolean>
 
     /** Load a track's saved lyric offset into the live value. */

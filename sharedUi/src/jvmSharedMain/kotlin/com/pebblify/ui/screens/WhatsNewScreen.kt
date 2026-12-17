@@ -39,6 +39,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.material3.Switch
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pebblify.ui.player.PlayerSettings
 
 /**
  * What changed, and nothing else.
@@ -115,6 +118,16 @@ fun WhatsNewScreen(onClose: () -> Unit) {
                 textAlign = TextAlign.Center,
             )
 
+            // The build's new features, offered as switches — the point of this page in
+            // PebbleTube is that you can turn the thing on and it stays on.
+            val oneHand by PlayerSettings.oneHandPlayer.collectAsStateWithLifecycle()
+            FeatureToggle(
+                title = "One-hand player",
+                subtitle = "Artwork to an arc, every control on the right, inside thumb reach",
+                checked = oneHand,
+                onChange = { PlayerSettings.setOneHandPlayer(it) },
+            )
+
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -166,6 +179,50 @@ fun WhatsNewScreen(onClose: () -> Unit) {
             style = MaterialTheme.typography.labelLarge,
             color = MaterialTheme.colorScheme.onPrimary,
             textAlign = TextAlign.Center,
+        )
+    }
+}
+
+/**
+ * A feature from this build, with the switch that turns it on.
+ *
+ * This is what makes the page worth opening: a What's new that only lists changes is a notice,
+ * and one that offers the new thing is the thing itself.
+ */
+@Composable
+private fun FeatureToggle(
+    title: String,
+    subtitle: String,
+    checked: Boolean,
+    onChange: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter, vertical = 18.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable { onChange(!checked) }
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                subtitle,
+                modifier = Modifier.padding(top = 2.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(
+            checked = checked,
+            onCheckedChange = onChange,
+            modifier = Modifier.padding(start = 12.dp),
         )
     }
 }
