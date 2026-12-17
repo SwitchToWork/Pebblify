@@ -328,6 +328,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.yield
 import org.jetbrains.compose.resources.Font as composeFont
 import org.jetbrains.compose.resources.painterResource
+import androidx.compose.material3.Shapes
 
 /**
  * The margin every page keeps from the window's edge.
@@ -438,30 +439,60 @@ internal fun desktopColorScheme() = darkColorScheme(
 
 @Composable
 internal fun desktopTypography(): Typography {
-    val sfProDisplay = FontFamily(
-        composeFont(Res.font.sf_pro_display_regular, FontWeight.W400),
-        composeFont(Res.font.sf_pro_display_medium, FontWeight.W500),
-        composeFont(Res.font.sf_pro_display_semibold, FontWeight.W600),
-        composeFont(Res.font.sf_pro_display_bold, FontWeight.W700),
-        composeFont(Res.font.sf_pro_display_heavy, FontWeight.W800),
+    // Pebble's face and Pebble's scale, the same ones Android uses.
+    //
+    // This was SF Pro at this app's own sizes, which is why the two builds read as cousins:
+    // identical components, different type. The sizes below are the fifteen slots Android
+    // carries, so a heading on the desktop is the heading on the phone.
+    val onegit = FontFamily(
+        listOf(400, 500, 600, 700, 800).map { weight ->
+            composeFont(
+                Res.font.onegit_sans,
+                weight = FontWeight(weight),
+            )
+        },
     )
-    val defaults = Typography()
-    return defaults.copy(
-        displayLarge = defaults.displayLarge.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W800, fontSize = 34.sp, letterSpacing = (-0.8).sp),
-        displayMedium = defaults.displayMedium.copy(fontFamily = sfProDisplay),
-        displaySmall = defaults.displaySmall.copy(fontFamily = sfProDisplay),
-        headlineLarge = defaults.headlineLarge.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W800, fontSize = 30.sp, letterSpacing = (-0.7).sp),
-        headlineMedium = defaults.headlineMedium.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W700, fontSize = 22.sp, letterSpacing = (-0.4).sp),
-        headlineSmall = defaults.headlineSmall.copy(fontFamily = sfProDisplay),
-        titleLarge = defaults.titleLarge.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W700, fontSize = 20.sp, letterSpacing = (-0.3).sp),
-        titleMedium = defaults.titleMedium.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W600, fontSize = 16.sp, letterSpacing = (-0.2).sp),
-        titleSmall = defaults.titleSmall.copy(fontFamily = sfProDisplay),
-        bodyLarge = defaults.bodyLarge.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W400, fontSize = 16.sp),
-        bodyMedium = defaults.bodyMedium.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W400, fontSize = 14.sp),
-        bodySmall = defaults.bodySmall.copy(fontFamily = sfProDisplay),
-        labelLarge = defaults.labelLarge.copy(fontFamily = sfProDisplay),
-        labelMedium = defaults.labelMedium.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W600, fontSize = 12.sp),
-        labelSmall = defaults.labelSmall.copy(fontFamily = sfProDisplay, fontWeight = FontWeight.W600, fontSize = 11.sp),
+    fun t(size: Int, weight: FontWeight, tracking: Float, lineHeight: Int) = TextStyle(
+        fontFamily = onegit,
+        fontSize = size.sp,
+        fontWeight = weight,
+        letterSpacing = tracking.sp,
+        lineHeight = lineHeight.sp,
+    )
+    return Typography(
+        displayLarge = t(40, FontWeight.Bold, -1.2f, 44),
+        displayMedium = t(32, FontWeight.Bold, -0.7f, 36),
+        displaySmall = t(28, FontWeight.Bold, -0.6f, 32),
+        headlineLarge = t(28, FontWeight.Bold, -0.6f, 32),
+        headlineMedium = t(24, FontWeight.Bold, -0.4f, 28),
+        headlineSmall = t(20, FontWeight.SemiBold, -0.2f, 25),
+        titleLarge = t(20, FontWeight.SemiBold, -0.2f, 25),
+        titleMedium = t(16, FontWeight.SemiBold, -0.1f, 20),
+        titleSmall = t(15, FontWeight.SemiBold, 0.1f, 19),
+        bodyLarge = t(16, FontWeight.Normal, 0f, 21),
+        bodyMedium = t(14, FontWeight.Normal, 0f, 19),
+        bodySmall = t(13, FontWeight.Normal, 0f, 18),
+        labelLarge = t(14, FontWeight.Bold, 0f, 18),
+        labelMedium = t(13, FontWeight.SemiBold, 0.2f, 17),
+        labelSmall = t(11, FontWeight.SemiBold, 0.1f, 14),
+    )
+}
+
+/**
+ * Pebble's corner scale, as Material's five slots.
+ *
+ * The desktop theme set a colour scheme and a type scale and no shapes at all, so every
+ * Material control on it — buttons, dialogs, cards, chips — drew Material's corners while the
+ * Pebble surfaces around them drew Pebble's. The same five numbers Android uses.
+ */
+@Composable
+internal fun pebbleShapes(): Shapes = remember {
+    Shapes(
+        extraSmall = androidx.compose.foundation.shape.RoundedCornerShape(10.dp),
+        small = androidx.compose.foundation.shape.RoundedCornerShape(14.dp),
+        medium = androidx.compose.foundation.shape.RoundedCornerShape(18.dp),
+        large = androidx.compose.foundation.shape.RoundedCornerShape(22.dp),
+        extraLarge = androidx.compose.foundation.shape.RoundedCornerShape(28.dp),
     )
 }
 
@@ -2858,6 +2889,8 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
     MaterialTheme(
         colorScheme = desktopColorScheme(),
         typography = desktopTypography(),
+        // The corner scale, so a Material button is a Pebble pill rather than Material's radius.
+        shapes = pebbleShapes(),
     ) {
         CompositionLocalProvider(
             LocalContentColor provides Color.White,
