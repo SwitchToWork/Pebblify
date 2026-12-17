@@ -74,7 +74,7 @@ import com.pebblify.data.lyrics.LyricLine
  * The lyrics are the hero rather than a strip: they sit where the eye already is, at reading size.
  */
 @Composable
-fun OneHandPlayer(
+internal fun OneHandPlayer(
     song: Song,
     isPlaying: Boolean,
     positionMs: Long,
