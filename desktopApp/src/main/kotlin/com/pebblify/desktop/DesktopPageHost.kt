@@ -109,6 +109,7 @@ internal class DesktopPageListStates(
 @Composable
 internal fun DesktopPageHost(
     destination: DesktopDestination,
+    onNavigate: (DesktopDestination) -> Unit,
     contentPadding: PaddingValues,
     pages: DesktopPagesState,
     overlays: DesktopOverlays,
@@ -302,6 +303,10 @@ internal fun DesktopPageHost(
             onBack = { pages.openedPodcastShow = null },
             contentPadding = contentPadding,
         )
+        destination == DesktopDestination.WHATS_NEW -> com.pebblify.ui.screens.WhatsNewScreen(
+            onClose = { onNavigate(DesktopDestination.SETTINGS) },
+        )
+
         destination == DesktopDestination.EXPLORE -> ExploreScreen(
             state = pages.exploreState,
             listState = exploreListState,

@@ -331,6 +331,7 @@ import org.jetbrains.compose.resources.painterResource
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.ColorScheme
 import com.pebblify.ui.pebble.PebblePalette
+import com.pebblify.ui.pebble.PebblifyIcons
 
 /**
  * The margin every page keeps from the window's edge.
@@ -544,6 +545,8 @@ internal enum class DesktopDestination(val id: String, val label: String) {
     DOWNLOADS("downloads", "Downloads"),
     LOCAL_MUSIC("local-music", "Local Music"),
     SETTINGS("settings", "Settings"),
+    // The shared page, the same one the phone shows.
+    WHATS_NEW("whats-new", "What's new"),
 }
 
 internal enum class DesktopRepeatMode {
@@ -3256,6 +3259,7 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
                         )
                         else -> DesktopPageHost(
                             destination = destination,
+                            onNavigate = ::selectDestination,
                             contentPadding = contentPadding,
                             pages = pages,
                             overlays = overlays,
@@ -3674,6 +3678,9 @@ private fun DesktopSidebar(
             }
             DesktopSidebarItem(BitChordIcons.Search, "Search", destination == DesktopDestination.SEARCH) {
                 onDestinationSelected(DesktopDestination.SEARCH)
+            }
+            DesktopSidebarItem(PebblifyIcons.Spark, "What's new", destination == DesktopDestination.WHATS_NEW) {
+                onDestinationSelected(DesktopDestination.WHATS_NEW)
             }
             Spacer(Modifier.height(6.dp))
             HorizontalDivider(color = desktopChromeDivider())
