@@ -57,6 +57,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.material3.MaterialTheme
 import com.pebblify.data.model.CARD_ART_PX
+import com.pebblify.ui.theme.rememberNowPlayingPalette
 
 /**
  * The player, arranged for one hand.
