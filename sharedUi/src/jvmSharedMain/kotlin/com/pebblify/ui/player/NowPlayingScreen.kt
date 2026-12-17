@@ -1398,7 +1398,7 @@ fun NowPlayingScreen(
 ) {
     // The one-hand arrangement, when the listener has asked for it. A whole screen rather than a
     // tweak, so it replaces this one instead of adjusting it.
-    val oneHand by PlayerPlatform.host.oneHandPlayer.collectAsStateWithLifecycle()
+    val oneHand by PlayerSettings.oneHandPlayer.collectAsStateWithLifecycle()
     if (oneHand) {
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
@@ -1414,7 +1414,7 @@ fun NowPlayingScreen(
             durationMs = durationMs,
             hasPrevious = hasPrevious,
             hasNext = hasNext,
-            isLiked = likeStatus == LikeStatus.LIKED,
+            isLiked = likeStatus == LikeStatus.LIKE,
             onSeek = onSeek,
             onPlayPause = onPlayPause,
             onPrevious = onPrevious,
