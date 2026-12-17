@@ -1,0 +1,207 @@
+package com.pebblify.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.pebblify.data.AppUpdateChecker
+import com.pebblify.data.Changelog
+import com.pebblify.ui.pebble.PebbleDim
+import com.pebblify.ui.pebble.PebblifyIcons
+
+/**
+ * The update page, full screen.
+ *
+ * A screen rather than a section of the settings sheet, because it is opened on purpose after
+ * an update and it carries a primary action of its own — download, or install. A sheet that
+ * scrolls under a search field is the wrong place for a button that replaces the app.
+ *
+ * The layout follows the same order the design does: where this build stands, what changed,
+ * then everything before it. The action sits at the foot where a thumb reaches it, not buried
+ * under the changelog.
+ */
+@Composable
+fun UpdateScreen(onClose: () -> Unit) {
+    val context = LocalContext.current
+    val versionName = remember {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull().orEmpty()
+    }
+    var sections by remember { mutableStateOf<List<Changelog.Section>>(emptyList()) }
+    var loaded by remember { mutableStateOf(false) }
+    var checking by remember { mutableStateOf(false) }
+    var status by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(Unit) {
+        sections = Changelog.text()?.let { Changelog.parse(it) }.orEmpty()
+        loaded = true
+    }
+    LaunchedEffect(checking) {
+        if (!checking) return@LaunchedEffect
+        status = runCatching {
+            AppUpdateChecker.check(context)
+            AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
+                ?: "You are on the newest build"
+        }.getOrElse { "Could not check — try again when you are online" }
+        checking = false
+    }
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            // Top bar: back on the left, the version as the title. No menu — there is nothing
+            // on this page worth hiding behind one.
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(40.dp)
+                        .clip(CircleShape)
+                        .clickable { onClose() },
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        imageVector = PebblifyIcons.ArrowBackIosNew,
+                        contentDescription = "Back",
+                        tint = MaterialTheme.colorScheme.onBackground,
+                        modifier = Modifier.size(20.dp),
+                    )
+                }
+                Text(
+                    "Update",
+                    modifier = Modifier.padding(start = 8.dp),
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+            }
+
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = PebbleDim.gutter),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Text(
+                    "Pebblify $versionName",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = MaterialTheme.colorScheme.onBackground,
+                )
+                Text(
+                    status ?: "Builds are published as releases. The app checks the newest one " +
+                        "and offers it here and at launch.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                if (sections.isNotEmpty()) {
+                    Text(
+                        "What's new",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 16.dp),
+                    )
+                    SectionBlock(sections.first())
+                    if (sections.size > 1) {
+                        Text(
+                            "Changelog",
+                            style = MaterialTheme.typography.titleSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.padding(top = 20.dp),
+                        )
+                        sections.drop(1).forEach { SectionBlock(it) }
+                    }
+                } else if (loaded) {
+                    Text(
+                        "The changelog could not be read. It lives in the repository, so it is " +
+                            "there when there is a network.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                // Room for the action bar, so the last line is not trapped under it.
+                Box(Modifier.size(1.dp).padding(bottom = 88.dp))
+            }
+        }
+
+        // The action, at the foot where a thumb reaches it.
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .background(MaterialTheme.colorScheme.surface)
+                .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
+        ) {
+            Text(
+                if (checking) "Checking…" else "Check for updates",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable { if (!checking) { status = null; checking = true } }
+                    .padding(vertical = 16.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimary,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+            )
+        }
+    }
+}
+
+/** A version's heading and its bullets, as one block. */
+@Composable
+private fun SectionBlock(section: Changelog.Section) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        Text(
+            section.title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        section.bullets.forEach { bullet ->
+            Row(Modifier.padding(top = 6.dp)) {
+                Text(
+                    "\u2022",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    bullet,
+                    modifier = Modifier.padding(start = 10.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}

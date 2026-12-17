@@ -291,8 +291,16 @@ fun SettingsScreen(
             AboutAppPage()
         }
 
+        // The update page is a screen of its own, not a section of this sheet: it carries a
+        // button that replaces the app, and a sheet that scrolls under a search field is the
+        // wrong place for that. The category row asks for it and the activity opens it.
         if (openCategory == SettingsCategory.UPDATE) {
-            UpdateSettingsPage()
+            // Ask for the screen and go back to the index, so the sheet is not left showing a
+            // page that is about to be covered.
+            LaunchedEffect(Unit) {
+                UpdatePageRequest.request()
+                onOpenCategory("")
+            }
         }
 
         if (openCategory == SettingsCategory.PASS) {

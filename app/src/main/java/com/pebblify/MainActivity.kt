@@ -509,6 +509,10 @@ class MainActivity : AppCompatActivity() {
             // than remembered, so the developer row's "show me that again"
             // works without a restart.
             var showOnboarding by remember { mutableStateOf(OnboardingState.shouldShow(this@MainActivity)) }
+            // Asked for by the settings row and by the update dialog, both of which are
+            // children of this screen and cannot draw over it themselves.
+            val showUpdatePage by com.pebblify.ui.screens.UpdatePageRequest.open
+                .collectAsStateWithLifecycle()
             var onboardingReveal by remember { mutableFloatStateOf(0f) }
             val replayOnboarding by OnboardingState.replay.collectAsStateWithLifecycle()
             LaunchedEffect(replayOnboarding) {
@@ -726,6 +730,13 @@ class MainActivity : AppCompatActivity() {
                         SetupWizard(
                             onFinished = { showOnboarding = false },
                             onReveal = { onboardingReveal = it },
+                        )
+                    }
+                    // The update page, over everything. A screen rather than a sheet: it is
+                    // opened on purpose, and it carries the action that replaces the app.
+                    if (showUpdatePage) {
+                        com.pebblify.ui.screens.UpdateScreen(
+                            onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
                         )
                     }
                 }
