@@ -3200,7 +3200,14 @@ internal fun OneHandLyricLine(
     AnimatedContent(
         targetState = line,
         transitionSpec = {
-            val duration = if (reduceAnimation) 0 else 340
+            // 180ms, not the panel's 340.
+            //
+            // The panel shows a column of lines, so a third of a second of fade is one line
+            // arriving among others. This shows ONE line: for those 340ms the old line is still
+            // mostly what you read, so every change felt late by that much — and on a fast verse,
+            // where lines are closer together than the transition, the outgoing one never
+            // finished leaving and the words appeared not to change at all.
+            val duration = if (reduceAnimation) 0 else 180
             if (reduceAnimation) {
                 (fadeIn(snap()) togetherWith fadeOut(snap())).using(
                     SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() }),
@@ -3209,12 +3216,12 @@ internal fun OneHandLyricLine(
                 (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
                     slideInVertically(
                         animationSpec = tween(duration, easing = FastOutSlowInEasing),
-                    ) { height -> (height * 0.35f).toInt() })
+                    ) { height -> (height * 0.18f).toInt() })
                     .togetherWith(
                         fadeOut(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
                             slideOutVertically(
                                 animationSpec = tween(duration, easing = FastOutSlowInEasing),
-                            ) { height -> -(height * 0.35f).toInt() },
+                            ) { height -> -(height * 0.18f).toInt() },
                     ).using(
                     SizeTransform(
                         clip = false,
