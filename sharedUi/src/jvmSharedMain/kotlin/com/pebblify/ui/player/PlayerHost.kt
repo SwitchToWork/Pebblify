@@ -297,6 +297,9 @@ interface PlayerSettingsSource {
     fun setLastPlayerScreen(value: LastPlayerScreen)
     fun setLyricsOffsetMs(value: Int)
 
+    /** Where this track's offset came from, for the sheet to say out loud. */
+    fun lyricsOffsetSource(trackId: String): String
+
     /**
      * Turns the full-bleed artwork on or off.
      *

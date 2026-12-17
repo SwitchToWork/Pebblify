@@ -287,6 +287,7 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
         persistence.saveString(KEY_LAST_SCREEN, value.name)
     }
 
+    override fun lyricsOffsetSource(trackId: String) = "This song"
     override fun setLyricsOffsetMs(value: Int) {
         val clamped = value.coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         lyricsOffsetMs.value = clamped

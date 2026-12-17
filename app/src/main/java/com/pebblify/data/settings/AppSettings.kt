@@ -2914,6 +2914,23 @@ object AppSettings {
         lyricsOffsetMs.value = if (stored == Int.MIN_VALUE) shared else stored
     }
 
+    /**
+     * Where this track's offset came from, in the listener's words.
+     *
+     * Three answers, and they mean different things. "This song" is a correction made here and
+     * remembered; "All songs" is the shared one, which is what a Bluetooth correction is; "None"
+     * means nothing is being applied and anything wrong is the sheet itself. Without this the
+     * number on the sheet is the same in all three cases.
+     */
+    fun lyricsOffsetSourceForTrack(trackId: String): String {
+        if (trackId.isNotBlank() &&
+            prefs.getInt(KEY_LYRICS_OFFSET_TRACK + trackId, Int.MIN_VALUE) != Int.MIN_VALUE
+        ) {
+            return "This song"
+        }
+        return if (prefs.getInt(KEY_LYRICS_OFFSET_MS, 0) != 0) "All songs" else "None"
+    }
+
     /** Whether this track already has an offset of its own. */
     fun hasLyricsOffsetForTrack(trackId: String): Boolean =
         trackId.isNotBlank() &&

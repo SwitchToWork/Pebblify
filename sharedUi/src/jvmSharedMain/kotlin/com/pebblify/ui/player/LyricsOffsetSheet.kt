@@ -105,7 +105,20 @@ internal fun LyricsOffsetSheet(
             color = Color.White.copy(alpha = 0.55f),
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 4.dp, top = 3.dp, bottom = 14.dp),
+                .padding(start = 4.dp, top = 3.dp),
+        )
+        // Which offset is being applied, said out loud.
+        //
+        // The number above is identical whether it is this song's, the shared one, or nothing at
+        // all — so a wrong lyric gives no way to tell whether the app is shifting it or the sheet
+        // itself is wrong. Naming the source answers that in one line.
+        Text(
+            text = "Offset: ${PlayerSettings.lyricsOffsetSource(trackId)}",
+            style = PebbleType.caption,
+            color = Color.White.copy(alpha = 0.38f),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(start = 4.dp, top = 2.dp, bottom = 14.dp),
         )
 
         // How fast the sheet runs, next to how far it is shifted.
