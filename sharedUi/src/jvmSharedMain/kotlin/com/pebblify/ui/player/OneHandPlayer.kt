@@ -42,7 +42,6 @@ import com.pebblify.ui.pebble.PebblifyIcons
 import kotlin.math.hypot
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
-import com.pebblify.ui.theme.rememberArtworkPalette
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.platform.LocalDensity
@@ -101,11 +100,20 @@ fun OneHandPlayer(
     // These were Material's scheme, which is why the play button came out blue on a record whose
     // cover is lilac and green. The palette reads the artwork once and hands back the colours the
     // rest of the app is already using for this track.
-    val palette = rememberArtworkPalette(imageUrl = song.thumbnailUrl)
-    val accent = palette.accent
-    val ink = palette.onBackground
-    val quiet = palette.onBackgroundVariant
-    val rail = palette.elevated
+    // The player's own palette, not the page's.
+    //
+    // ArtworkPalette is what a detail page uses — a wash, an elevated surface, an accent picked for
+    // chrome on a page. The player judges its colour from the sleeve differently: NowPlayingPalette
+    // keeps the record's hue and chroma and picks a lightness that reads on this backdrop. Using
+    // the page palette is why the buttons came out purple on a navy sleeve — a different accent,
+    // chosen for a different job.
+    val palette = rememberNowPlayingPalette(song.thumbnailUrl)
+    val accent = palette.accent.at(palette.accent.lightL)
+    val ink = palette.fg
+    val quiet = palette.fg.copy(alpha = 0.72f)
+    // The rail's fill is the ink at rest, not a surface colour: these circles sit on the artwork
+    // and should read as glass over it.
+    val rail = palette.fg.copy(alpha = 0.10f)
     // The glyph on the accent: whichever of black or white this record's accent can carry.
     val onAccent = if (accent.red * 0.299f + accent.green * 0.587f + accent.blue * 0.114f > 0.55f) {
         Color.Black
