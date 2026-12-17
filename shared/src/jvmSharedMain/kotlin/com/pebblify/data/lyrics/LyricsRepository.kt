@@ -200,18 +200,22 @@ object LyricsRepository {
             // and no offset makes them right.
             //
             // The runner-up is tried first, because a second sheet may be for this version even
-            // when the first was not. If neither fits, the words are kept and the timing dropped:
-            // unsynced lyrics can be followed, confidently misplaced ones cannot.
-            if (lineSynced != null && durationMs > 0) {
+            // when the first was not.
+            //
+            // And if neither fits, the winner is kept with its timing intact. Dropping the timing
+            // was tried and it was wrong: a YouTube duration is metadata, not the audio, and it is
+            // wrong often enough that the check fired on songs whose sync was perfectly good. The
+            // strip then had no timings to follow, so it fell back to its "no timing" display and
+            // showed one clipped line — a worse outcome than a sheet that is a second out.
+            //
+            // Swapping to a sheet that fits is still worth it: that is a second source agreeing
+            // with this recording. Refusing to show the first one at all is not.
+            if (lineSynced != null && durationMs > 0 && reference != null) {
                 val winner = lineSynced!!
-                if (!LyricsCalibration.fitsVersion(winner.lines, durationMs)) {
-                    lineSynced = if (reference != null &&
-                        LyricsCalibration.fitsVersion(reference!!.lines, durationMs)
-                    ) {
-                        reference
-                    } else {
-                        winner.copy(lines = LyricsCalibration.untimed(winner.lines))
-                    }
+                if (!LyricsCalibration.fitsVersion(winner.lines, durationMs) &&
+                    LyricsCalibration.fitsVersion(reference!!.lines, durationMs)
+                ) {
+                    lineSynced = reference
                 }
             }
             lineSynced
