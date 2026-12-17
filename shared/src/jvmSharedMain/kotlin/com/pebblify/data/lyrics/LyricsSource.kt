@@ -149,6 +149,11 @@ enum class LyricsSource(
         baseDetail = "Whole lines only, and always up",
         wordSynced = false,
     ),
+    LASTWAVE(
+        baseLabel = "Lastwave",
+        baseDetail = "Whole lines, from clashgram.org — free and key-less",
+        wordSynced = false,
+    ),
     MUSIXMATCH(
         baseLabel = "Musixmatch",
         baseDetail = "Whole lines, from the biggest lyrics database there is",
