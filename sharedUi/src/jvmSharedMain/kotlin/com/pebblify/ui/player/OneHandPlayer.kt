@@ -312,15 +312,25 @@ fun OneHandPlayer(
                 .zIndex(2f),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            // Adds the playing song to a playlist. It leaves the song in PlaylistPickRequest and
+            // the app, which owns the sheet, picks it up — the player's host is built at startup
+            // with nothing of the screen in it, so it cannot open a sheet itself.
+            RailButton(
+                icon = PebblifyIcons.Playlist,
+                fill = rail,
+                tint = ink,
+                onClick = { PlaylistPickRequest.ask(song) },
+            )
+            Spacer(Modifier.height(7.dp))
             RailButton(
                 icon = if (isLiked) PebblifyIcons.HeartFilled else PebblifyIcons.Heart,
                 fill = rail,
                 tint = if (isLiked) accent else ink,
                 onClick = onToggleLike,
             )
-            Spacer(Modifier.height(9.dp))
+            Spacer(Modifier.height(7.dp))
             RailButton(icon = PebblifyIcons.Previous, fill = rail, tint = ink, enabled = hasPrevious, onClick = onPrevious)
-            Spacer(Modifier.height(9.dp))
+            Spacer(Modifier.height(7.dp))
             // A Surface with an onClick, not a Box with a clickable I have to remember to add.
             // The Box version shipped once without a handler and the mode looked dead.
             Surface(
@@ -338,7 +348,7 @@ fun OneHandPlayer(
                     )
                 }
             }
-            Spacer(Modifier.height(9.dp))
+            Spacer(Modifier.height(7.dp))
             RailButton(icon = PebblifyIcons.Next, fill = rail, tint = ink, enabled = hasNext, onClick = onNext)
         }
 
