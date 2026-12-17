@@ -263,6 +263,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pebblify.desktopapp.generated.resources.Res
 import pebblify.desktopapp.generated.resources.logo
+import pebblify.desktopapp.generated.resources.onegit_sans
 import pebblify.desktopapp.generated.resources.logo_mark
 import pebblify.desktopapp.generated.resources.sf_pro_display_bold
 import pebblify.desktopapp.generated.resources.sf_pro_display_heavy
@@ -332,6 +333,7 @@ import androidx.compose.material3.Shapes
 import androidx.compose.material3.ColorScheme
 import com.pebblify.ui.pebble.PebblePalette
 import com.pebblify.ui.pebble.PebblifyIcons
+import androidx.compose.ui.graphics.luminance
 
 /**
  * The margin every page keeps from the window's edge.
@@ -435,7 +437,7 @@ private const val AUTOPLAY_EMPTY_REFRESH_DELAY_MS = 2_000L
  */
 internal fun desktopColorScheme(): ColorScheme {
     val pal = PebblePalette.sage(dark = true)
-    fun onColor(c: Color) = if (androidx.compose.ui.graphics.luminance(c) > 0.55f) Color.Black else Color.White
+    fun onColor(c: Color) = if (c.luminance() > 0.55f) Color.Black else Color.White
     fun mix(a: Color, b: Color, t: Float) = androidx.compose.ui.graphics.lerp(a, b, t)
     return darkColorScheme(
         primary = pal.accent,

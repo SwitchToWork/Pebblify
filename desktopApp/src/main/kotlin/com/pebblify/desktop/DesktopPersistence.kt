@@ -293,7 +293,7 @@ class DesktopPersistence {
     private fun decode(value: String): String =
         runCatching { String(Base64.getUrlDecoder().decode(value), StandardCharsets.UTF_8) }.getOrDefault("")
 
-    private companion object {
+    companion object {
         const val KEY_LIKED_IDS = "liked_ids"
         const val KEY_DISLIKED_IDS = "disliked_ids"
         const val KEY_HISTORY = "history"
