@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.Switch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.ui.player.PlayerSettings
+import kotlinx.coroutines.flow.StateFlow
 
 /**
  * What changed, and nothing else.
@@ -120,13 +121,19 @@ fun WhatsNewScreen(onClose: () -> Unit) {
 
             // The build's new features, offered as switches — the point of this page in
             // PebbleTube is that you can turn the thing on and it stays on.
-            val oneHand by PlayerSettings.oneHandPlayer.collectAsStateWithLifecycle()
-            FeatureToggle(
-                title = "One-hand player",
-                subtitle = "Artwork to an arc, every control on the right, inside thumb reach",
-                checked = oneHand,
-                onChange = { PlayerSettings.setOneHandPlayer(it) },
-            )
+            //
+            // A list rather than a stack of calls, so a feature added later is one entry here and
+            // nothing else. Every switch reads and writes the same setting its Settings row does,
+            // so turning it on here is turning it on there, and it persists.
+            WhatsNewFeatures.forEach { feature ->
+                val on by feature.enabled.collectAsStateWithLifecycle()
+                FeatureToggle(
+                    title = feature.title,
+                    subtitle = feature.subtitle,
+                    checked = on,
+                    onChange = feature.set,
+                )
+            }
 
             Column(
                 Modifier
@@ -182,6 +189,29 @@ fun WhatsNewScreen(onClose: () -> Unit) {
         )
     }
 }
+
+/**
+ * What this build offers, as switches.
+ *
+ * Only things that are genuinely a choice belong here, and only things that are new. A page that
+ * offers every setting in the app is a second Settings screen; a page that offers something that
+ * was already on is a lie about what changed.
+ */
+private class WhatsNewFeature(
+    val title: String,
+    val subtitle: String,
+    val enabled: StateFlow<Boolean>,
+    val set: (Boolean) -> Unit,
+)
+
+private val WhatsNewFeatures = listOf(
+    WhatsNewFeature(
+        title = "One-hand player",
+        subtitle = "Artwork to an arc, every control on the right, inside thumb reach",
+        enabled = PlayerSettings.oneHandPlayer,
+        set = PlayerSettings::setOneHandPlayer,
+    ),
+)
 
 /**
  * A feature from this build, with the switch that turns it on.
