@@ -39,23 +39,6 @@ plugins {
 
 kotlin {
     androidTarget {
-        /**
-         * The flag, on this target's compilations directly.
-         *
-         * The blocks below set it on the target and on the extension, and neither reaches
-         * compileReleaseKotlinAndroid — it failed on ktor's 2.3 metadata twice with the flag in
-         * three places. A green build hid it: the task was UP-TO-DATE, so it never ran. The first
-         * change to this module's sources forced it and the failure appeared.
-         *
-         * This is the documented per-compilation hook, scoped to the target that fails.
-         */
-        compilations.all {
-            compileTaskProvider.configure {
-                compilerOptions {
-                    freeCompilerArgs.add("-Xskip-metadata-version-check")
-                }
-            }
-        }
         compilerOptions {
             jvmTarget.set(JvmTarget.JVM_17)
             // Repeated from the extension block below, and it has to be.
