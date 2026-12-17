@@ -203,10 +203,16 @@ fun OneHandPlayer(
                 lineTo(0f, size.height)
                 close()
             }
+            // The full player's own scrim, stop for stop: three positions at 0, 0.55 and 1 with
+            // the alphas the backdrop uses. A two-stop gradient of my own was close enough to
+            // look wrong — the sleeve came through too strongly at the top and not enough at the
+            // foot, which is the opposite of what the scrim is for.
             drawPath(
                 below,
                 brush = Brush.verticalGradient(
-                    colors = listOf(page.copy(alpha = 0.35f), page.copy(alpha = 0.82f)),
+                    0f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[0], 0f, 0f),
+                    0.55f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[1], 0f, 0f),
+                    1f to gradedScrimStop(FULL_BLUR_SCRIM_ALPHAS[2], 0f, 0f),
                     startY = arc.point(0f).y,
                     endY = size.height,
                 ),
