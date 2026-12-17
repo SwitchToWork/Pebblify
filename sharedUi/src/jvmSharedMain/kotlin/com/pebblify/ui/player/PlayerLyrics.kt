@@ -3189,7 +3189,11 @@ internal fun OneHandLyricLine(
     modifier: Modifier = Modifier,
 ) {
     val playhead = rememberLyricPlayhead(position, lineSynced = line.isWordSynced)
-    val clock = rememberLyricClock(line, playhead, isPlaying)
+    // Keyed on the track, not the line. The panel passes trackKey for this reason: the clock is
+    // one running thing for the whole song, and keying it on the line rebuilt it at every hand-over
+    // — the new line then started from the playhead instead of from where the clock already was,
+    // and arrived late. That was the slow loading.
+    val clock = rememberLyricClock(position, playhead, isPlaying)
     val glowing by PlayerSettings.textGlow.collectAsStateWithLifecycle()
     val glow by animateFloatAsState(
         targetValue = if (glowing) GLOW_ALPHA else 0f,
