@@ -1395,7 +1395,7 @@ fun NowPlayingScreen(
      */
     castConnected: Boolean = false,
     modifier: Modifier = Modifier,
-) 
+) {
     // The one-hand arrangement, when the listener has asked for it. A whole screen rather than a
     // tweak, so it replaces this one instead of adjusting it.
     val oneHand by PlayerPlatform.host.oneHandPlayer.collectAsStateWithLifecycle()
@@ -1423,7 +1423,7 @@ fun NowPlayingScreen(
         )
         return
     }
-{
+
     val density = LocalDensity.current
     val haptics = rememberHaptics()
 
