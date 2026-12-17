@@ -59,6 +59,7 @@ import com.pebblify.data.model.CARD_ART_PX
 import com.pebblify.ui.theme.rememberNowPlayingPalette
 import com.pebblify.data.lyrics.LyricLine
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.text.style.TextOverflow
 
 /**
  * The player, arranged for one hand.
@@ -363,11 +364,23 @@ internal fun OneHandPlayer(
                 color = quiet,
                 fontWeight = FontWeight.SemiBold,
             )
+            // Two lines, and a size that fits them.
+            //
+            // One line clipped every long title mid-word — "MONTAGEM ELDER (EDIT" for a song
+            // called "MONTAGEM ELDER (EDIT)" — and the foot has room for the second line without
+            // reaching the rail. The text is held to the width the rail leaves, so it wraps
+            // instead of running underneath the buttons.
             Text(
                 song.title,
-                style = PebbleType.title.copy(fontWeight = FontWeight.ExtraBold),
+                modifier = Modifier.padding(end = 64.dp),
+                style = PebbleType.title.copy(
+                    fontWeight = FontWeight.ExtraBold,
+                    fontSize = 22.sp,
+                    lineHeight = 25.sp,
+                ),
                 color = ink,
-                maxLines = 1,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
         }
     }
