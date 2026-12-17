@@ -16,6 +16,16 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.pebblify.data.TelegramChannel
+import com.pebblify.data.TELEGRAM_CHANNELS
+import com.pebblify.data.fetchTelegramChannel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -94,16 +104,24 @@ internal fun DesktopAboutPage(
         }
 
         AboutGroup("Channels") {
-            AboutLink(
-                title = "MockUpToAlive",
-                subtitle = "The maintainer's channel — updates and work in progress",
-                onClick = { open("https://t.me/MockUpToAlive") },
-            )
-            AboutLink(
-                title = "Telegram support",
-                subtitle = "Ask a question or report a bug",
-                onClick = { open("https://t.me/WorkFluentlySupport") },
-            )
+            // Live, from Telegram's own preview page — the same read the phone does. Until it
+            // arrives the handle stands in, which needs no network.
+            var loaded by remember { mutableStateOf<Map<String, TelegramChannel>>(emptyMap()) }
+            LaunchedEffect(Unit) {
+                loaded = withContext(Dispatchers.IO) {
+                    TELEGRAM_CHANNELS.associate { (handle, _) ->
+                        handle to runCatching { fetchTelegramChannel(handle) }.getOrNull()
+                    }.filterValues { it != null }.mapValues { it.value!! }
+                }
+            }
+            TELEGRAM_CHANNELS.forEach { (handle, url) ->
+                val channel = loaded[handle]
+                AboutLink(
+                    title = channel?.title ?: handle,
+                    subtitle = channel?.members ?: "@$handle",
+                    onClick = { open(url) },
+                )
+            }
         }
 
         AboutGroup("This build") {

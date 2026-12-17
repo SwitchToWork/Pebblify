@@ -16,6 +16,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import com.pebblify.data.TelegramChannel
+import com.pebblify.data.TELEGRAM_CHANNELS
+import com.pebblify.data.fetchTelegramChannel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
@@ -44,6 +54,14 @@ import java.net.URI
 internal fun DesktopSetup(onFinished: () -> Unit) {
     var step by remember { mutableIntStateOf(0) }
     val accent = MaterialTheme.colorScheme.primary
+    var channels by remember { mutableStateOf<Map<String, TelegramChannel>>(emptyMap()) }
+    LaunchedEffect(Unit) {
+        channels = withContext(Dispatchers.IO) {
+            TELEGRAM_CHANNELS.associate { (handle, _) ->
+                handle to runCatching { fetchTelegramChannel(handle) }.getOrNull()
+            }.filterValues { it != null }.mapValues { it.value!! }
+        }
+    }
     Box(
         Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background),
         contentAlignment = Alignment.Center,
@@ -97,16 +115,14 @@ internal fun DesktopSetup(onFinished: () -> Unit) {
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                SetupChannel(
-                    title = "MockUpToAlive",
-                    subtitle = "The maintainer's channel — updates and work in progress",
-                    onClick = { open("https://t.me/MockUpToAlive") },
-                )
-                SetupChannel(
-                    title = "WorkFluentlySupport",
-                    subtitle = "Ask a question or report a bug",
-                    onClick = { open("https://t.me/WorkFluentlySupport") },
-                )
+                TELEGRAM_CHANNELS.forEach { (handle, url) ->
+                    val channel = channels[handle]
+                    SetupChannel(
+                        title = channel?.title ?: handle,
+                        subtitle = channel?.members ?: "@$handle",
+                        onClick = { open(url) },
+                    )
+                }
             }
 
             Row(

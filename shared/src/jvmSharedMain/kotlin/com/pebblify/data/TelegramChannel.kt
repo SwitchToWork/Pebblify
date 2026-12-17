@@ -10,12 +10,12 @@ data class TelegramChannel(
     val members: String?,
 )
 
-internal const val TELEGRAM_CHANNEL = "WorkFluentlySupport"
-internal const val TELEGRAM_CHANNEL_URL = "https://t.me/$TELEGRAM_CHANNEL"
+const val TELEGRAM_CHANNEL = "WorkFluentlySupport"
+const val TELEGRAM_CHANNEL_URL = "https://t.me/$TELEGRAM_CHANNEL"
 
 /** The maintainer's own channel, shown beside the support one. */
-internal const val TELEGRAM_DEV_CHANNEL = "MockUpToAlive"
-internal const val TELEGRAM_DEV_CHANNEL_URL = "https://t.me/$TELEGRAM_DEV_CHANNEL"
+const val TELEGRAM_DEV_CHANNEL = "MockUpToAlive"
+const val TELEGRAM_DEV_CHANNEL_URL = "https://t.me/$TELEGRAM_DEV_CHANNEL"
 
 /**
  * Both channels, in the order they are shown.
