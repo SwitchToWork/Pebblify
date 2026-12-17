@@ -2898,6 +2898,7 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
         // The corner scale, so a Material button is a Pebble pill rather than Material's radius.
         shapes = pebbleShapes(),
     ) {
+        Box(Modifier.fillMaxSize()) {
         CompositionLocalProvider(
             LocalContentColor provides Color.White,
             LocalNowPlaying provides selectedSong,
@@ -3288,6 +3289,7 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
                 }
 
             }
+        }
         }
         }
     }
