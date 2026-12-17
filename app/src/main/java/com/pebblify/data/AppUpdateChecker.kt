@@ -44,6 +44,8 @@ object AppUpdateChecker {
         val version: String,
         val releaseUrl: String,
         val apkUrl: String?,
+        /** Which architecture this phone's download is for, when the release says. */
+        val abi: String? = null,
         /** The release's own Markdown body, shown as this update's "what's new". */
         val notes: String?,
     )
@@ -89,7 +91,8 @@ object AppUpdateChecker {
             val release = json.parseToJsonElement(body) as? JsonObject ?: return@runCatching
             val tag = release["tag_name"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
             val url = release["html_url"]?.jsonPrimitive?.contentOrNull ?: return@runCatching
-            val apkUrl = apkAssetUrl(release)
+            val apkAsset = apkAssetFor(release)
+            val apkUrl = apkAsset?.first
             val notes = release["body"]?.jsonPrimitive?.contentOrNull
             val latest = tag.removePrefix("v")
             val publishedAt = release["published_at"]
@@ -100,7 +103,7 @@ object AppUpdateChecker {
             if (isNewer(latest, BuildConfig.VERSION_NAME) ||
                 isRebuiltArtifact(latest, BuildConfig.VERSION_NAME, publishedAt, installedAt)
             ) {
-                _available.value = UpdateInfo(latest, url, apkUrl, notes)
+                _available.value = UpdateInfo(latest, url, apkUrl, notes, apkAsset?.second)
             }
         }
     }
@@ -143,17 +146,44 @@ object AppUpdateChecker {
      * [UpdateInfo.apkUrl] null and the UI falls back to opening the releases
      * page as before.
      */
-    private fun apkAssetUrl(release: JsonObject): String? = runCatching {
-        release["assets"]?.jsonArray
+    /**
+     * The APK this phone can actually install, and its ABI.
+     *
+     * A release carries one APK per architecture — arm64-v8a and armeabi-v7a — and taking the
+     * first one installs the wrong build on half the phones: an arm64 package on a 32-bit device
+     * fails, and a v7a package on a 64-bit one runs the slow path. Build.SUPPORTED_ABIS is ordered
+     * best first, so the device picks its own.
+     *
+     * An asset whose name carries no ABI is a universal build, and is taken when nothing matches.
+     */
+    private fun apkAssetFor(release: JsonObject): Pair<String, String?>? {
+        val assets = release["assets"]?.jsonArray
             ?.mapNotNull { it as? JsonObject }
-            ?.firstOrNull { asset ->
-                asset["name"]?.jsonPrimitive?.contentOrNull?.endsWith(".apk", ignoreCase = true) == true &&
-                    asset["state"]?.jsonPrimitive?.contentOrNull == "uploaded"
+            ?.mapNotNull { asset ->
+                val name = asset["name"]?.jsonPrimitive?.contentOrNull ?: return@mapNotNull null
+                if (!name.endsWith(".apk", ignoreCase = true)) return@mapNotNull null
+                if (asset["state"]?.jsonPrimitive?.contentOrNull != "uploaded") return@mapNotNull null
+                val url = asset["browser_download_url"]?.jsonPrimitive?.contentOrNull
+                    ?: return@mapNotNull null
+                name to url
             }
-            ?.get("browser_download_url")
-            ?.jsonPrimitive
-            ?.contentOrNull
-    }.getOrNull()
+            .orEmpty()
+        if (assets.isEmpty()) return null
+
+        val abis = android.os.Build.SUPPORTED_ABIS.map { it.lowercase() }
+        // Best-supported first, so a 64-bit phone takes arm64 even when v7a is also present.
+        val byAbi = abis.firstNotNullOfOrNull { abi ->
+            assets.firstOrNull { it.first.contains(abi, ignoreCase = true) }
+        }
+        // No ABI in any name: a universal build, or a release with a single APK.
+        val universal = assets.firstOrNull { asset ->
+            abis.none { asset.first.contains(it, ignoreCase = true) }
+        }
+        val chosen = byAbi ?: universal ?: assets.first()
+        val matched = abis.firstOrNull { chosen.first.contains(it, ignoreCase = true) }
+        // URL first, then the ABI: the caller wants the URL far more often.
+        return chosen.second to matched
+    }
 
     /**
      * Streams the current update's APK into the app cache, reporting progress

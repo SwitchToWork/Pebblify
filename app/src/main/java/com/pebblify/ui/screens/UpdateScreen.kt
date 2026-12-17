@@ -160,9 +160,10 @@ fun UpdateScreen(onClose: () -> Unit) {
                     sections.getOrNull(1)?.let { Chip(it.title) }
                 }
 
+                val abi = AppUpdateChecker.available.value?.abi
                 Text(
                     status ?: "Builds are published as releases. The app checks the newest one " +
-                        "and offers it here and at launch.",
+                        "and offers it here and at launch." + (abi?.let { " This phone takes the $it build." } ?: ""),
                     modifier = Modifier.padding(top = 16.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
