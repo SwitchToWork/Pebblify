@@ -35,6 +35,7 @@ import kotlinx.coroutines.launch
 internal fun DesktopSettingsHost(
     page: DesktopSettingsPage,
     overlays: DesktopOverlays,
+    onNavigate: (DesktopDestination) -> Unit,
     settings: DesktopAppSettings,
     persistence: DesktopPersistence,
     scope: CoroutineScope,
@@ -276,6 +277,11 @@ internal fun DesktopSettingsHost(
                 },
                 onOpenIntegrations = { overlays.settingsPage = DesktopSettingsPage.INTEGRATIONS },
                 onOpenLicenses = { overlays.settingsPage = DesktopSettingsPage.LICENSES },
+                // Closing Settings first: the destination is drawn underneath, and leaving the
+                // overlay open would put it back on top of the page it just opened.
+                onOpenWhatsNew = { overlays.settingsPage = null; onNavigate(DesktopDestination.WHATS_NEW) },
+                onOpenAbout = { overlays.settingsPage = null; onNavigate(DesktopDestination.ABOUT) },
+                onOpenUpdate = { overlays.settingsPage = null; onNavigate(DesktopDestination.UPDATE) },
             )
             DesktopSettingsPage.EQUALIZER -> DesktopEqualizerDialog(onDismiss = onBack)
             DesktopSettingsPage.AUDIO_OUTPUT -> DesktopAudioOutputDialog(onDismiss = onBack)

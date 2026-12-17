@@ -3237,6 +3237,7 @@ fun BitChordDesktopApp(onRequestExit: () -> Unit = {}) {
                         overlays.settingsPage != null -> DesktopSettingsHost(
                             page = overlays.settingsPage!!,
                             overlays = overlays,
+                            onNavigate = ::selectDestination,
                             settings = settings,
                             persistence = persistence,
                             scope = scope,
@@ -4652,6 +4653,7 @@ private enum class DesktopSettingsSection {
     MISCELLANEOUS,
     LANGUAGE,
     ADVANCED,
+    ABOUT,
 }
 
 /**
@@ -4737,6 +4739,9 @@ internal fun DesktopSettingsScreen(
     onTestSource: (DesktopSourceConfig) -> Unit,
     onOpenIntegrations: () -> Unit,
     onOpenLicenses: () -> Unit,
+    onOpenWhatsNew: () -> Unit,
+    onOpenAbout: () -> Unit,
+    onOpenUpdate: () -> Unit,
 ) {
     var editingSource by remember { mutableStateOf<DesktopSourceConfig?>(null) }
     val sourceProbeKey = sourceConfigs
@@ -5346,6 +5351,30 @@ internal fun DesktopSettingsScreen(
                         DesktopStrings["show_nerd_stats_subtitle", "Codec, bitrate and sample rate on the player"],
                         showNerdStats,
                         onShowNerdStatsChange,
+                    )
+                }
+            }
+            // The phone keeps these under About; the desktop has them as pages of their own,
+            // so this section is the way to them from inside Settings as well as the sidebar.
+            if (section == DesktopSettingsSection.ABOUT) item {
+                SettingsGroup(DesktopStrings["about_group", "About this app"]) {
+                    SettingsRow(
+                        icon = PebblifyIcons.Spark,
+                        title = DesktopStrings["whats_new", "What's new"],
+                        subtitle = DesktopStrings["whats_new_subtitle", "What changed in this build, and the ones before it"],
+                        onClick = onOpenWhatsNew,
+                    )
+                    SettingsRow(
+                        icon = PebblifyIcons.Info,
+                        title = DesktopStrings["about_app", "About"],
+                        subtitle = DesktopStrings["about_app_subtitle", "Who made this, and where to reach them"],
+                        onClick = onOpenAbout,
+                    )
+                    SettingsRow(
+                        icon = PebblifyIcons.Refresh,
+                        title = DesktopStrings["update_app", "Update"],
+                        subtitle = DesktopStrings["update_app_subtitle", "Check the releases page for a newer build"],
+                        onClick = onOpenUpdate,
                     )
                 }
             }
