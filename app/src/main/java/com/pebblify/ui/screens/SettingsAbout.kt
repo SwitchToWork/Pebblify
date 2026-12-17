@@ -40,6 +40,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.runtime.LaunchedEffect
+import coil3.compose.AsyncImage
 
 /**
  * Who made this, and what they changed.
@@ -104,6 +108,71 @@ internal fun AboutAppPage() {
                         color = pebble.muted,
                     )
                 }
+            }
+        }
+
+        // The support channel, with its own picture and member line.
+        //
+        // Read from Telegram's own public preview page — there is no open API for a channel's
+        // member count, so the page it serves to a browser is the source. Until it loads the
+        // handle stands in, which needs no network at all.
+        SettingsGroup(header = "Support") {
+            var channel by remember { mutableStateOf<com.pebblify.data.TelegramChannel?>(null) }
+            LaunchedEffect(Unit) {
+                channel = runCatching {
+                    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        com.pebblify.data.fetchTelegramChannel()
+                    }
+                }.getOrNull()
+            }
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { openLink(context, com.pebblify.data.TELEGRAM_CHANNEL_URL) }
+                    .padding(horizontal = 18.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier.size(46.dp).clip(CircleShape).background(pebble.soft),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val photo = channel?.photoUrl
+                    if (photo != null) {
+                        coil3.compose.AsyncImage(
+                            model = photo,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Icon(
+                            imageVector = PebblifyIcons.Forum,
+                            contentDescription = null,
+                            tint = pebble.accentDeep,
+                            modifier = Modifier.size(22.dp),
+                        )
+                    }
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        channel?.title ?: "WorkFluentlySupport",
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        maxLines = 1,
+                    )
+                    Text(
+                        // Telegram's own wording while it lasts, the handle until it arrives.
+                        channel?.members ?: "@WorkFluentlySupport",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    "Join",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = pebble.accent,
+                )
             }
         }
 
