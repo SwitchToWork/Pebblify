@@ -247,31 +247,27 @@ fun OneHandPlayer(
                 },
         )
 
-        // The two times, in one row under the arc.
+        // The times, above the arc at its two ends — the design's own placement.
         //
-        // They were pinned 44dp above each end of the line, which is clearance against a curve
-        // that rises to meet them: at the left end the arc climbs past the label, and at the
-        // right it comes up under it. Below the arc's lowest point there is no curve to collide
-        // with anywhere along the width, so one row at that height is clear for both.
-        Row(
+        // 44dp of clearance rather than 26: the arc rises to meet these labels, and at the first
+        // pass it climbed past the elapsed time. The clearance is measured from each end's own
+        // height, which is where the curve is lowest and highest respectively.
+        Text(
+            fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .fillMaxWidth()
-                // The duration stops short of the rail, which starts 14dp in and is 48 wide.
-                .padding(start = 18.dp, end = 72.dp, top = leftY + 10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
-                style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
-                color = ink,
-            )
-            Text(
-                fmt(durationMs),
-                style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
-                color = ink,
-            )
-        }
+                .padding(start = 18.dp, top = leftY - 44.dp),
+            style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
+            color = ink,
+        )
+        Text(
+            fmt(durationMs),
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(end = 20.dp, top = rightY - 44.dp),
+            style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
+            color = ink,
+        )
 
         // The sung line, where the eye already is — the panel's own sweep, glow and rise.
         lyricLineObject?.let { line ->
