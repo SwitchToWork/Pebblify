@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
 
 /**
  * The update page, full screen.
@@ -125,39 +126,70 @@ fun UpdateScreen(onClose: () -> Unit) {
                     .padding(horizontal = PebbleDim.gutter),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
+                // The icon, then the title — PebbleTube's order, and it gives the page a head
+                // before it starts listing anything.
+                Box(
+                    Modifier
+                        .padding(top = 8.dp)
+                        .size(72.dp)
+                        .clip(RoundedCornerShape(22.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Icon(
+                        PebblifyIcons.Play,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(30.dp),
+                    )
+                }
                 Text(
-                    "Pebblify $versionName",
-                    style = MaterialTheme.typography.headlineSmall,
+                    "Pebblify $versionName is here",
+                    modifier = Modifier.padding(top = 18.dp),
+                    style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
                 )
+
+                // Only what is known. The release API gives a version and a body; it does not
+                // give a size or a date, so no chip claims one.
+                Row(
+                    modifier = Modifier.padding(top = 14.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Chip("v$versionName")
+                    sections.getOrNull(1)?.let { Chip(it.title) }
+                }
+
                 Text(
                     status ?: "Builds are published as releases. The app checks the newest one " +
                         "and offers it here and at launch.",
+                    modifier = Modifier.padding(top = 16.dp),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
 
                 if (sections.isNotEmpty()) {
                     Text(
-                        "What's new",
+                        "What changed",
                         style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = 16.dp),
+                        modifier = Modifier.padding(top = 22.dp, bottom = 2.dp),
                     )
-                    SectionBlock(sections.first())
+                    SectionCards(sections.first())
                     if (sections.size > 1) {
                         Text(
-                            "Changelog",
+                            "Before this",
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 20.dp),
+                            modifier = Modifier.padding(top = 22.dp, bottom = 2.dp),
                         )
-                        sections.drop(1).forEach { SectionBlock(it) }
+                        sections.drop(1).forEach { SectionCards(it) }
                     }
                 } else if (loaded) {
                     Text(
                         "The changelog could not be read. It lives in the repository, so it is " +
                             "there when there is a network.",
+                        modifier = Modifier.padding(top = 12.dp),
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -176,24 +208,34 @@ fun UpdateScreen(onClose: () -> Unit) {
             }
         }
 
-        // The action, at the foot where a thumb reaches it.
-        Box(
+        // The foot: a way out on the left, the action on the right, as PebbleTube has it.
+        Row(
             Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                // And the gesture bar's, or the button sits under it.
                 .windowInsetsPadding(WindowInsets.navigationBars)
-                .background(MaterialTheme.colorScheme.surface)
+                .background(MaterialTheme.colorScheme.background)
                 .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            Text(
+                "Not now",
+                modifier = Modifier
+                    .clip(CircleShape)
+                    .clickable { onClose() }
+                    .padding(horizontal = 14.dp, vertical = 16.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.primary,
+            )
             Text(
                 if (checking) "Checking…" else "Check for updates",
                 modifier = Modifier
-                    .fillMaxWidth()
+                    .weight(1f)
                     .clip(CircleShape)
                     .background(MaterialTheme.colorScheme.primary)
                     .clickable { if (!checking) { status = null; checking = true } }
-                    .padding(vertical = 16.dp),
+                    .padding(vertical = 17.dp),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onPrimary,
                 textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -202,29 +244,38 @@ fun UpdateScreen(onClose: () -> Unit) {
     }
 }
 
-/** A version's heading and its bullets, as one block. */
+/** One pill in the header row. */
 @Composable
-private fun SectionBlock(section: Changelog.Section) {
-    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-        Text(
-            section.title,
-            style = MaterialTheme.typography.titleMedium,
-            color = MaterialTheme.colorScheme.onBackground,
-        )
+private fun Chip(text: String) {
+    Text(
+        text,
+        modifier = Modifier
+            .clip(CircleShape)
+            .background(MaterialTheme.colorScheme.surface)
+            .padding(horizontal = 14.dp, vertical = 8.dp),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+}
+
+/** A version's changes, one rounded card each — the shape PebbleTube's update page uses. */
+@Composable
+private fun SectionCards(section: Changelog.Section) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         section.bullets.forEach { bullet ->
-            Row(Modifier.padding(top = 6.dp)) {
-                Text(
-                    "\u2022",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-                Text(
-                    bullet,
-                    modifier = Modifier.padding(start = 10.dp),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            Text(
+                bullet,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .background(MaterialTheme.colorScheme.surface)
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
         }
     }
 }
