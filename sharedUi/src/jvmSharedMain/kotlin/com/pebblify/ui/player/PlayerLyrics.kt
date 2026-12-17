@@ -2752,6 +2752,32 @@ internal fun CurrentLyricLine(
         shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
     )
     if (!isSynced) {
+        // A sheet with no timestamps used to become a single row reading "Open lyrics" — the
+        // words themselves were never drawn. That is fine above a scrubber, where the row is a
+        // door to the full screen. It is not fine on a surface that is meant to be the reading
+        // matter: one clipped line, and not even the line you wanted.
+        //
+        // So a strip asked for more than one line draws the words it has. They cannot follow the
+        // music — there is nothing to follow — but they can be read.
+        if (maxLines > 1) {
+            Column(
+                modifier = modifier
+                    .clip(RoundedCornerShape(12.dp))
+                    .padding(vertical = 8.dp),
+            ) {
+                lines.filterNot { it.isGap }.take(maxLines).forEach { line ->
+                    Text(
+                        text = line.text,
+                        style = lineStyle,
+                        color = ink.copy(alpha = alphas.secondary),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(vertical = 2.dp),
+                    )
+                }
+            }
+            return
+        }
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = modifier
