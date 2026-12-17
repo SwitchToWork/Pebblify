@@ -81,11 +81,30 @@ subprojects {
  * check is the only thing standing in the way.
  */
 subprojects {
-    // The plain JVM task. The KMP Android compilation is not one of these, so sharedUi sets the
-    // same flag on its own compilations — see the note there.
     tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions {
             freeCompilerArgs.add("-Xskip-metadata-version-check")
+        }
+    }
+
+    /*
+     * And every other Kotlin compile, matched by name, after the project has been evaluated.
+     *
+     * KotlinCompile above is the plain JVM task. A Kotlin Multiplatform target's Android
+     * compilation — sharedUi's compileReleaseKotlinAndroid, the one that fails — is a different
+     * task type, and hooks on the target block, the extension block and the base task type have
+     * all been tried and none reached it. Configuring before evaluation was the problem: the
+     * task does not exist yet when those blocks run.
+     *
+     * Matching by name is blunt. It is also the only thing left that cannot miss.
+     */
+    afterEvaluate {
+        tasks.configureEach {
+            if (name.startsWith("compile") && name.contains("Kotlin")) {
+                (this as? org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>)?.let { task ->
+                    task.compilerOptions.freeCompilerArgs.add("-Xskip-metadata-version-check")
+                }
+            }
         }
     }
 }
