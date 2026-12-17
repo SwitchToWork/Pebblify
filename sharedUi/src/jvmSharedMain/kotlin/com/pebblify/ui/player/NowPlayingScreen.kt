@@ -1426,6 +1426,8 @@ fun NowPlayingScreen(
             isPlaying = isPlaying,
             positionMs = position.positionMs,
             lyricLine = current?.text,
+            lyricWords = current?.words.orEmpty(),
+            lyricPositionMs = at,
             lyricProgress = progressInLine,
             durationMs = durationMs,
             hasPrevious = hasPrevious,
