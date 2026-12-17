@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import bitchord.desktopapp.generated.resources.Res
 import com.pebblify.data.TelegramChannel
 import com.pebblify.data.TELEGRAM_CHANNELS
 import com.pebblify.data.fetchTelegramChannel
@@ -77,17 +78,16 @@ internal fun DesktopAboutPage(
                     .padding(horizontal = 18.dp, vertical = 13.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Box(
-                    Modifier.size(46.dp).clip(CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Text(
-                        "B",
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                }
+                // The maintainer's own picture — the same file the phone shows. The desktop
+                // does have painterResource; it comes from the compose resources, not Android's.
+                androidx.compose.foundation.Image(
+                    painter = org.jetbrains.compose.resources.painterResource(
+                        Res.drawable.dev_avatar,
+                    ),
+                    contentDescription = null,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.size(46.dp).clip(CircleShape),
+                )
                 Column(Modifier.padding(start = 14.dp)) {
                     Text(
                         "BonkerUnkil (Bonki)",
