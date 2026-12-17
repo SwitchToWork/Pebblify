@@ -56,6 +56,9 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.ui.graphics.luminance
+import com.pebblify.data.model.CARD_ART_PX
 
 /**
  * The player, arranged for one hand.
@@ -155,14 +158,20 @@ fun OneHandPlayer(
         // once, tones it for a dark theme, and lays its own three-stop scrim over it. My blurred
         // AsyncImage plus a scrim of my own was an approximation of that, and approximations of a
         // backdrop read as a different backdrop — which is exactly what you saw at the foot.
+        // Cloned from the player, line for line: the same theme test, the same preparation, the
+        // same call. The theme was hardcoded true here, which is a difference that only shows on
+        // a light theme — and a difference that only shows sometimes is the kind that survives.
+        val backdropDark = MaterialTheme.colorScheme.background.luminance() < 0.5f
         val blurImage = rememberFullArtworkBlurImage(
             imageUrl = song.thumbnailUrl,
-            darkTheme = true,
+            artPx = CARD_ART_PX,
+            prepare = true,
+            darkTheme = backdropDark,
         )
         FullArtworkBlurBackdrop(
             image = blurImage,
             modifier = Modifier.fillMaxSize(),
-            darkTheme = true,
+            darkTheme = backdropDark,
         )
 
         // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
