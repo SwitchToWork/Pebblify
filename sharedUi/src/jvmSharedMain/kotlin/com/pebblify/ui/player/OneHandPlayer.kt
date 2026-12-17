@@ -42,9 +42,6 @@ import com.pebblify.ui.pebble.PebblifyIcons
 import kotlin.math.hypot
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.statusBars
-import androidx.compose.foundation.layout.windowInsetsPadding
 import com.pebblify.ui.theme.rememberArtworkPalette
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.drawscope.clipPath
@@ -131,7 +128,10 @@ fun OneHandPlayer(
         Modifier
             .fillMaxSize()
             .background(page)
-            .windowInsetsPadding(WindowInsets.statusBars)
+            // No status-bar inset on the root: the full player runs its artwork under the
+            // status bar, and insetting here left a band of flat page colour above the picture
+            // that the normal mode does not have. Nothing in this layout sits high enough to go
+            // under the clock — the arc is at 0.64 of the height and the labels clear it.
     ) {
         val w = maxWidth
         val h = maxHeight
