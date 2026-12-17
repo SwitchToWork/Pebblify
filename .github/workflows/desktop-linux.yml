@@ -15,13 +15,12 @@ on:
         type: boolean
         required: false
         default: true
-  # Every push to the branch the app ships from, so a change to the desktop is compiled rather
-  # than discovered later. The desktop module is not built by the Android workflow, so without
-  # this a desktop-only change is never checked at all.
+  # Manual only, for now. It ran on every push while the desktop was being brought up, which
+  # meant three workflow runs for one Android change and two of them red. Turn the second branch
+  # back on when the desktop is worth building again.
   push:
     branches:
       - "desktop/**"
-      - "pebblify"
 
 permissions:
   contents: read
