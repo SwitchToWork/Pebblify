@@ -297,18 +297,24 @@ internal fun OneHandPlayer(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
-                    .heightIn(max = h * 0.30f)
+                    .heightIn(max = h * 0.46f)
                     .clipToBounds(),
                 // Reading size, not the strip's small size: on that screen the line sits above a
                 // scrubber and is one detail among several. Here it is the thing you read.
                 type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 // Nothing to open here: the line is the whole lyrics surface.
                 showChevron = false,
-                maxLines = 3,
+                // Five, which is what this screen showed before: a verse line repeated five
+                // times was five lines on screen, not three and an ellipsis.
+                maxLines = 5,
                 // Cross-fade in place. At reading size a slide draws the outgoing and incoming
                 // lines through each other for the whole transition, because both are several
                 // rows tall and the movement is a fraction of that.
                 slideFraction = 0f,
+                // The sung part leads and the rest recedes, as it did before. The strip's own
+                // 0.55 keeps one line above a scrubber legible; over five lines it leaves the
+                // whole block reading as one weight.
+                dimAlpha = 0.34f,
             )
         }
 

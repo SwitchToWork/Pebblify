@@ -2733,6 +2733,14 @@ internal fun CurrentLyricLine(
      * them through each other for the whole transition. At zero they cross-fade in place instead.
      */
     slideFraction: Float = 0.18f,
+    /**
+     * How far the words not yet sung are dimmed.
+     *
+     * The strip's own value keeps them readable at a glance, which is right for one line above a
+     * scrubber. A surface that shows several lines of a song wants the sung part to lead and the
+     * rest to recede, the way a lyric sheet does.
+     */
+    dimAlpha: Float = UNSUNG_ALPHA_STRIP,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2854,7 +2862,7 @@ internal fun CurrentLyricLine(
                     line = swept,
                     clock = clock,
                     style = lineStyle,
-                    dimAlpha = UNSUNG_ALPHA_STRIP,
+                    dimAlpha = dimAlpha,
                     ink = ink,
                     maxLines = maxLines,
                     overflow = TextOverflow.Ellipsis,
