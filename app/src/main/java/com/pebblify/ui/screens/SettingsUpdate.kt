@@ -109,6 +109,9 @@ internal fun UpdateSettingsPage() {
                 )
             }
         } else {
+            // What's new is this version; the changelog is everything before it. Two headings
+            // rather than one long list, because "what changed in the build I am holding" and
+            // "what changed over the project's life" are different questions.
             item {
                 Text(
                     "What's new",
@@ -117,29 +120,48 @@ internal fun UpdateSettingsPage() {
                     modifier = Modifier.padding(top = 14.dp, bottom = 2.dp),
                 )
             }
-            items(sections, key = { it.title }) { section ->
-                Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+            item(key = sections.first().title) {
+                SectionBlock(sections.first())
+            }
+            if (sections.size > 1) {
+                item {
                     Text(
-                        section.title,
-                        style = MaterialTheme.typography.titleMedium,
-                        color = MaterialTheme.colorScheme.onBackground,
+                        "Changelog",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(top = 18.dp, bottom = 2.dp),
                     )
-                    section.bullets.forEach { bullet ->
-                        Row(Modifier.padding(top = 6.dp)) {
-                            Text(
-                                "\u2022",
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                            Text(
-                                bullet,
-                                modifier = Modifier.padding(start = 10.dp),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
                 }
+                items(sections.drop(1), key = { it.title }) { section ->
+                    SectionBlock(section)
+                }
+            }
+        }
+    }
+}
+
+/** A version's heading and its bullets, as one block. */
+@Composable
+private fun SectionBlock(section: Changelog.Section) {
+    Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+        Text(
+            section.title,
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onBackground,
+        )
+        section.bullets.forEach { bullet ->
+            Row(Modifier.padding(top = 6.dp)) {
+                Text(
+                    "\u2022",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                Text(
+                    bullet,
+                    modifier = Modifier.padding(start = 10.dp),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
     }
