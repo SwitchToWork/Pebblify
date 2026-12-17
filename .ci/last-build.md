@@ -1,6 +1,6 @@
 # Last build
 
-Run 448 · commit 0800ff2 · status **failure**
+Run 450 · commit 49b0b0f · status **failure**
 
 ## Errors
 
@@ -31,100 +31,11 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/shared/build/tmp/kotlin-classes/release/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1232:1 Function 'NowPlayingScreen' must have a body.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1401:17 Property delegate must have a 'getValue(Nothing?, KProperty0<??? (Unknown type for type parameter T)>)' method. None of the following functions is applicable:
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1401:20 Cannot infer type for type parameter 'T'. Specify it explicitly.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1401:40 Unresolved reference 'oneHandPlayer'.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1401:54 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1401:54 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:5 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:8 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:9 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:16 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:18 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:18 Functions which invoke @Composable functions must be marked with the @Composable annotation
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1402:18 Function declaration must have a name.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1405:53 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1406:23 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1406:23 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1406:32 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1406:53 Unresolved reference 'lyrics'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1407:13 Unresolved reference 'lyrics'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1407:34 Unresolved reference 'it'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1407:47 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1409:9 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1410:20 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1411:25 Unresolved reference 'isPlaying'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1412:26 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1413:34 Unresolved reference 'text'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1414:26 Unresolved reference 'durationMs'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1415:27 Unresolved reference 'hasPrevious'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1416:23 Unresolved reference 'hasNext'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1417:23 Unresolved reference 'likeStatus'.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1417:48 Unresolved reference 'LIKED'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1418:22 Unresolved reference 'onSeek'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1419:27 Unresolved reference 'onPlayPause'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1420:26 Unresolved reference 'onPrevious'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1421:22 Unresolved reference 'onNext'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1422:28 Unresolved reference 'onToggleLike'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1426:1 Syntax error: Expecting a top level declaration.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1426:1 Functions which invoke @Composable functions must be marked with the @Composable annotation
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1426:1 Function declaration must have a name.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1427:32 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1428:19 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1436:17 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1436:26 Unresolved reference 'windowWidth'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1437:21 Unresolved reference 'windowWidth'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1442:45 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1447:21 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1447:46 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1451:5 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1454:55 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1455:5 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1460:22 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1462:20 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1464:27 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1467:26 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1470:60 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1473:65 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1474:57 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1477:26 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1477:48 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1479:9 Unresolved reference 'onSeek'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1481:55 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1482:57 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1488:71 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1489:53 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1490:18 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1490:40 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1491:25 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1493:21 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1495:57 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1515:59 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1520:45 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1527:17 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1527:37 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1527:51 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1527:61 Unresolved reference 'durationMs'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1529:44 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1529:65 Unresolved reference 'durationMs'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1533:29 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1533:38 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1534:26 Unresolved reference 'position'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1541:32 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1542:18 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1547:32 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1571:31 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1571:40 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1572:24 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1573:5 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1573:20 Unresolved reference 'song'.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1585:5 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1586:5 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1591:42 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1602:28 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1603:34 @Composable invocations can only happen from the context of a @Composable function
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/player/NowPlayingScreen.kt:1606:5 @Composable invocations can only happen from the context of a @Composable function
 ```
 
 ## Gradle said
