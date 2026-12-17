@@ -1426,7 +1426,13 @@ fun NowPlayingScreen(
             isPlaying = isPlaying,
             positionMs = position.positionMs,
             lyrics = lyrics.orEmpty(),
-            trackKey = position,
+            // The song's id, not the playhead object.
+            //
+            // PlaybackPosition is one instance reused for every track, so a clock keyed on it
+            // never resets when the song changes: it carried the last song's time into the new
+            // one and drifted back to it — early or late depending on how far apart the two
+            // songs' positions were. That is why it was some songs and not others.
+            trackKey = song.videoId,
             position = position,
             playhead = oneHandPlayhead,
             durationMs = durationMs,
