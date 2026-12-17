@@ -259,16 +259,24 @@ jobs:
       # Optional, and off unless the run was dispatched with the box ticked: a
       # Release is a permanent download link, which is what you want when the
       # APK is going to a person rather than being looked at once.
-      - name: Attach it to a release
-        if: success() && github.event_name == 'workflow_dispatch' && inputs.release
+      # The release the app checks against.
+      #
+      # On every green build, not only on a dispatch, and not a prerelease. The in-app update
+      # checker reads /releases/latest, and GitHub does not return a prerelease from that
+      # endpoint — so a prerelease here is a release nobody can install. That was the reason
+      # the update page never had anything to offer.
+      - name: Publish the release
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: pebble-${{ github.run_number }}
-          name: Auris Pebble ${{ github.run_number }}
+          tag_name: v${{ github.run_number }}
+          name: Pebblify ${{ github.run_number }}
           body: |
-            Debug APK of the Pebble redesign, built from ${{ github.sha }}.
+            Built from ${{ github.sha }}.
 
-            Package `com.dev.pebblify` — release build, installs over the existing app and keeps its data.
+            Package `com.dev.pebblify` — release build, signed with the committed key, installs
+            over the existing app and keeps its data.
           files: out/*.apk
           draft: false
-          prerelease: true
+          prerelease: false
+          make_latest: true
