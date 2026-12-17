@@ -304,6 +304,7 @@ internal fun OneHandPlayer(
                 type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 // Nothing to open here: the line is the whole lyrics surface.
                 showChevron = false,
+                maxLines = 3,
             )
         }
 

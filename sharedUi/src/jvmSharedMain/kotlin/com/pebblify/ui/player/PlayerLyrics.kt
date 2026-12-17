@@ -898,7 +898,7 @@ internal fun SweptLyricLine(
             text = line.text,
             style = style.forText(line.text),
             color = ink.copy(alpha = dimAlpha),
-            maxLines = maxLines,
+            maxLines = 1,
             overflow = overflow,
             onTextLayout = { layout = it },
             modifier = riseAgainst(room),
@@ -908,7 +908,7 @@ internal fun SweptLyricLine(
                 text = line.text,
                 style = style.forText(line.text),
                 color = ink,
-                maxLines = maxLines,
+                maxLines = 1,
                 overflow = overflow,
                 modifier = Modifier
                     .graphicsLayer { alpha = glowAlpha }
@@ -940,7 +940,7 @@ internal fun SweptLyricLine(
             text = line.text,
             style = style.forText(line.text),
             color = ink,
-            maxLines = maxLines,
+            maxLines = 1,
             overflow = overflow,
             // The feather erases into this layer, so the layer has to exist —
             // and only while it is being drawn. Every line carrying one would
@@ -2717,6 +2717,13 @@ internal fun CurrentLyricLine(
      * A surface that does not open anything should not promise that it does.
      */
     showChevron: Boolean = true,
+    /**
+     * How many lines the strip may use.
+     *
+     * The player's strip is one line because it sits above a scrubber with a fixed height. A
+     * surface where this is the reading matter needs the line to wrap.
+     */
+    maxLines: Int = 1,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2746,7 +2753,7 @@ internal fun CurrentLyricLine(
                 text = stringResource(Res.string.open_lyrics),
                 style = lineStyle,
                 color = ink,
-                maxLines = 1,
+                maxLines = maxLines,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f, fill = false),
             )
@@ -2840,7 +2847,7 @@ internal fun CurrentLyricLine(
                     style = lineStyle,
                     dimAlpha = UNSUNG_ALPHA_STRIP,
                     ink = ink,
-                    maxLines = 1,
+                    maxLines = maxLines,
                     overflow = TextOverflow.Ellipsis,
                     rise = false,
                 )
@@ -2853,7 +2860,7 @@ internal fun CurrentLyricLine(
                     } else {
                         ink.copy(alpha = alphas.secondary)
                     },
-                    maxLines = 1,
+                    maxLines = maxLines,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
