@@ -1411,7 +1411,13 @@ fun NowPlayingScreen(
         // and so does this now: same playhead, same clock, same index.
         val oneHandPlayhead = rememberLyricPlayhead(position, lineSynced = lines.any { it.isWordSynced })
         val oneHandClock = rememberLyricClock(position, oneHandPlayhead, isPlaying)
-        val currentIndex by remember(lines) {
+        // Keyed on the clock as well as the list.
+        //
+        // derivedStateOf holds whatever the lambda captured when it was created, so keying only
+        // on `lines` meant a clock that was ever replaced left this reading a dead one — the index
+        // froze at whatever it was, and the lyrics stopped changing entirely. That is a silent
+        // failure: nothing throws, the line just never moves.
+        val currentIndex by remember(lines, oneHandClock) {
             derivedStateOf {
                 lines.indexOfLast { it.timeMs <= oneHandClock.longValue }
             }
