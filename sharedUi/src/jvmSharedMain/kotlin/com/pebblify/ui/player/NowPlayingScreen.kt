@@ -1417,9 +1417,19 @@ fun NowPlayingScreen(
         // on `lines` meant a clock that was ever replaced left this reading a dead one — the index
         // froze at whatever it was, and the lyrics stopped changing entirely. That is a silent
         // failure: nothing throws, the line just never moves.
+        // The clock where it is running, the playhead where it is not.
+        //
+        // A lyric clock holds whenever playback reads as paused, buffering, or the app is not
+        // judged foreground — and a held clock means a frozen line, with nothing thrown to say
+        // so. The playhead keeps arriving either way, so taking the later of the two cannot make
+        // the lyrics wrong; it only stops them stopping. Worst case the line changes on the
+        // playhead's own half-second beat instead of per frame.
         val currentIndex by remember(lines, oneHandClock) {
             derivedStateOf {
-                lines.indexOfLast { it.timeMs <= oneHandClock.longValue }
+                val clockMs = oneHandClock.longValue
+                val floorMs = position.positionMs
+                val at = if (clockMs > floorMs) clockMs else floorMs
+                lines.indexOfLast { it.timeMs <= at }
             }
         }
         // A gap line is an empty one — an intro, an instrumental break. The panel shows the note
