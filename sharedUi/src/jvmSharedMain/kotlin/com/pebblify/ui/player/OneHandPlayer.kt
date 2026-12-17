@@ -256,7 +256,8 @@ fun OneHandPlayer(
             fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(start = 18.dp, top = leftY - 44.dp),
+                // The arc is at its lowest here, so this end needs more room than the other.
+                .padding(start = 18.dp, top = leftY - 60.dp),
             style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
             color = ink,
         )
