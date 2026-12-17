@@ -23,6 +23,51 @@ import kotlin.math.abs
  */
 object LyricsCalibration {
 
+    /**
+     * How far a sheet's own length may sit from the track's before it is the wrong version.
+     *
+     * Two seconds, which is the tolerance Nuvo uses and is about the length of a label ident or a
+     * cold ending. A music video routinely runs longer than the album cut it was timed against —
+     * an intro, a spoken outro, a still frame — and past this the timings are not "a little off",
+     * they are for a different recording.
+     */
+    private const val VERSION_TOLERANCE_MS = 2_000L
+
+    /**
+     * Whether [lines] were timed for a recording of about [durationMs].
+     *
+     * A sheet ends where its last line ends, so the last timestamp is the length it was built for.
+     * Comparing that with the track being played costs nothing and catches the commonest cause of
+     * lyrics that run early or late for a whole song: the sheet is right and the recording is
+     * different.
+     */
+    fun fitsVersion(lines: List<LyricLine>, durationMs: Long): Boolean {
+        if (durationMs <= 0) return true
+        val last = lines.lastOrNull { it.timeMs > 0 }?.let { it.sungUntilMs ?: it.timeMs }
+            ?: return true
+        return abs(last - durationMs) <= VERSION_TOLERANCE_MS
+    }
+
+    /**
+     * The same words with their timing removed, for when nothing fits.
+     *
+     * Nuvo's rule, and the right one: show the words without timing rather than timing that runs
+     * early or late. A reader can follow unsynced lyrics; nobody can follow lyrics that are
+     * confidently in the wrong place.
+     */
+    fun untimed(lines: List<LyricLine>): List<LyricLine> = lines.map { line ->
+        if (line.timeMs <= 0) {
+            line
+        } else {
+            line.copy(
+                timeMs = 0L,
+                sungUntilMs = null,
+                words = emptyList(),
+                background = line.background?.let { untimed(listOf(it)).first() },
+            )
+        }
+    }
+
     /** Below this, the two sheets agree to within what a reader can notice. */
     private const val NEGLIGIBLE_MS = 60
 

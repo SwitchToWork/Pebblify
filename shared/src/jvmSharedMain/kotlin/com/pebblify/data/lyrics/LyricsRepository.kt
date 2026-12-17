@@ -191,6 +191,29 @@ object LyricsRepository {
                 measured = LyricsCalibration.measure(lineSynced!!.lines, reference!!.lines)
             }
             measured?.let { lastCalibration.value = videoId to it }
+
+            // Right words, wrong recording.
+            //
+            // A sheet ends where its last line ends, so its length says which cut it was timed
+            // for. A music video routinely runs longer than the album track behind it, and past
+            // two seconds the timings are not slightly off — they are for a different recording,
+            // and no offset makes them right.
+            //
+            // The runner-up is tried first, because a second sheet may be for this version even
+            // when the first was not. If neither fits, the words are kept and the timing dropped:
+            // unsynced lyrics can be followed, confidently misplaced ones cannot.
+            if (lineSynced != null && durationMs > 0) {
+                val winner = lineSynced!!
+                if (!LyricsCalibration.fitsVersion(winner.lines, durationMs)) {
+                    lineSynced = if (reference != null &&
+                        LyricsCalibration.fitsVersion(reference!!.lines, durationMs)
+                    ) {
+                        reference
+                    } else {
+                        winner.copy(lines = LyricsCalibration.untimed(winner.lines))
+                    }
+                }
+            }
             lineSynced
         } finally {
             // Whoever lost the race is no longer worth waiting on, and
