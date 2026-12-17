@@ -257,7 +257,8 @@ fun OneHandPlayer(
             modifier = Modifier
                 .align(Alignment.TopStart)
                 .fillMaxWidth()
-                .padding(start = 18.dp, end = 20.dp, top = leftY + 10.dp),
+                // The duration stops short of the rail, which starts 14dp in and is 48 wide.
+                .padding(start = 18.dp, end = 72.dp, top = leftY + 10.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(
