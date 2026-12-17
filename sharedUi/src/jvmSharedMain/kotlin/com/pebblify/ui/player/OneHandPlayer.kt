@@ -57,6 +57,7 @@ import com.pebblify.playback.PlaybackPosition
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
 
 /**
  * The player, arranged for one hand.
@@ -246,19 +247,30 @@ fun OneHandPlayer(
                 },
         )
 
-        // The times, sitting on the arc's two ends as in the design.
-        Text(
-            fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 18.dp, top = leftY - 44.dp),
-            style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
-            color = ink,
-        )
-        Text(
-            fmt(durationMs),
-            modifier = Modifier.align(Alignment.TopEnd).padding(end = 20.dp, top = rightY - 44.dp),
-            style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
-            color = ink,
-        )
+        // The two times, in one row under the arc.
+        //
+        // They were pinned 44dp above each end of the line, which is clearance against a curve
+        // that rises to meet them: at the left end the arc climbs past the label, and at the
+        // right it comes up under it. Below the arc's lowest point there is no curve to collide
+        // with anywhere along the width, so one row at that height is clear for both.
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopStart)
+                .fillMaxWidth()
+                .padding(start = 18.dp, end = 20.dp, top = leftY + 10.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Text(
+                fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
+                style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
+                color = ink,
+            )
+            Text(
+                fmt(durationMs),
+                style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
+                color = ink,
+            )
+        }
 
         // The sung line, where the eye already is — the panel's own sweep, glow and rise.
         lyricLineObject?.let { line ->
