@@ -81,11 +81,9 @@ subprojects {
  * check is the only thing standing in the way.
  */
 subprojects {
-    // KotlinCompile is the plain JVM task; a Kotlin Multiplatform target's Android compilation is
-    // a KotlinCompilationTask and was not matched by it. That is why compileReleaseKotlinAndroid
-    // kept failing on ktor's 2.3 metadata while every other task passed — the hook was there and
-    // simply did not apply to it.
-    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask<*>>().configureEach {
+    // The plain JVM task. The KMP Android compilation is not one of these, so sharedUi sets the
+    // same flag on its own compilations — see the note there.
+    tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile>().configureEach {
         compilerOptions {
             freeCompilerArgs.add("-Xskip-metadata-version-check")
         }
