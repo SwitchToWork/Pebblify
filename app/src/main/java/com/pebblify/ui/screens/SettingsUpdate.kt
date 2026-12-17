@@ -54,9 +54,13 @@ internal fun UpdateSettingsPage() {
     // LazyListScope lambda is not composable, and an effect inside one does not compile.
     LaunchedEffect(checking) {
         if (!checking) return@LaunchedEffect
-        AppUpdateChecker.check(context)
-        result = AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
-            ?: "You are on the newest build"
+        // Wrapped: the checker guards its own fetch, but not the two reads after it, and a
+        // throw here would take the whole page down rather than just failing the check.
+        result = runCatching {
+            AppUpdateChecker.check(context)
+            AppUpdateChecker.available.value?.let { "Version ${it.version} is available" }
+                ?: "You are on the newest build"
+        }.getOrElse { "Could not check — try again when you are online" }
         checking = false
     }
 
@@ -99,14 +103,22 @@ internal fun UpdateSettingsPage() {
                 },
             )
         }
-        if (loaded && sections.isEmpty()) {
-            item {
-                Text(
-                    "The changelog could not be read. It lives in the repository, so it is " +
-                        "there when there is a network.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+        // Branch on the list alone, not on the list and the flag.
+        //
+        // It read `loaded && sections.isEmpty()` and then called sections.first() in the else.
+        // On the first composition the flag is false and the list is empty, so the else ran
+        // and first() threw NoSuchElementException — the page crashed before the fetch could
+        // ever return. An empty list is the loading state; nothing is drawn for it.
+        if (sections.isEmpty()) {
+            if (loaded) {
+                item {
+                    Text(
+                        "The changelog could not be read. It lives in the repository, so it " +
+                            "is there when there is a network.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         } else {
             // What's new is this version; the changelog is everything before it. Two headings
