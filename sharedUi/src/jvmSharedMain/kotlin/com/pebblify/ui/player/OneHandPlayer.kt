@@ -3,7 +3,7 @@ package com.pebblify.ui.player
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -88,22 +88,16 @@ fun OneHandPlayer(
         Canvas(Modifier.fillMaxSize()) {
             val w = size.width
             val h = size.height
-            // The arc rises left to right: the artwork's floor, and the seek bar.
-            val leftY = h * 0.64f
-            val rightY = h * 0.49f
-            val controlX = w * 0.33f
-            val controlY = h * 0.55f
-            fun point(t: Float): Offset {
-                val mt = 1 - t
-                return Offset(
-                    mt * mt * 0f + 2 * mt * t * controlX + t * t * w,
-                    mt * mt * leftY + 2 * mt * t * controlY + t * t * rightY,
-                )
-            }
+            // The same curve the touch is measured against. One geometry, so the dot cannot sit
+            // somewhere the finger did not ask for.
+            val arc = ArcGeometry(w, h)
+            fun point(t: Float) = arc.point(t)
             // The track.
             val track = Path().apply {
-                moveTo(0f, leftY)
-                quadraticBezierTo(controlX, controlY, w, rightY)
+                val start = point(0f)
+                val end = point(1f)
+                moveTo(start.x, start.y)
+                quadraticBezierTo(arc.control.x, arc.control.y, end.x, end.y)
             }
             drawPath(track, color = quiet.copy(alpha = 0.35f), style = Stroke(width = 3.dp.toPx()))
             // The ticks, placed by walking the curve so they do not bunch where it flattens.
@@ -128,37 +122,45 @@ fun OneHandPlayer(
             }
             // What has been played, over the same curve.
             val played = Path().apply {
-                moveTo(0f, leftY)
+                val start = point(0f)
+                moveTo(start.x, start.y)
                 val steps = 48
                 for (i in 1..steps) {
-                    val t = progress * i / steps
-                    val p = point(t)
+                    val p = arc.pointAtFraction(progress * i / steps)
                     lineTo(p.x, p.y)
                 }
             }
             drawPath(played, color = ink, style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round))
         }
 
-        // Scrubbing reads the finger's x against the arc's own horizontal span, which is what the
-        // eye does too: the curve is a line drawn across the width, so the width is the scale.
+        // Scrubbing follows the curve, not the width.
+        //
+        // It read the finger's x against the arc's horizontal span, which made a millimetre near
+        // the flat right end worth more audio than a millimetre near the steep left — the finger
+        // and the dot drifted apart exactly where the eye was watching them. The touch is mapped
+        // to the nearest point on the curve now, and the progress is that point's distance along
+        // it, so a thumb that moves a little moves the playhead a little, wherever it is.
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(120.dp)
-                .padding(top = 0.dp)
+                .height(200.dp)
                 .align(Alignment.TopCenter)
                 .pointerInput(durationMs) {
-                    detectHorizontalDragGestures(
-                        onDragStart = { offset ->
-                            scrubbing = (offset.x / size.width).coerceIn(0f, 1f)
-                        },
+                    fun progressAt(p: Offset): Float = arcFractionAt(
+                        touch = p,
+                        width = size.width.toFloat(),
+                        height = size.height.toFloat(),
+                    )
+                    detectDragGestures(
+                        onDragStart = { scrubbing = progressAt(it) },
                         onDragEnd = {
                             scrubbing?.let { onSeek((it * durationMs).toLong()) }
                             scrubbing = null
                         },
                         onDragCancel = { scrubbing = null },
-                        onHorizontalDrag = { change, _ ->
-                            scrubbing = (change.position.x / size.width).coerceIn(0f, 1f)
+                        onDrag = { change, _ ->
+                            scrubbing = progressAt(change.position)
+                            change.consume()
                         },
                     )
                 },
@@ -271,3 +273,83 @@ private fun fmt(ms: Long): String {
     val s = total % 60
     return "%d:%02d".format(m, s)
 }
+
+/**
+ * Where the arc runs, given the size it is drawn in.
+ *
+ * The drawing and the touch both need this, and a second copy of the curve is how a slider ends
+ * up reporting one thing and showing another.
+ */
+private class ArcGeometry(private val width: Float, private val height: Float) {
+    private val leftY = height * 0.64f
+    private val rightY = height * 0.49f
+    private val controlX = width * 0.33f
+    private val controlY = height * 0.55f
+
+    val control: Offset get() = Offset(controlX, controlY)
+
+    fun point(t: Float): Offset {
+        val mt = 1 - t
+        return Offset(
+            mt * mt * 0f + 2 * mt * t * controlX + t * t * width,
+            mt * mt * leftY + 2 * mt * t * controlY + t * t * rightY,
+        )
+    }
+
+    /** The curve sampled into a polyline with running length, for the nearest-point search. */
+    private val samples: List<Offset> by lazy { (0..SAMPLES).map { point(it / SAMPLES.toFloat()) } }
+    private val lengths: FloatArray by lazy {
+        val out = FloatArray(samples.size)
+        var run = 0f
+        for (i in 1 until samples.size) {
+            val dx = samples[i].x - samples[i - 1].x
+            val dy = samples[i].y - samples[i - 1].y
+            run += hypot(dx, dy)
+            out[i] = run
+        }
+        out
+    }
+
+    /**
+     * How far along the curve a touch is, 0f to 1f.
+     *
+     * By nearest point, then by that point's distance along the curve — not by the touch's x. The
+     * curve is steep at one end and flat at the other, so x is not a clock; distance is.
+     */
+    fun fractionAt(touch: Offset): Float {
+        var best = 0
+        var bestD = Float.MAX_VALUE
+        for (i in samples.indices) {
+            val dx = samples[i].x - touch.x
+            val dy = samples[i].y - touch.y
+            val d = dx * dx + dy * dy
+            if (d < bestD) { bestD = d; best = i }
+        }
+        val total = lengths.last().takeIf { it > 0f } ?: return 0f
+        return (lengths[best] / total).coerceIn(0f, 1f)
+    }
+
+    /**
+     * The point at a fraction of the way along the curve.
+     *
+     * The inverse of [fractionAt], and it has to exist: a fraction is a *distance*, and feeding it
+     * to [point] as a *parameter* draws the dot somewhere else. That was a real gap — up to 25px
+     * between the finger and the dot — because a bezier's parameter and its length do not agree.
+     */
+    fun pointAtFraction(fraction: Float): Offset {
+        val total = lengths.last().takeIf { it > 0f } ?: return point(0f)
+        val target = fraction.coerceIn(0f, 1f) * total
+        var best = 0
+        var bestD = Float.MAX_VALUE
+        for (i in lengths.indices) {
+            val d = kotlin.math.abs(lengths[i] - target)
+            if (d < bestD) { bestD = d; best = i }
+        }
+        return samples[best]
+    }
+
+    private companion object { const val SAMPLES = 96 }
+}
+
+private fun arcFractionAt(touch: Offset, width: Float, height: Float): Float =
+    ArcGeometry(width, height).fractionAt(touch)
