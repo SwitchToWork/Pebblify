@@ -125,7 +125,37 @@ fun OneHandPlayer(
         Modifier
             .fillMaxSize()
             .background(page)
-            .windowInsetsPadding(WindowInsets.statusBars),
+            .windowInsetsPadding(WindowInsets.statusBars)
+            // The seek gesture, on the root and declared first.
+            //
+            // It was a band over the arc with an offset — a view in the middle of the screen that
+            // taps could land on, and one whose y had to be corrected by hand. Here it is behind
+            // everything: the rail, the lyrics and the labels are drawn after it, so they are
+            // hit-tested first and keep their taps.
+            .pointerInput(durationMs) {
+                detectDragGestures(
+                    onDragStart = { local ->
+                        scrubbing = arcFractionAt(
+                            touch = local,
+                            width = size.width.toFloat(),
+                            height = size.height.toFloat(),
+                        )
+                    },
+                    onDragEnd = {
+                        scrubbing?.let { onSeek((it * durationMs).toLong()) }
+                        scrubbing = null
+                    },
+                    onDragCancel = { scrubbing = null },
+                    onDrag = { change, _ ->
+                        scrubbing = arcFractionAt(
+                            touch = change.position,
+                            width = size.width.toFloat(),
+                            height = size.height.toFloat(),
+                        )
+                        change.consume()
+                    },
+                )
+            },
     ) {
         val w = maxWidth
         val h = maxHeight
@@ -210,43 +240,6 @@ fun OneHandPlayer(
             drawPath(played, color = ink, style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round))
         }
 
-        // The touch band over the arc.
-        //
-        // Full width and tall enough to cover the curve, and it measures against the whole
-        // screen: the curve is drawn in screen coordinates, so a band with its own origin would
-        // measure the finger against the wrong rectangle.
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(h * 0.30f)
-                .offset(y = h * 0.38f)
-                .align(Alignment.TopCenter)
-                .pointerInput(durationMs, h) {
-                    detectDragGestures(
-                        onDragStart = { local ->
-                            scrubbing = arcFractionAt(
-                                touch = Offset(local.x, local.y + h.toPx() * 0.38f),
-                                width = size.width.toFloat(),
-                                height = h.toPx(),
-                            )
-                        },
-                        onDragEnd = {
-                            scrubbing?.let { onSeek((it * durationMs).toLong()) }
-                            scrubbing = null
-                        },
-                        onDragCancel = { scrubbing = null },
-                        onDrag = { change, _ ->
-                            scrubbing = arcFractionAt(
-                                touch = Offset(change.position.x, change.position.y + h.toPx() * 0.38f),
-                                width = size.width.toFloat(),
-                                height = h.toPx(),
-                            )
-                            change.consume()
-                        },
-                    )
-                },
-        )
-
         // The times, sitting on the arc's two ends as in the design.
         Text(
             fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
@@ -319,7 +312,13 @@ fun OneHandPlayer(
             RailButton(icon = PebblifyIcons.Previous, fill = rail, tint = ink, enabled = hasPrevious, onClick = onPrevious)
             Spacer(Modifier.height(9.dp))
             Box(
-                Modifier.size(54.dp).clip(CircleShape).background(accent),
+                Modifier
+                    .size(54.dp)
+                    .clip(CircleShape)
+                    .background(accent)
+                    // It had no click handler at all: a circle, a colour and an icon, and nothing
+                    // to press. The one control that matters most was the only dead one.
+                    .clickable(onClick = onPlayPause),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
