@@ -12,6 +12,10 @@ import okhttp3.Request
  *
  * Kept as raw markdown — the page renders the `##` headings and `-` bullets itself, so a new
  * section needs nothing here.
+ *
+ * It lives in `shared` rather than the Android module because both builds read it: the phone's
+ * Update and What's New pages and the desktop's, from one implementation. Moving it was the first
+ * step of the desktop stop being a second app.
  */
 object Changelog {
 
