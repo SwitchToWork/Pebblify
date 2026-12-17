@@ -275,6 +275,14 @@ interface PlayerSettingsSource {
     /** The ArchiveTune-style clock: the player's position, advanced at 1x. */
     val directLyrics: StateFlow<Boolean>
     val autoTranslateLyrics: StateFlow<Boolean>
+
+    /**
+     * The player arranged for one hand: artwork to an arc, every control on the right rail.
+     *
+     * A whole screen rather than a tweak, so it is a switch the listener turns, not something
+     * inferred from the phone's size.
+     */
+    val oneHandPlayer: StateFlow<Boolean>
     val versionAlignmentInProgress: StateFlow<Boolean>
 
     /** Load a track's saved lyric offset into the live value. */

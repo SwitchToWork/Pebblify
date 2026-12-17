@@ -228,6 +228,7 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
      */
     override val appleLyrics = MutableStateFlow(false)
     override val echoLyrics = MutableStateFlow(false)
+    override val oneHandPlayer = MutableStateFlow(false)
     override val appleClockLyrics = MutableStateFlow(false)
     override val bitChordLyrics = MutableStateFlow(false)
     override val directLyrics = MutableStateFlow(false)

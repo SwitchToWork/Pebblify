@@ -471,6 +471,14 @@ object AppSettings {
      */
     val appFont = MutableStateFlow(KEY_APP_FONT_DEFAULT)
 
+    /**
+     * The player arranged for one hand: artwork to an arc, every control on the right rail.
+     *
+     * Off by default. It is a different screen, not a refinement of the old one, so it should be
+     * something a listener chooses rather than something an update does to them.
+     */
+    val oneHandPlayer = MutableStateFlow(false)
+
     /** The face the listener brought, as a path in the app's own storage. */
     val customFontPath = MutableStateFlow<String?>(null)
 

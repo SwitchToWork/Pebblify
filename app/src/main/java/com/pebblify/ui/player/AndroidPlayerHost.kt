@@ -83,6 +83,7 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val lyricsSpeed get() = AppSettings.lyricsSpeed
         override val appleLyrics get() = AppSettings.appleLyrics
         override val echoLyrics get() = AppSettings.echoLyrics
+    override val oneHandPlayer = com.pebblify.data.settings.AppSettings.oneHandPlayer
         override val appleClockLyrics get() = AppSettings.appleClockLyrics
         override fun setLyricsSpeed(value: Float) = AppSettings.setLyricsSpeed(value)
         override fun loadLyricsOffsetForTrack(trackId: String) =
