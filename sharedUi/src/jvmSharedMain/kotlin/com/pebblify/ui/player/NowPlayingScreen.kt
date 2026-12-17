@@ -1403,7 +1403,15 @@ fun NowPlayingScreen(
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
         // The strip picks its own line: it is given the lyrics, the clock and the playhead.
-        val oneHandPlayhead = rememberLyricPlayhead(position)
+        // The 300ms lead, which line-synced sheets are supposed to get and which the player's
+        // strip has never asked for. The panel has passed it all along — see PlayerSidePanels —
+        // and the comment on LyricPlayhead says why: a line should change just before the singer
+        // starts, because that is what the eye expects when it reads ahead of the ear.
+        val oneHandLineSynced = remember(lyrics) {
+            val list = lyrics.orEmpty()
+            list.isNotEmpty() && list.none { it.words.isNotEmpty() }
+        }
+        val oneHandPlayhead = rememberLyricPlayhead(position, lineSynced = oneHandLineSynced)
         // The player's own fling, on the whole screen — the same modifier the portrait player
         // hangs at 2083. Returning early skipped it, which is why a sideways swipe did nothing
         // here while it changed the track everywhere else.
@@ -1499,7 +1507,13 @@ fun NowPlayingScreen(
     val lyricsOffsetMs by PlayerSettings.lyricsOffsetMs.collectAsStateWithLifecycle()
     // A lambda, not a value: read by the lyric strip and panel in scopes of
     // their own, so a tick recomposes them and not the player around them.
-    val lyricsPlayhead = rememberLyricPlayhead(position)
+    // The same lead the one-hand branch asks for, and the same test: a sheet with no word timings
+    // is line-synced and wants it, a word-synced sheet does not.
+    val stripLineSynced = remember(lyrics) {
+        val list = lyrics.orEmpty()
+        list.isNotEmpty() && list.none { it.words.isNotEmpty() }
+    }
+    val lyricsPlayhead = rememberLyricPlayhead(position, lineSynced = stripLineSynced)
     val seekToLyric: (Long) -> Unit = { lineTimeMs ->
         onSeek(adjustedLyricsSeekTarget(lineTimeMs, lyricsOffsetMs))
     }
