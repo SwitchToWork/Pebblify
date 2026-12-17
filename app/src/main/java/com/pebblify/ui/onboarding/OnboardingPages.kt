@@ -1216,6 +1216,75 @@ internal fun DoneStep(
                 }
             }
         }
+
+        // The support channel, live, on the same terms as the About page.
+        //
+        // Read from Telegram's own preview page: there is no open API for a member count, so
+        // the page it serves to a browser is the source. Until it loads the handle stands in,
+        // which needs no network — and the whole read is wrapped, so a fetch that fails
+        // leaves the handle rather than breaking the last page of setup.
+        var channel by remember { mutableStateOf<com.pebblify.data.TelegramChannel?>(null) }
+        LaunchedEffect(Unit) {
+            channel = runCatching {
+                kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                    com.pebblify.data.fetchTelegramChannel()
+                }
+            }.getOrNull()
+        }
+        Spacer(Modifier.height(10.dp))
+        OnbCard(Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(
+                    Modifier
+                        .size(40.dp)
+                        .clip(androidx.compose.foundation.shape.CircleShape)
+                        .background(Onb.Subtitle.copy(alpha = 0.14f)),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    val photo = channel?.photoUrl
+                    if (photo != null) {
+                        coil3.compose.AsyncImage(
+                            model = photo,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Icon(
+                            imageVector = PebblifyIcons.Forum,
+                            contentDescription = null,
+                            tint = Onb.Title,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
+                Spacer(Modifier.width(13.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(
+                        channel?.title ?: "WorkFluentlySupport",
+                        color = Onb.Title,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                    )
+                    Text(
+                        // Telegram's own wording while it lasts, the handle until it arrives.
+                        channel?.members ?: "@WorkFluentlySupport",
+                        color = Onb.Subtitle,
+                        fontSize = 12.sp,
+                    )
+                }
+                Text(
+                    "Join",
+                    color = Onb.Title,
+                    fontSize = 13.sp,
+                    fontWeight = FontWeight.Bold,
+                )
+            }
+        }
     }
 }
 
