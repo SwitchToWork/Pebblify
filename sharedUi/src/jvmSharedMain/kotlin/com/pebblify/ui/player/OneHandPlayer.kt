@@ -58,6 +58,7 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.draw.blur
 
 /**
  * The player, arranged for one hand.
@@ -105,9 +106,6 @@ fun OneHandPlayer(
     val quiet = palette.onBackgroundVariant
     val page = palette.background
     val rail = palette.elevated
-    // What a blur wide enough to lose the picture leaves behind: the colour the sleeve's own
-    // bottom edge comes to. Used below the arc so the page reads as that blur carrying on.
-    val wash = palette.wash
     // The glyph on the accent: whichever of black or white this record's accent can carry.
     val onAccent = if (accent.red * 0.299f + accent.green * 0.587f + accent.blue * 0.114f > 0.55f) {
         Color.Black
@@ -149,6 +147,21 @@ fun OneHandPlayer(
         val arcCtrlXPx = with(density) { (w * 0.33f).toPx() }
         val arcCtrlYPx = with(density) { (h * 0.55f).toPx() }
 
+        // The sleeve again, blurred, behind the whole page.
+        //
+        // The old player blurs the artwork under its chrome and that is what the page reads as.
+        // The one-hand player used the palette's wash instead — a flat colour derived from the
+        // picture, which is not the same thing and does not look like it: a colour has no
+        // structure, and the eye can tell a blur from a fill at a glance.
+        AsyncImage(
+            model = song.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxSize()
+                .blur(64.dp, androidx.compose.ui.draw.BlurredEdgeTreatment.Unbounded),
+        )
+
         // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
         // which is the whole idea: one shape, not a picture with a divider under it.
         AsyncImage(
@@ -179,11 +192,8 @@ fun OneHandPlayer(
                 moveTo(a.x, a.y)
                 quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
             }
-            // Under the arc: the sleeve's own blur carrying on, not a second surface.
-            //
-            // The palette's wash is the colour a blur wide enough to lose the picture leaves
-            // behind, so a page that starts there where the artwork stops reads as that blur
-            // continuing. Fading it into the page colour keeps the eye from finding an edge.
+            // A scrim over the blurred sleeve: enough to read the lyrics on, not enough to
+            // turn the blur back into a flat colour — which is what it was.
             val below = Path().apply {
                 val a = arc.point(0f)
                 val b = arc.point(1f)
@@ -196,9 +206,9 @@ fun OneHandPlayer(
             drawPath(
                 below,
                 brush = Brush.verticalGradient(
-                    colors = listOf(wash, wash.copy(alpha = 0.55f), page),
+                    colors = listOf(page.copy(alpha = 0.35f), page.copy(alpha = 0.82f)),
                     startY = arc.point(0f).y,
-                    endY = arc.point(0f).y + size.height * 0.42f,
+                    endY = size.height,
                 ),
             )
 
