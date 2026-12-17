@@ -40,6 +40,12 @@ import com.pebblify.data.model.Song
 import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.pebble.PebblifyIcons
 import kotlin.math.hypot
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.ui.graphics.GenericShape
 
 /**
  * The player, arranged for one hand.
@@ -84,28 +90,59 @@ fun OneHandPlayer(
         else -> 0f
     }
 
-    Box(Modifier.fillMaxSize().background(androidx.compose.material3.MaterialTheme.colorScheme.background)) {
-        Canvas(Modifier.fillMaxSize()) {
-            val w = size.width
-            val h = size.height
-            // The same curve the touch is measured against. One geometry, so the dot cannot sit
-            // somewhere the finger did not ask for.
-            val arc = ArcGeometry(w, h)
-            fun point(t: Float) = arc.point(t)
-            // The track.
-            val track = Path().apply {
-                val start = point(0f)
-                val end = point(1f)
-                moveTo(start.x, start.y)
-                quadraticBezierTo(arc.control.x, arc.control.y, end.x, end.y)
+    BoxWithConstraints(
+        Modifier
+            .fillMaxSize()
+            .background(androidx.compose.material3.MaterialTheme.colorScheme.background)
+            .windowInsetsPadding(WindowInsets.statusBars),
+    ) {
+        val w = maxWidth
+        val h = maxHeight
+        // The arc, in dp, so the drawing, the touch and the labels all agree on where it is.
+        val leftY = h * 0.64f
+        val rightY = h * 0.49f
+        val arcShape = remember(w, h) {
+            GenericShape { size, _ ->
+                moveTo(0f, size.height * 0.64f)
+                quadraticBezierTo(
+                    size.width * 0.33f,
+                    size.height * 0.55f,
+                    size.width,
+                    size.height * 0.49f,
+                )
+                lineTo(size.width, 0f)
+                lineTo(0f, 0f)
+                close()
             }
-            drawPath(track, color = quiet.copy(alpha = 0.35f), style = Stroke(width = 3.dp.toPx()))
-            // The ticks, placed by walking the curve so they do not bunch where it flattens.
+        }
+
+        // The cover. It fills everything above the arc and is cut by it — the arc is its floor,
+        // which is the whole idea: one shape, not a picture with a divider under it.
+        AsyncImage(
+            model = song.thumbnailUrl,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(h * 0.68f)
+                .align(Alignment.TopCenter)
+                .clip(arcShape),
+        )
+
+        Canvas(Modifier.fillMaxSize()) {
+            val arc = ArcGeometry(size.width, size.height)
+            val track = Path().apply {
+                val a = arc.point(0f)
+                val b = arc.point(1f)
+                moveTo(a.x, a.y)
+                quadraticBezierTo(arc.control.x, arc.control.y, b.x, b.y)
+            }
+            drawPath(track, color = quiet.copy(alpha = 0.45f), style = Stroke(width = 3.dp.toPx()))
             val count = 26
             for (i in 0..count) {
                 val t = i / count.toFloat()
-                val p = point(t)
-                val p2 = point((t + 0.004f).coerceAtMost(1f))
+                val p = arc.point(t)
+                val p2 = arc.point((t + 0.004f).coerceAtMost(1f))
                 val dx = p2.x - p.x
                 val dy = p2.y - p.y
                 val len = hypot(dx, dy).takeIf { it > 0f } ?: 1f
@@ -113,17 +150,16 @@ fun OneHandPlayer(
                 val ny = dx / len
                 val len2 = if (i % 4 == 0) 13.dp.toPx() else 8.dp.toPx()
                 drawLine(
-                    color = quiet.copy(alpha = 0.55f),
+                    color = quiet.copy(alpha = 0.6f),
                     start = p,
                     end = Offset(p.x + nx * len2, p.y + ny * len2),
                     strokeWidth = 2.5.dp.toPx(),
                     cap = StrokeCap.Round,
                 )
             }
-            // What has been played, over the same curve.
             val played = Path().apply {
-                val start = point(0f)
-                moveTo(start.x, start.y)
+                val a = arc.pointAtFraction(0f)
+                moveTo(a.x, a.y)
                 val steps = 48
                 for (i in 1..steps) {
                     val p = arc.pointAtFraction(progress * i / steps)
@@ -133,58 +169,70 @@ fun OneHandPlayer(
             drawPath(played, color = ink, style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round))
         }
 
-        // Scrubbing follows the curve, not the width.
+        // The touch band over the arc.
         //
-        // It read the finger's x against the arc's horizontal span, which made a millimetre near
-        // the flat right end worth more audio than a millimetre near the steep left — the finger
-        // and the dot drifted apart exactly where the eye was watching them. The touch is mapped
-        // to the nearest point on the curve now, and the progress is that point's distance along
-        // it, so a thumb that moves a little moves the playhead a little, wherever it is.
+        // Full width and tall enough to cover the curve, and it measures against the whole
+        // screen: the curve is drawn in screen coordinates, so a band with its own origin would
+        // measure the finger against the wrong rectangle.
         Box(
             Modifier
                 .fillMaxWidth()
-                .height(200.dp)
+                .height(h * 0.30f)
+                .offset(y = h * 0.38f)
                 .align(Alignment.TopCenter)
-                .pointerInput(durationMs) {
-                    fun progressAt(p: Offset): Float = arcFractionAt(
-                        touch = p,
-                        width = size.width.toFloat(),
-                        height = size.height.toFloat(),
-                    )
+                .pointerInput(durationMs, h) {
                     detectDragGestures(
-                        onDragStart = { scrubbing = progressAt(it) },
+                        onDragStart = { local ->
+                            scrubbing = arcFractionAt(
+                                touch = Offset(local.x, local.y + h.toPx() * 0.38f),
+                                width = size.width.toFloat(),
+                                height = h.toPx(),
+                            )
+                        },
                         onDragEnd = {
                             scrubbing?.let { onSeek((it * durationMs).toLong()) }
                             scrubbing = null
                         },
                         onDragCancel = { scrubbing = null },
                         onDrag = { change, _ ->
-                            scrubbing = progressAt(change.position)
+                            scrubbing = arcFractionAt(
+                                touch = Offset(change.position.x, change.position.y + h.toPx() * 0.38f),
+                                width = size.width.toFloat(),
+                                height = h.toPx(),
+                            )
                             change.consume()
                         },
                     )
                 },
         )
 
-        // The times, on the arc's two ends.
+        // The times, sitting on the arc's two ends as in the design.
         Text(
             fmt(if (scrubbing != null) (scrubbing!! * durationMs).toLong() else positionMs),
-            modifier = Modifier.align(Alignment.TopStart).padding(start = 16.dp, top = 0.dp),
+            modifier = Modifier.align(Alignment.TopStart).padding(start = 14.dp, top = leftY - 26.dp),
+            style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
+            color = ink,
+        )
+        Text(
+            fmt(durationMs),
+            modifier = Modifier.align(Alignment.TopEnd).padding(end = 16.dp, top = rightY - 26.dp),
             style = PebbleType.caption.copy(fontWeight = FontWeight.Bold),
             color = ink,
         )
 
-        // Lyrics, where the eye already is.
-        Column(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(start = 22.dp, top = 0.dp)
-                .width(232.dp),
-        ) {
-            Spacer(Modifier.height(0.dp))
+        // The sung line, where the eye already is.
+        if (!lyricLine.isNullOrBlank()) {
+            Text(
+                lyricLine!!,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(start = 22.dp, top = h * 0.70f, end = 96.dp),
+                style = PebbleType.title.copy(fontWeight = FontWeight.Bold),
+                color = ink,
+                maxLines = 3,
+            )
         }
 
-        // The rail: every control in thumb reach.
         Column(
             modifier = Modifier.align(Alignment.BottomEnd).padding(end = 14.dp, bottom = 96.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -198,10 +246,7 @@ fun OneHandPlayer(
             RailButton(icon = PebblifyIcons.Previous, enabled = hasPrevious, onClick = onPrevious)
             Spacer(Modifier.height(9.dp))
             Box(
-                Modifier
-                    .size(54.dp)
-                    .clip(CircleShape)
-                    .background(accent),
+                Modifier.size(54.dp).clip(CircleShape).background(accent),
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
@@ -215,8 +260,6 @@ fun OneHandPlayer(
             RailButton(icon = PebblifyIcons.Next, enabled = hasNext, onClick = onNext)
         }
 
-        // Who and what, bottom left — the one corner a thumb does not reach, so it holds nothing
-        // that can be pressed.
         Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 42.dp)) {
             Text(
                 song.artist.orEmpty(),
