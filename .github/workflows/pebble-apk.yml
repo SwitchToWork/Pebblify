@@ -265,17 +265,30 @@ jobs:
       # checker reads /releases/latest, and GitHub does not return a prerelease from that
       # endpoint — so a prerelease here is a release nobody can install. That was the reason
       # the update page never had anything to offer.
+      # The notes the update dialog shows.
+      #
+      # Taken from the newest section of CHANGELOG.md, not written here. The dialog's "What's
+      # new" is the release body, so a body saying "Built from <sha>" is a body that tells the
+      # listener nothing — which is exactly what it said before this step existed.
+      - name: Take the notes from the changelog
+        if: success()
+        run: |
+          {
+            # The first "## " section: its heading and its bullets, stopping at the next one.
+            awk '/^## /{n++} n==1' CHANGELOG.md
+            echo
+            echo "---"
+            echo "Built from \`${{ github.sha }}\`."
+          } > release-notes.md
+          echo "notes:"; cat release-notes.md
+
       - name: Publish the release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ github.run_number }}
           name: Pebblify ${{ github.run_number }}
-          body: |
-            Built from ${{ github.sha }}.
-
-            Package `com.dev.pebblify` — release build, signed with the committed key, installs
-            over the existing app and keeps its data.
+          body_path: release-notes.md
           files: out/*.apk
           draft: false
           prerelease: false
