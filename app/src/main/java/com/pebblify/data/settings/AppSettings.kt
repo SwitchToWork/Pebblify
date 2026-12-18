@@ -1925,6 +1925,7 @@ object AppSettings {
         showUpgradeBadge.value = prefs.getBoolean(KEY_SHOW_UPGRADE_BADGE, true)
         showLosslessBadge.value = prefs.getBoolean(KEY_SHOW_LOSSLESS_BADGE, true)
         showHiResBadge.value = prefs.getBoolean(KEY_SHOW_HI_RES_BADGE, true)
+        lyricLayout.value = prefs.getInt(KEY_LYRIC_LAYOUT, 0).coerceIn(0, 2)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
@@ -2936,7 +2937,18 @@ object AppSettings {
      *
      * Kept as an int so a fourth treatment is another value rather than another setting.
      */
-    val lyricLayout = MutableStateFlow(prefs.getInt(KEY_LYRIC_LAYOUT, 0))
+    /**
+     * 0 strip, 1 column, 2 column in the Metro treatment.
+     *
+     * Started with a literal, like every other flow here. It used to read prefs in its own
+     * initialiser, and prefs is a lateinit set by [init] — so the first touch of AppSettings threw
+     * "lateinit property prefs has not been initialized" out of <clinit>, which becomes an
+     * ExceptionInInitializerError and then a NoClassDefFoundError for every later use. The app died
+     * on launch, before anything was drawn.
+     *
+     * The stored value is read in [init] with the rest of them.
+     */
+    val lyricLayout = MutableStateFlow(0)
 
     fun setLyricLayout(value: Int) {
         val normalized = value.coerceIn(0, 2)
