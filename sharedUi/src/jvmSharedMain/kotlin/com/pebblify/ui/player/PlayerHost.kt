@@ -284,6 +284,17 @@ interface PlayerSettingsSource {
      */
     val oneHandPlayer: StateFlow<Boolean>
 
+    /**
+     * How the lyrics are laid out: 0 is the strip, one line at a time; 1 is the column, several
+     * lines with the sung one lit; 2 is the column set in the Metro treatment.
+     *
+     * An int rather than a boolean because there are three, and a fourth would be another value
+     * rather than another parameter.
+     */
+    val lyricLayout: StateFlow<Int>
+
+    fun setLyricLayout(value: Int)
+
     /** Set from the What's new page, where the mode is offered as something to try. */
     fun setOneHandPlayer(value: Boolean)
     val versionAlignmentInProgress: StateFlow<Boolean>

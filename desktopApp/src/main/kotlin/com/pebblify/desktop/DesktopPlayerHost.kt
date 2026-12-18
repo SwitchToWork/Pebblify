@@ -229,6 +229,10 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
     override val appleLyrics = MutableStateFlow(false)
     override val echoLyrics = MutableStateFlow(false)
     override val oneHandPlayer = MutableStateFlow(false)
+    override val lyricLayout = MutableStateFlow(0)
+    override fun setLyricLayout(value: Int) {
+        lyricLayout.value = value
+    }
 
         override fun setOneHandPlayer(value: Boolean) {
             oneHandPlayer.value = value

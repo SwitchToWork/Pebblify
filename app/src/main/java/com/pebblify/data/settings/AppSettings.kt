@@ -2931,6 +2931,20 @@ object AppSettings {
         return if (prefs.getInt(KEY_LYRICS_OFFSET_MS, 0) != 0) "All songs" else "None"
     }
 
+    /**
+     * How the lyrics are laid out: 0 strip, 1 column, 2 column in the Metro treatment.
+     *
+     * Kept as an int so a fourth treatment is another value rather than another setting.
+     */
+    val lyricLayout = MutableStateFlow(prefs.getInt(KEY_LYRIC_LAYOUT, 0))
+
+    fun setLyricLayout(value: Int) {
+        val normalized = value.coerceIn(0, 2)
+        if (lyricLayout.value == normalized) return
+        lyricLayout.value = normalized
+        prefs.edit().putInt(KEY_LYRIC_LAYOUT, normalized).apply()
+    }
+
     /** Whether this track already has an offset of its own. */
     fun hasLyricsOffsetForTrack(trackId: String): Boolean =
         trackId.isNotBlank() &&
@@ -3916,6 +3930,8 @@ object AppSettings {
     private const val KEY_SHOW_UPGRADE_BADGE = "show_upgrade_badge"
     private const val KEY_SHOW_LOSSLESS_BADGE = "show_lossless_badge"
     private const val KEY_SHOW_HI_RES_BADGE = "show_hi_res_badge"
+    private const val KEY_LYRIC_LAYOUT = "lyric_layout"
+
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"
     private const val KEY_ANIMATED_CANVAS = "animated_canvas"

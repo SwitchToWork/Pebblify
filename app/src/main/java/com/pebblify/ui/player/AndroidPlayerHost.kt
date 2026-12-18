@@ -84,6 +84,9 @@ class AndroidPlayerHost(context: Context) : PlayerHost {
         override val appleLyrics get() = AppSettings.appleLyrics
         override val echoLyrics get() = AppSettings.echoLyrics
     override val oneHandPlayer = com.pebblify.data.settings.AppSettings.oneHandPlayer
+        override val lyricLayout = com.pebblify.data.settings.AppSettings.lyricLayout
+        override fun setLyricLayout(value: Int) =
+            com.pebblify.data.settings.AppSettings.setLyricLayout(value)
         override fun setOneHandPlayer(value: Boolean) =
             com.pebblify.data.settings.AppSettings.setOneHandPlayer(value)
         override val appleClockLyrics get() = AppSettings.appleClockLyrics

@@ -66,6 +66,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.Spring
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 /**
  * The player, arranged for one hand.
@@ -324,6 +325,25 @@ internal fun OneHandPlayer(
             // what the player shows above its scrubber, with its clock, its index, its
             // hand-over and its sweep. Everything this screen needs from it is a size — more
             // lines, reading type, no chevron because there is nothing here to open.
+            val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
+            if (layout > 0) {
+                // Several lines at once, with the sung one lit. The Metro treatment is the same
+                // column set tighter, so it is a value rather than a second component.
+                LyricColumn(
+                    lines = lyrics,
+                    clock = rememberLyricClock(trackKey, playhead, isPlaying),
+                    style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+                    ink = ink,
+                    lineHeight = 23.dp,
+                    modifier = Modifier
+                        .align(Alignment.TopStart)
+                        .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
+                        .heightIn(max = h * 0.34f)
+                        .clipToBounds(),
+                    rows = 5,
+                    treatment = if (layout == 2) LyricStyle.METRO else LyricStyle.PLAIN,
+                )
+            } else {
             CurrentLyricLine(
                 lines = lyrics,
                 trackKey = trackKey,
@@ -377,6 +397,7 @@ internal fun OneHandPlayer(
                 glowBlur = 20f,
                 dimAlpha = 0.34f,
             )
+            }
         }
 
         Column(
