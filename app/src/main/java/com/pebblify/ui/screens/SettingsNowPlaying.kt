@@ -138,14 +138,16 @@ internal fun NowPlayingSettings(
                 subtitle = when (layout) {
                     1 -> "Several lines at once, the sung one lit"
                     2 -> "Several lines, set tight and close"
+                    3 -> "Several lines, tight, with a halo and a bounce"
                     else -> "One line at a time, wrapped to the space"
                 },
                 value = when (layout) {
                     1 -> "Column"
                     2 -> "Metro"
+                    3 -> "Mochy"
                     else -> "Strip"
                 },
-                onClick = { AppSettings.setLyricLayout((layout + 1) % 3) },
+                onClick = { AppSettings.setLyricLayout((layout + 1) % 4) },
             )
         }
 

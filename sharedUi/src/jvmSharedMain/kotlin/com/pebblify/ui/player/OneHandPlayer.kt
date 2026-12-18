@@ -341,7 +341,13 @@ internal fun OneHandPlayer(
                         .heightIn(max = h * 0.34f)
                         .clipToBounds(),
                     rows = 5,
-                    treatment = if (layout == 2) LyricStyle.METRO else LyricStyle.PLAIN,
+                    // 3 turns the Mochy-style motion on: a wider halo behind the sung line, and
+                    // a bounce as it arrives.
+                    glowBlur = if (layout == 3) 24f else 0f,
+                    bounceOnChange = layout == 3,
+                    // 2 is the column set tight; 3 is the same column carrying the Mochy-style
+                    // motion — the Metro type, a wider halo and a bounce as each line lands.
+                    treatment = if (layout >= 2) LyricStyle.METRO else LyricStyle.PLAIN,
                 )
             } else {
             CurrentLyricLine(

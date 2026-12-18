@@ -47,6 +47,10 @@ internal fun LyricColumn(
     rows: Int = 5,
     /** Which treatment the lines are set in. */
     treatment: LyricStyle = LyricStyle.PLAIN,
+    /** How far the sung line's halo spreads; 0 draws none. */
+    glowBlur: Float = 0f,
+    /** Bounce each new line as it lands. */
+    bounceOnChange: Boolean = false,
 ) {
     if (lines.isEmpty()) return
 
@@ -75,8 +79,16 @@ internal fun LyricColumn(
             val active = index == activeIndex
             Text(
                 text = line.text,
-                style = treatment.type(style),
                 color = ink.copy(alpha = if (active) 1f else if (index > activeIndex) 0.62f else 0.42f),
+                style = treatment.type(style).copy(
+                    // A halo on the sung line only: a bloom behind every row is a page of haloes
+                    // with no way to tell which one to read.
+                    shadow = if (active && glowBlur > 0f) {
+                        androidx.compose.ui.graphics.Shadow(ink, blurRadius = glowBlur)
+                    } else {
+                        null
+                    },
+                ),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.fillMaxWidth(),

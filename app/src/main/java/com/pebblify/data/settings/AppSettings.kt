@@ -1925,7 +1925,7 @@ object AppSettings {
         showUpgradeBadge.value = prefs.getBoolean(KEY_SHOW_UPGRADE_BADGE, true)
         showLosslessBadge.value = prefs.getBoolean(KEY_SHOW_LOSSLESS_BADGE, true)
         showHiResBadge.value = prefs.getBoolean(KEY_SHOW_HI_RES_BADGE, true)
-        lyricLayout.value = prefs.getInt(KEY_LYRIC_LAYOUT, 0).coerceIn(0, 2)
+        lyricLayout.value = prefs.getInt(KEY_LYRIC_LAYOUT, 0).coerceIn(0, 3)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
@@ -2938,7 +2938,7 @@ object AppSettings {
      * Kept as an int so a fourth treatment is another value rather than another setting.
      */
     /**
-     * 0 strip, 1 column, 2 column in the Metro treatment.
+     * 0 strip, 1 column, 2 column in the Metro treatment, 3 the Mochy-style set.
      *
      * Started with a literal, like every other flow here. It used to read prefs in its own
      * initialiser, and prefs is a lateinit set by [init] — so the first touch of AppSettings threw
@@ -2951,7 +2951,7 @@ object AppSettings {
     val lyricLayout = MutableStateFlow(0)
 
     fun setLyricLayout(value: Int) {
-        val normalized = value.coerceIn(0, 2)
+        val normalized = value.coerceIn(0, 3)
         if (lyricLayout.value == normalized) return
         lyricLayout.value = normalized
         prefs.edit().putInt(KEY_LYRIC_LAYOUT, normalized).apply()
