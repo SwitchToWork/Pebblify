@@ -184,6 +184,8 @@ import dev.chrisbanes.haze.hazeSource
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.togetherWith
 
 
 /** Collapsed-header geometry, shared by the layout and its animation. */
@@ -1399,7 +1401,20 @@ fun NowPlayingScreen(
     // The one-hand arrangement, when the listener has asked for it. A whole screen rather than a
     // tweak, so it replaces this one instead of adjusting it.
     val oneHand by PlayerSettings.oneHandPlayer.collectAsStateWithLifecycle()
-    if (oneHand) {
+    // Both arrangements in one composition, so the change can be dissolved.
+    //
+    // The branch below used to return, which left the composable before the other player was
+    // ever reached — and a state that is never composed cannot be faded from. Inside an
+    // AnimatedContent both exist, so switching is a cross-fade rather than a swap.
+    AnimatedContent(
+        targetState = oneHand,
+        transitionSpec = {
+            fadeIn(tween(durationMillis = 240, easing = FastOutSlowInEasing))
+                .togetherWith(fadeOut(tween(durationMillis = 180, easing = FastOutSlowInEasing)))
+        },
+        label = "playerMode",
+    ) { handMode ->
+    if (handMode) {
         // The line being sung, found here rather than further down: this branch returns before
         // the playhead, the lyric clock and the offset are declared, so it reads what it needs.
         // The strip picks its own line: it is given the lyrics, the clock and the playhead.
@@ -1454,8 +1469,8 @@ fun NowPlayingScreen(
             onToggleLike = onToggleLike,
             onOpenArtist = onOpenArtist,
         )
-        return
-    }
+    } else {
+
 
     val density = LocalDensity.current
     val haptics = rememberHaptics()
@@ -3492,6 +3507,8 @@ fun NowPlayingScreen(
         }
         playerOverlays()
         }
+    }
+    }
     }
 }
 
