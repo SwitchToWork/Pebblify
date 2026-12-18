@@ -2764,6 +2764,14 @@ internal fun CurrentLyricLine(
      * being swapped.
      */
     springHandover: Boolean = false,
+    /**
+     * Clip the hand-over to the incoming line's bounds.
+     *
+     * With clip off, the outgoing line draws outside the incoming one's box for the whole
+     * transition. On one line that is invisible — they occupy the same row. On a block five rows
+     * tall the outgoing one is still a whole paragraph, so the two read as a pile of lyrics.
+     */
+    clipHandover: Boolean = false,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2907,7 +2915,7 @@ internal fun CurrentLyricLine(
                             fadeOut(animationSpec = handover) +
                                 slideOutVertically(animationSpec = handoverOffset) { height -> -(height * slideFraction).toInt() }
                         ).using(
-                            SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> handover })
+                            SizeTransform(clip = clipHandover, sizeAnimationSpec = { _, _ -> handover })
                         )
                 } else {
                     (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +

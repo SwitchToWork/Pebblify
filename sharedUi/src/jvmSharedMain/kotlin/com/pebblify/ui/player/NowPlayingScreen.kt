@@ -1409,8 +1409,11 @@ fun NowPlayingScreen(
     AnimatedContent(
         targetState = oneHand,
         transitionSpec = {
-            fadeIn(tween(durationMillis = 240, easing = FastOutSlowInEasing))
-                .togetherWith(fadeOut(tween(durationMillis = 180, easing = FastOutSlowInEasing)))
+            // The same spring the lyrics hand over on, so switching arrangement and switching
+            // line feel like the same app. A tween here arrived at full speed and stopped; this
+            // settles.
+            fadeIn(spring(dampingRatio = 0.82f, stiffness = 240f))
+                .togetherWith(fadeOut(spring(dampingRatio = 0.86f, stiffness = 320f)))
         },
         label = "playerMode",
     ) { handMode ->

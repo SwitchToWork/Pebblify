@@ -64,6 +64,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.Spring
 
 /**
  * The player, arranged for one hand.
@@ -156,7 +158,7 @@ internal fun OneHandPlayer(
     // being turned on, and one that grows as it fades reads as a thing arriving.
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) {
-        appear.animateTo(1f, tween(durationMillis = 260, easing = FastOutSlowInEasing))
+        appear.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 240f))
     }
     val entry = appear.value
 
@@ -368,6 +370,7 @@ internal fun OneHandPlayer(
                 // under the incoming one, and the two read as a pile rather than as a change.
                 transitionMs = 140,
                 springHandover = true,
+                clipHandover = true,
                 dimAlpha = 0.34f,
             )
         }
