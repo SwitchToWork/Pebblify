@@ -1,6 +1,6 @@
 # Last build
 
-Run 524 · commit db10a3d · status **failure**
+Run 525 · commit 797b9d3 · status **failure**
 
 ## Errors
 
@@ -58,73 +58,73 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/build/tmp/kotlin-classes/release/META-INF/sharedUi_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:497:9 Unresolved reference 'offerWhatsNewAfterUpdate'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:975:36 Unresolved reference 'TAB_PODCASTS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:975:71 Unresolved reference 'TAB_RADIO'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:976:35 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1053:32 Unresolved reference 'TAB_PODCASTS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1062:32 Unresolved reference 'TAB_RADIO'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1063:32 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1498:9 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1499:9 Unresolved reference 'TAB_PODCASTS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1500:9 Unresolved reference 'TAB_RADIO'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1501:9 Unresolved reference 'TAB_LIBRARY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1502:9 Unresolved reference 'TAB_YOU'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1508:28 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1509:28 Unresolved reference 'TAB_PODCASTS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1510:28 Unresolved reference 'TAB_LIBRARY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1595:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1596:9 Cannot infer type for type parameter 'T'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1596:9 Inapplicable candidate(s): fun <T> listOf(vararg elements: T): List<T>
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1597:13 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1597:22 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1597:22 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1600:13 Unresolved reference 'TAB_LIBRARY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1600:25 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1600:25 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1601:13 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1601:24 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1601:24 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1602:13 Unresolved reference 'TAB_YOU'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1602:21 Cannot infer type for type parameter 'A'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1602:21 Cannot infer type for type parameter 'B'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1971:56 Unresolved reference 'VIDEO_UPGRADE_WAIT_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1975:19 Unresolved reference 'VIDEO_UPGRADE_POLL_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2466:39 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2774:43 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2775:101 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2775:109 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2810:36 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2825:31 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2833:64 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2833:80 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3105:53 Unresolved reference 'TAB_LIBRARY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3432:43 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3436:43 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3598:41 Unresolved reference 'it'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3600:62 Unresolved reference 'it'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3682:119 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3683:39 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3692:36 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3694:31 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4470:63 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4470:98 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4471:47 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4471:55 Unresolved reference 'TAB_LIBRARY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4489:70 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4490:67 Unresolved reference 'TAB_KEY'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4494:63 Unresolved reference 'TAB_SWAP_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4495:54 Unresolved reference 'TAB_SWAP_FADE_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4497:64 Unresolved reference 'TAB_SWAP_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4498:55 Unresolved reference 'TAB_SWAP_FADE_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4511:59 Unresolved reference 'PAGE_PUSH_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4511:100 Unresolved reference 'PAGE_FADE_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4512:62 Unresolved reference 'PAGE_FADE_MS'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4631:33 Cannot infer type for type parameter 'V'. Specify it explicitly.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4631:56 Unresolved reference 'label'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4654:64 Unresolved reference 'TAB_SEARCH'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4779:66 Unresolved reference 'TAB_HOME'.
-e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4801:70 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:992:36 Unresolved reference 'TAB_PODCASTS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:992:71 Unresolved reference 'TAB_RADIO'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:993:35 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1070:32 Unresolved reference 'TAB_PODCASTS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1079:32 Unresolved reference 'TAB_RADIO'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1080:32 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1515:9 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1516:9 Unresolved reference 'TAB_PODCASTS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1517:9 Unresolved reference 'TAB_RADIO'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1518:9 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1519:9 Unresolved reference 'TAB_YOU'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1525:28 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1526:28 Unresolved reference 'TAB_PODCASTS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1527:28 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1612:19 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1613:9 Cannot infer type for type parameter 'T'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1613:9 Inapplicable candidate(s): fun <T> listOf(vararg elements: T): List<T>
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1614:13 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1614:22 Cannot infer type for type parameter 'A'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1614:22 Cannot infer type for type parameter 'B'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1617:13 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1617:25 Cannot infer type for type parameter 'A'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1617:25 Cannot infer type for type parameter 'B'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1618:13 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1618:24 Cannot infer type for type parameter 'A'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1618:24 Cannot infer type for type parameter 'B'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1619:13 Unresolved reference 'TAB_YOU'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1619:21 Cannot infer type for type parameter 'A'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1619:21 Cannot infer type for type parameter 'B'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1988:56 Unresolved reference 'VIDEO_UPGRADE_WAIT_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:1992:19 Unresolved reference 'VIDEO_UPGRADE_POLL_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2483:39 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2791:43 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2792:101 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2792:109 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2827:36 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2842:31 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2850:64 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:2850:80 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3122:53 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3449:43 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3453:43 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3615:41 Unresolved reference 'it'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3617:62 Unresolved reference 'it'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3699:119 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3700:39 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3709:36 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:3711:31 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4487:63 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4487:98 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4488:47 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4488:55 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4506:70 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4507:67 Unresolved reference 'TAB_KEY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4511:63 Unresolved reference 'TAB_SWAP_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4512:54 Unresolved reference 'TAB_SWAP_FADE_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4514:64 Unresolved reference 'TAB_SWAP_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4515:55 Unresolved reference 'TAB_SWAP_FADE_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4528:59 Unresolved reference 'PAGE_PUSH_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4528:100 Unresolved reference 'PAGE_FADE_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4529:62 Unresolved reference 'PAGE_FADE_MS'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4648:33 Cannot infer type for type parameter 'V'. Specify it explicitly.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4648:56 Unresolved reference 'label'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4671:64 Unresolved reference 'TAB_SEARCH'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4796:66 Unresolved reference 'TAB_HOME'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4818:70 Unresolved reference 'TAB_LIBRARY'.
+e: file:///home/runner/work/Pebblify/Pebblify/app/src/main/java/com/pebblify/MainActivity.kt:4955:64 Function invocation 'first()' expected.
 ```
 
 ## Gradle said
