@@ -2772,6 +2772,14 @@ internal fun CurrentLyricLine(
      * tall the outgoing one is still a whole paragraph, so the two read as a pile of lyrics.
      */
     clipHandover: Boolean = false,
+    /**
+     * Give each new line a small bounce as it lands.
+     *
+     * A spring from 0.94 to full scale, keyed on the line's index, so it fires once per change
+     * and not once per frame. The damping is low enough to overshoot a little and high enough
+     * that the words never look like they are vibrating.
+     */
+    bounceOnChange: Boolean = false,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2890,7 +2898,14 @@ internal fun CurrentLyricLine(
             )
             Spacer(Modifier.width(6.dp))
         }
-        AnimatedContent(
+        // The bounce, keyed on the line so it fires once per hand-over.
+    val bounce = remember { Animatable(1f) }
+    LaunchedEffect(index) {
+        if (!bounceOnChange) return@LaunchedEffect
+        bounce.snapTo(0.94f)
+        bounce.animateTo(1f, spring(dampingRatio = 0.62f, stiffness = 380f))
+    }
+    AnimatedContent(
             targetState = Triple(index, current, text),
             transitionSpec = {
                 val duration = if (reduceAnimation) 0 else transitionMs
@@ -2929,7 +2944,14 @@ internal fun CurrentLyricLine(
                 }
             },
             label = "currentLyricTransition",
-            modifier = Modifier.weight(1f, fill = false),
+            modifier = Modifier
+                .weight(1f, fill = false)
+                .graphicsLayer {
+                    scaleX = bounce.value
+                    scaleY = bounce.value
+                    // Grows from its own left edge, so a bouncing line does not drift sideways.
+                    transformOrigin = androidx.compose.ui.graphics.TransformOrigin(0f, 0.5f)
+                },
         ) { (_, lineItem, lineText) ->
             val itemInstrumental = lineItem == null || lineItem.isGap
             val swept = lineItem?.takeIf { !itemInstrumental && it.isWordSynced }

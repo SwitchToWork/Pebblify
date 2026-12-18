@@ -371,6 +371,7 @@ internal fun OneHandPlayer(
                 transitionMs = 140,
                 springHandover = true,
                 clipHandover = true,
+                bounceOnChange = true,
                 dimAlpha = 0.34f,
             )
         }
