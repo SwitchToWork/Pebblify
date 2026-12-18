@@ -8918,3 +8918,14 @@ private fun AppGlassNav(
     }
 
 }
+
+/**
+ * The three tabs the bottom bar can be on.
+ *
+ * File-level because more than one class here compares against them; they went missing when an
+ * edit of mine cut a chunk of this file that they happened to sit in, and nothing noticed until
+ * the build named every use.
+ */
+private const val TAB_HOME = 0
+private const val TAB_PODCASTS = 1
+private const val TAB_RADIO = 2
