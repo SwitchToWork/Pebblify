@@ -112,6 +112,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
+import androidx.compose.ui.res.painterResource
 
 /**
  * Grouped settings, in the shape phones have taught people to expect: inset
@@ -874,8 +875,20 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
     SettingsGroup(header = stringResource(R.string.settings_categories)) {
         SettingsCategory.entries.forEachIndexed { index, category ->
             if (index > 0) RowDivider()
+            // The Pebblify row carries the app's own icon rather than a glyph.
+            //
+            // It is the page that stands for this fork, and a symbol there would be one more mark
+            // among fifteen. The launcher icon is what the app already looks like on the home
+            // screen, so it is the one image that needs no explaining.
+            val isPebblify = category == SettingsCategory.PEBBLIFY
             SettingsRow(
-                icon = category.icon,
+                icon = if (isPebblify) null else category.icon,
+                iconPainter = if (isPebblify) {
+                    painterResource(R.drawable.app_icon)
+                } else {
+                    null
+                },
+                untintedIcon = isPebblify,
                 title = stringResource(category.titleRes),
                 onClick = { onOpen(category.id) },
                 trailing = { Chevron() },
@@ -992,6 +1005,13 @@ internal fun SettingsRow(
     badge: String? = null,
     enabled: Boolean = true,
     iconPainter: Painter? = null,
+    /**
+     * Draw [iconPainter] in its own colours.
+     *
+     * A glyph is a shape and takes the row's ink. The launcher icon is a picture: tinting it
+     * flattens it to one colour and it stops being the icon.
+     */
+    untintedIcon: Boolean = false,
     /** A brand mark's own colour; unspecified rows take the text colour. */
     iconTint: Color = Color.Unspecified,
     onClick: (() -> Unit)? = null,
@@ -1030,7 +1050,7 @@ internal fun SettingsRow(
             Icon(
                 painter = iconPainter,
                 contentDescription = null,
-                tint = resolvedIconTint,
+                tint = if (untintedIcon) Color.Unspecified else resolvedIconTint,
                 modifier = Modifier.size(ICON_SIZE),
             )
         } else if (icon != null) {
