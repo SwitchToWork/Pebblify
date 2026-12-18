@@ -2780,6 +2780,17 @@ internal fun CurrentLyricLine(
      * that the words never look like they are vibrating.
      */
     bounceOnChange: Boolean = false,
+    /**
+     * How far the line's halo spreads, in pixels.
+     *
+     * This is the glow, and it is a text shadow rather than a shader: Compose draws it on every
+     * platform this module builds for, where AGSL would be Android 13 and up only.
+     *
+     * 9f is right for one line above a scrubber — enough to lift the words off a busy sleeve,
+     * not so much that they smear. A surface that shows the line as the reading matter can carry
+     * more, and a wider halo is what makes it read as lit rather than merely shadowed.
+     */
+    glowBlur: Float = 9f,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2788,7 +2799,7 @@ internal fun CurrentLyricLine(
     val ink = LocalPlayerLyrics.current ?: LocalPlayerInk.current.value
     val alphas = LocalPlayerAlphas.current
     val lineStyle = type.copy(
-        shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = 9f),
+        shadow = Shadow(LocalPlayerInkGlow.current.value, blurRadius = glowBlur),
     )
     if (!isSynced) {
         // A sheet with no timestamps used to become a single row reading "Open lyrics" — the

@@ -372,6 +372,9 @@ internal fun OneHandPlayer(
                 springHandover = true,
                 clipHandover = true,
                 bounceOnChange = true,
+                // A wider halo than the strip's: here the line is the reading matter, not a
+                // caption above a scrubber.
+                glowBlur = 20f,
                 dimAlpha = 0.34f,
             )
         }
