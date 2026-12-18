@@ -1,6 +1,6 @@
 # Last build
 
-Run 519 · commit 50310d4 · status **failure**
+Run 521 · commit ea9b005 · status **failure**
 
 ## Errors
 
@@ -31,7 +31,7 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/shared/build/tmp/kotlin-classes/release/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/screens/WhatsNewScreen.kt:135:25 Unresolved reference 'fetchTelegramChannel'.
+e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/src/jvmSharedMain/kotlin/com/pebblify/ui/screens/WhatsNewScreen.kt:138:25 Unresolved reference 'fetchTelegramChannel'.
 ```
 
 ## Gradle said
