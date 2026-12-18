@@ -231,11 +231,17 @@ jobs:
               *x86_64*)      abi=x86_64 ;;
               *)             abi=other ;;
             esac
-            cp "$f" "out/pebblify-${GITHUB_RUN_NUMBER}-${abi}.apk"
+            # Named by architecture only, not by run number.
+            #
+            # The updater picks the asset by looking for its own ABI in the filename, and the run
+            # number was noise in that: it changed every build for no reason a listener cares
+            # about, and it made the same file look new each time. The release still carries the
+            # version; the file does not need to.
+            cp "$f" "out/pebblify-${abi}.apk"
           done
           ls -lh out
           {
-            echo "## pebblify-${GITHUB_RUN_NUMBER}"
+            echo "## pebblify"
             echo ""
             echo "Package \`com.dev.pebblify\` — release build, upgrades the app already on the phone."
             echo ""
