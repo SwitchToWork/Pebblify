@@ -338,7 +338,7 @@ internal fun OneHandPlayer(
                     clock = rememberLyricClock(trackKey, playhead, isPlaying),
                     style = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                     ink = ink,
-                    lineHeight = 23.dp,
+                    lineHeight = (lyricSizeSp * 1.22f).dp,
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
@@ -349,6 +349,7 @@ internal fun OneHandPlayer(
                     // a bounce as it arrives.
                     glowBlur = if (layout == 3) 24f else 0f,
                     bounceOnChange = layout == 3,
+                    sizeSp = lyricSizeSp,
                     // 2 is the column set tight; 3 is the same column carrying the Mochy-style
                     // motion — the Metro type, a wider halo and a bounce as each line lands.
                     treatment = if (layout >= 2) LyricStyle.METRO else LyricStyle.PLAIN,

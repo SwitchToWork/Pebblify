@@ -28,9 +28,18 @@ enum class LyricStyle {
     METRO,
     ;
 
-    /** This treatment applied to a base style. */
-    fun type(base: TextStyle, sizeSp: Float = 19f): TextStyle = when (this) {
-        PLAIN -> base
+    /**
+     * This treatment applied to a base style.
+     *
+     * [sizeSp] has no default on purpose. It used to default to 19f, and every caller took the
+     * default, so the column ignored whatever size the surface asked for and drew at 19 no matter
+     * what — which is why changing the size setting did nothing when a column was selected.
+     */
+    fun type(base: TextStyle, sizeSp: Float): TextStyle = when (this) {
+        PLAIN -> base.copy(
+            fontSize = sizeSp.sp,
+            lineHeight = (sizeSp * 1.22f).sp,
+        )
         METRO -> base.copy(
             fontSize = sizeSp.sp,
             lineHeight = (sizeSp * 1.08f).sp,

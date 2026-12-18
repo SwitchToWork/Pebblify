@@ -51,6 +51,8 @@ internal fun LyricColumn(
     glowBlur: Float = 0f,
     /** Bounce each new line as it lands. */
     bounceOnChange: Boolean = false,
+    /** How large the lines are set, in sp. Required: the surface knows its own space. */
+    sizeSp: Float,
 ) {
     if (lines.isEmpty()) return
 
@@ -80,7 +82,7 @@ internal fun LyricColumn(
             Text(
                 text = line.text,
                 color = ink.copy(alpha = if (active) 1f else if (index > activeIndex) 0.62f else 0.42f),
-                style = treatment.type(style).copy(
+                style = treatment.type(style, sizeSp).copy(
                     // A halo on the sung line only: a bloom behind every row is a page of haloes
                     // with no way to tell which one to read.
                     shadow = if (active && glowBlur > 0f) {
