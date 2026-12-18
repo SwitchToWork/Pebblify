@@ -53,6 +53,8 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import com.pebblify.data.fetchTelegramChannel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * What changed, and nothing else.
@@ -148,8 +150,14 @@ fun WhatsNewScreen(
             // changed, and this says where to hear about the next one. The name and handle never
             // need the network; only the member count does, and it is dropped rather than shown
             // stale.
+            // Off the main thread.
+            //
+            // produceState runs on the composition's own context, which is the main dispatcher,
+            // and fetchTelegramChannel opens an HTTP connection. On Android that is a
+            // NetworkOnMainThreadException and the page never draws — and this page now opens by
+            // itself after an update, so it crashed on the first launch of every new version.
             val channel by produceState<TelegramChannel?>(null) {
-                value = fetchTelegramChannel()
+                value = withContext(Dispatchers.IO) { fetchTelegramChannel() }
             }
             ChannelCard(channel = channel)
 
