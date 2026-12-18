@@ -5,6 +5,10 @@ import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import android.content.ContentValues
+import android.os.Build
+import android.os.Environment
+import android.provider.MediaStore
 
 /**
  * The last uncaught exception, written to a file the listener can send.
@@ -85,5 +89,42 @@ object CrashLog {
             combined
         }
         target.writeText(kept)
+        // And a copy where a person can find it. The internal file stays because it is the one
+        // the notification reads and the one that cannot fail; Downloads is for when the app
+        // cannot be opened at all, which is exactly what a crash is.
+        saveToDownloads(context, kept)
+    }
+
+    /**
+     * Writes the same text to the phone's Downloads folder.
+     *
+     * Two paths because the platform changed: from Android 10 the Downloads collection is written
+     * through MediaStore and needs no permission at all, and before that it is a plain file in the
+     * public directory, which does need one. When neither works the internal copy is still there,
+     * so a crash is never lost — it is only harder to find.
+     */
+    private fun saveToDownloads(context: Context, text: String) {
+        runCatching {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                val values = ContentValues().apply {
+                    put(MediaStore.Downloads.DISPLAY_NAME, FILE_NAME)
+                    put(MediaStore.Downloads.MIME_TYPE, "text/plain")
+                    put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+                }
+                val uri = context.contentResolver
+                    .insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values)
+                    ?: return@runCatching
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(text.toByteArray())
+                }
+            } else {
+                val dir = Environment.getExternalStoragePublicDirectory(
+                    Environment.DIRECTORY_DOWNLOADS,
+                )
+                if (dir != null && (dir.isDirectory || dir.mkdirs())) {
+                    File(dir, FILE_NAME).writeText(text)
+                }
+            }
+        }
     }
 }
