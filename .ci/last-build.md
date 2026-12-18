@@ -1,6 +1,6 @@
 # Last build
 
-Run 527 · commit 38b8c77 · status **failure**
+Run 530 · commit 3a573e0 · status **failure**
 
 ## Errors
 
