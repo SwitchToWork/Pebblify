@@ -45,6 +45,8 @@ internal fun LyricColumn(
     modifier: Modifier = Modifier,
     /** How many rows the box is, and how many lines are shown. */
     rows: Int = 5,
+    /** Which treatment the lines are set in. */
+    treatment: LyricStyle = LyricStyle.PLAIN,
 ) {
     if (lines.isEmpty()) return
 
@@ -73,7 +75,7 @@ internal fun LyricColumn(
             val active = index == activeIndex
             Text(
                 text = line.text,
-                style = style,
+                style = treatment.type(style),
                 color = ink.copy(alpha = if (active) 1f else if (index > activeIndex) 0.62f else 0.42f),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
