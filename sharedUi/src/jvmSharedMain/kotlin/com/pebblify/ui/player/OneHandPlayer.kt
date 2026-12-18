@@ -365,13 +365,17 @@ internal fun OneHandPlayer(
                     .clipToBounds(),
                 // Smaller than the title size, and set tight.
                 //
-                // At reading size a five-line lyric needed more room than the gap between the arc
-                // and the footer has, so it either clipped or overlapped. 19sp with a 23sp line
-                // fits five wrapped rows in that gap, and the wrap is what makes the words whole.
+                // Sized from the screen, not from a number I picked.
+                //
+                // 19sp was a guess that fit five rows in the gap on one phone and read small on
+                // every other. A lyric wants to be a proportion of the surface it is on: 4.2% of
+                // the height, which is 26sp on an 800dp screen and 30sp on a 950dp one — close to
+                // the size this screen used before it was moved onto the strip, and it scales
+                // rather than being re-guessed per device.
                 type = PebbleType.title.copy(
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = 19.sp,
-                    lineHeight = 23.sp,
+                    fontSize = (h.value * 0.042f).sp,
+                    lineHeight = (h.value * 0.052f).sp,
                 ),
                 showChevron = false,
                 // Six, not four.
