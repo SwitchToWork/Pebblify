@@ -898,7 +898,7 @@ internal fun SweptLyricLine(
             text = line.text,
             style = style.forText(line.text),
             color = ink.copy(alpha = dimAlpha),
-            maxLines = 1,
+            maxLines = maxLines,
             overflow = overflow,
             onTextLayout = { layout = it },
             modifier = riseAgainst(room),
@@ -908,7 +908,7 @@ internal fun SweptLyricLine(
                 text = line.text,
                 style = style.forText(line.text),
                 color = ink,
-                maxLines = 1,
+                maxLines = maxLines,
                 overflow = overflow,
                 modifier = Modifier
                     .graphicsLayer { alpha = glowAlpha }
@@ -940,7 +940,7 @@ internal fun SweptLyricLine(
             text = line.text,
             style = style.forText(line.text),
             color = ink,
-            maxLines = 1,
+            maxLines = maxLines,
             overflow = overflow,
             // The feather erases into this layer, so the layer has to exist —
             // and only while it is being drawn. Every line carrying one would
