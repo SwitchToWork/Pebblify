@@ -494,7 +494,24 @@ class MainActivity : AppCompatActivity() {
         // the request already standing by the time BitChordApp first reads it.
         PlayerDeepLink.consume(intent)
         JamInviteLink.consume(intent)
-        offerWhatsNewAfterUpdate()
+        // What's new, once per version.
+        //
+        // The request existed and nothing ever raised it, so the page could only appear if
+        // something else asked, and nothing did. Inline here rather than in a method of its own:
+        // the last brace in this file is not this class's, and a method appended there compiles
+        // into the wrong type.
+        run {
+            val prefs = getSharedPreferences("whats_new", MODE_PRIVATE)
+            val current = runCatching {
+                packageManager.getPackageInfo(packageName, 0).versionName
+            }.getOrNull().orEmpty()
+            val last = prefs.getString("last_version", null)
+            // A first install is not an update: record and stay quiet.
+            if (current.isNotBlank() && last != null && last != current) {
+                com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew()
+            }
+            if (current.isNotBlank()) prefs.edit().putString("last_version", current).apply()
+        }
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
         setContent {
@@ -8900,26 +8917,4 @@ private fun AppGlassNav(
         )
     }
 
-    /**
-     * Show What's new the first time a new version is opened.
-     *
-     * The request was there and nothing ever raised it, so the page could only appear if something
-     * else asked for it — which nothing did. PebbleTube shows it once per version, and so does
-     * this: the version last opened is remembered, and a different one means the words changed.
-     *
-     * A first install is not an update, so a device with nothing stored says nothing. It records
-     * the version and stays quiet.
-     */
-    private fun offerWhatsNewAfterUpdate() {
-        val prefs = getSharedPreferences("whats_new", MODE_PRIVATE)
-        val current = runCatching {
-            packageManager.getPackageInfo(packageName, 0).versionName
-        }.getOrNull().orEmpty()
-        if (current.isBlank()) return
-        val last = prefs.getString("last_version", null)
-        if (last != null && last != current) {
-            com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew()
-        }
-        prefs.edit().putString("last_version", current).apply()
-    }
 }
