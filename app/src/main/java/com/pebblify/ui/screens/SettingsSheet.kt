@@ -251,7 +251,12 @@ fun SettingsScreen(
             // The Pebblify page is every group at once: the features a fork adds are scattered
             // across categories nobody can guess, and this is the one place that lists them all.
             (openCategory == SettingsCategory.PEBBLIFY &&
-                category != SettingsCategory.PEBBLIFY) ||
+                category != SettingsCategory.PEBBLIFY &&
+                // About and Update keep their own pages. About is already a full page of its own,
+                // and Update carries the button that replaces the app — neither belongs in a
+                // scrolling list of switches.
+                category != SettingsCategory.ABOUT &&
+                category != SettingsCategory.UPDATE) ||
             (openCategory == null && searchActive)
 
     // Which page is on screen, and therefore which list the scroll offset
