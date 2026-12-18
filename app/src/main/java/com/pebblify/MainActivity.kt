@@ -494,6 +494,7 @@ class MainActivity : AppCompatActivity() {
         // the request already standing by the time BitChordApp first reads it.
         PlayerDeepLink.consume(intent)
         JamInviteLink.consume(intent)
+        offerWhatsNewAfterUpdate()
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
         setContent {
@@ -739,13 +740,13 @@ class MainActivity : AppCompatActivity() {
                     if (showUpdatePage) {
                         com.pebblify.ui.screens.UpdateScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
-                            icon = androidx.compose.ui.res.painterResource(R.mipmap.ic_launcher),
+                            icon = androidx.compose.ui.res.painterResource(R.drawable.app_icon),
                         )
                     }
                     if (showWhatsNew) {
                         com.pebblify.ui.screens.WhatsNewScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
-                            icon = androidx.compose.ui.res.painterResource(R.mipmap.ic_launcher),
+                            icon = androidx.compose.ui.res.painterResource(R.drawable.app_icon),
                         )
                     }
                 }
@@ -8898,45 +8899,27 @@ private fun AppGlassNav(
             modifier = Modifier.fillMaxWidth(),
         )
     }
+
+    /**
+     * Show What's new the first time a new version is opened.
+     *
+     * The request was there and nothing ever raised it, so the page could only appear if something
+     * else asked for it — which nothing did. PebbleTube shows it once per version, and so does
+     * this: the version last opened is remembered, and a different one means the words changed.
+     *
+     * A first install is not an update, so a device with nothing stored says nothing. It records
+     * the version and stays quiet.
+     */
+    private fun offerWhatsNewAfterUpdate() {
+        val prefs = getSharedPreferences("whats_new", MODE_PRIVATE)
+        val current = runCatching {
+            packageManager.getPackageInfo(packageName, 0).versionName
+        }.getOrNull().orEmpty()
+        if (current.isBlank()) return
+        val last = prefs.getString("last_version", null)
+        if (last != null && last != current) {
+            com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew()
+        }
+        prefs.edit().putString("last_version", current).apply()
+    }
 }
-
-/** How long a tab swap takes: long enough to read as a move, short enough not to wait. */
-private const val TAB_SWAP_MS = 240
-
-/** The fade that rides with a tab swap. */
-private const val TAB_SWAP_FADE_MS = 180
-
-/** How long a pushed page takes to come in. */
-private const val PAGE_PUSH_MS = 260
-
-/** The fade that rides with a pushed page. */
-private const val PAGE_FADE_MS = 200
-
-private const val TAB_HOME = 0
-private const val TAB_PODCASTS = 1
-private const val TAB_RADIO = 2
-internal const val TAB_LIBRARY = 3
-private const val TAB_SEARCH = 4
-private const val TAB_YOU = 5
-
-
-/**
- * What a tab's key is prefixed with in the content switcher above.
- *
- * The index is read back off it there rather than off `selectedTab`, so the
- * prefix has to be the one thing both the writing and the reading agree on.
- */
-private const val TAB_KEY = "tab:"
-
-/**
- * How long the automatic video-to-audio switch keeps asking a controller
- * that has not caught up yet.
- *
- * A station's queue can take seconds to build, and the switch asks the
- * controller whether it is ready to be swapped before it tries; the answer
- * was being collected inside a window far shorter than that build.
- */
-private const val VIDEO_UPGRADE_WAIT_MS = 20_000L
-
-/** How often that question is asked while the controller catches up. */
-private const val VIDEO_UPGRADE_POLL_MS = 150L
