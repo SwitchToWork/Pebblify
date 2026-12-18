@@ -367,6 +367,7 @@ internal fun OneHandPlayer(
                 // strip's 340ms the outgoing block is still on screen for a third of a second
                 // under the incoming one, and the two read as a pile rather than as a change.
                 transitionMs = 140,
+                springHandover = true,
                 dimAlpha = 0.34f,
             )
         }

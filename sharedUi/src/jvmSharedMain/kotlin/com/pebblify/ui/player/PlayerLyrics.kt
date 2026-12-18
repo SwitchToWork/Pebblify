@@ -145,6 +145,9 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import com.pebblify.ui.pebble.PebbleType
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.ui.unit.IntOffset
 
 
 /**
@@ -2752,6 +2755,15 @@ internal fun CurrentLyricLine(
      * a pile of lyrics rather than one changing.
      */
     transitionMs: Int = 340,
+    /**
+     * Hand over on a spring rather than a tween.
+     *
+     * A tween spends the same time on every part of the change and stops dead at the end; a
+     * spring decelerates into place. On one line above a scrubber the difference is small. On a
+     * block several rows tall it is the difference between the words settling and the words
+     * being swapped.
+     */
+    springHandover: Boolean = false,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2878,6 +2890,25 @@ internal fun CurrentLyricLine(
                     (fadeIn(snap()) togetherWith fadeOut(snap())).using(
                         SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() })
                     )
+                } else if (springHandover) {
+                    // A spring rather than a tween, which is what makes a hand-over feel like
+                    // something moving rather than something being switched.
+                    //
+                    // A tween spends the same amount of time on every millisecond of the change,
+                    // so it arrives at full speed and stops dead. A spring decelerates into place,
+                    // and the damping is what stops it feeling loose: 0.82 with a stiffness of 240
+                    // is the pair Mochy-Music uses for its own lyric focus, and it settles in about
+                    // a fifth of a second without overshooting far enough to read as a bounce.
+                    val handover = spring<Float>(dampingRatio = 0.82f, stiffness = 240f)
+                    val handoverOffset = spring<IntOffset>(dampingRatio = 0.82f, stiffness = 240f)
+                    (fadeIn(animationSpec = handover) +
+                        slideInVertically(animationSpec = handover) { height -> (height * slideFraction).toInt() })
+                        .togetherWith(
+                            fadeOut(animationSpec = handover) +
+                                slideOutVertically(animationSpec = handoverOffset) { height -> -(height * slideFraction).toInt() }
+                        ).using(
+                            SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> handover })
+                        )
                 } else {
                     (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
                         slideInVertically(animationSpec = tween(duration, easing = FastOutSlowInEasing)) { height -> (height * slideFraction).toInt() })
