@@ -363,20 +363,13 @@ internal fun OneHandPlayer(
                     // and the footer, and that is about a fifth of the height.
                     .heightIn(max = h * 0.22f)
                     .clipToBounds(),
-                // Smaller than the title size, and set tight.
+                // The strip's own type, which is what simple mode sets its lyrics in.
                 //
-                // Sized from the screen, not from a number I picked.
-                //
-                // 19sp was a guess that fit five rows in the gap on one phone and read small on
-                // every other. A lyric wants to be a proportion of the surface it is on: 4.2% of
-                // the height, which is 26sp on an 800dp screen and 30sp on a 950dp one — close to
-                // the size this screen used before it was moved onto the strip, and it scales
-                // rather than being re-guessed per device.
-                type = PebbleType.title.copy(
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = (h.value * 0.055f).sp,
-                    lineHeight = (h.value * 0.066f).sp,
-                ),
+                // This screen used to override the size - 19sp, then a proportion of the height,
+                // then a bigger proportion - and each was a guess at a number the strip already
+                // knows. Same type as simple mode now; the only difference is that this box lets
+                // the line wrap instead of ellipsising it.
+                type = PebbleType.row,
                 showChevron = false,
                 // Six, not four.
                 //
