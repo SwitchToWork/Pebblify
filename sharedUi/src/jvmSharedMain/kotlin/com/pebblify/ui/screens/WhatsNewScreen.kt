@@ -52,6 +52,7 @@ import com.pebblify.data.TELEGRAM_DEV_CHANNEL
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
+import com.pebblify.data.fetchTelegramChannel
 
 /**
  * What changed, and nothing else.
