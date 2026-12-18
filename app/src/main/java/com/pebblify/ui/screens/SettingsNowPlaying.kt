@@ -126,6 +126,29 @@ internal fun NowPlayingSettings(
             )
         }
 
+        // How the lyrics are laid out, for the one-hand screen.
+        //
+        // The three renderers existed and nothing chose between them, so this row is the thing
+        // that makes them real rather than written.
+        val layout by AppSettings.lyricLayout.collectAsStateWithLifecycle()
+        row("lyrics", "layout", "strip", "column", "metro", "lines", "wrap") {
+            SettingsRow(
+                icon = PebblifyIcons.MusicNote,
+                title = "Lyrics layout",
+                subtitle = when (layout) {
+                    1 -> "Several lines at once, the sung one lit"
+                    2 -> "Several lines, set tight and close"
+                    else -> "One line at a time, wrapped to the space"
+                },
+                value = when (layout) {
+                    1 -> "Column"
+                    2 -> "Metro"
+                    else -> "Strip"
+                },
+                onClick = { AppSettings.setLyricLayout((layout + 1) % 3) },
+            )
+        }
+
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(
