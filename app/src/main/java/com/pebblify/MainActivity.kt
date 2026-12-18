@@ -739,11 +739,13 @@ class MainActivity : AppCompatActivity() {
                     if (showUpdatePage) {
                         com.pebblify.ui.screens.UpdateScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
+                            icon = androidx.compose.ui.res.painterResource(R.mipmap.ic_launcher),
                         )
                     }
                     if (showWhatsNew) {
                         com.pebblify.ui.screens.WhatsNewScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
+                            icon = androidx.compose.ui.res.painterResource(R.mipmap.ic_launcher),
                         )
                     }
                 }
