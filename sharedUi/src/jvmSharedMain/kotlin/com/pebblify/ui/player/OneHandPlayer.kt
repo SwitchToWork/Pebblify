@@ -325,6 +325,10 @@ internal fun OneHandPlayer(
             // what the player shows above its scrubber, with its clock, its index, its
             // hand-over and its sweep. Everything this screen needs from it is a size — more
             // lines, reading type, no chevron because there is nothing here to open.
+            // The gap the lyrics may have: below the arc, above the artist and title.
+            val lyricSpace = (h - leftY - 26.dp - 150.dp).coerceAtLeast(72.dp)
+            // Four rows of that gap, with room between them for the leading.
+            val lyricSizeSp = (lyricSpace.value / 4f / 1.22f).coerceIn(16f, 34f)
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
             if (layout > 0) {
                 // Several lines at once, with the sung one lit. The Metro treatment is the same
@@ -367,7 +371,7 @@ internal fun OneHandPlayer(
                     // leftY, which is 0.64f down. It was allowed to run to 128% and drew straight
                     // through the artist and title. What it may have is the gap between the arc
                     // and the footer, and that is about a fifth of the height.
-                    .heightIn(max = h * 0.22f)
+                    .heightIn(max = lyricSpace)
                     .clipToBounds(),
                 // The strip's own type, which is what simple mode sets its lyrics in.
                 //
@@ -375,7 +379,17 @@ internal fun OneHandPlayer(
                 // then a bigger proportion - and each was a guess at a number the strip already
                 // knows. Same type as simple mode now; the only difference is that this box lets
                 // the line wrap instead of ellipsising it.
-                type = PebbleType.row,
+                // Sized from the space it actually has, which is the gap between the arc and
+                // the footer, divided by the rows it may use.
+                //
+                // Every size before this one was a constant — 19sp, 4.2% of the height, 5.5%,
+                // then the strip's own row size — and each was wrong on some phone. The space is
+                // a number the layout already knows: from below the arc to above the artist.
+                type = PebbleType.row.copy(
+                    fontSize = lyricSizeSp.sp,
+                    lineHeight = (lyricSizeSp * 1.22f).sp,
+                    fontWeight = FontWeight.SemiBold,
+                ),
                 showChevron = false,
                 // Six, not four.
                 //
