@@ -26,6 +26,19 @@ enum class SettingsCategory(
     val id: String,
     @StringRes val titleRes: Int,
 ) {
+    /**
+     * Everything, in one place.
+     *
+     * Every feature this fork added — lyrics, art sync, icons, engines, the player — is a setting
+     * that already existed somewhere in this list. Finding them meant knowing which category they
+     * had been filed under, which is knowledge the person who added them has and nobody else does.
+     *
+     * So this page shows all of them at once, at the top, and [SettingsSheet.shows] answers yes to
+     * every group while it is open. One entry here rather than a copy of the rows: a second copy
+     * would drift from the first the first time either changed.
+     */
+    PEBBLIFY("pebblify", R.string.settings_category_pebblify),
+
     PASS("pass", R.string.auris_pass),
     ACCOUNT("account", R.string.settings_category_account),
     AUDIO("audio", R.string.settings_category_audio),

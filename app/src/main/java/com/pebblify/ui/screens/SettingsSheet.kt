@@ -247,7 +247,12 @@ fun SettingsScreen(
     // A category's rows are composed on its own page, and on the index while a
     // search is reaching into every category.
     fun shows(category: SettingsCategory) =
-        openCategory == category || (openCategory == null && searchActive)
+        openCategory == category ||
+            // The Pebblify page is every group at once: the features a fork adds are scattered
+            // across categories nobody can guess, and this is the one place that lists them all.
+            (openCategory == SettingsCategory.PEBBLIFY &&
+                category != SettingsCategory.PEBBLIFY) ||
+            (openCategory == null && searchActive)
 
     // Which page is on screen, and therefore which list the scroll offset
     // belongs to. The index and each category are different lists, and an
@@ -892,6 +897,7 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.ADVANCED -> PebblifyIcons.Sliders
         SettingsCategory.ABOUT -> PebblifyIcons.Info
         SettingsCategory.UPDATE -> PebblifyIcons.Refresh
+        SettingsCategory.PEBBLIFY -> PebblifyIcons.AutoAwesome
     }
 
 /**

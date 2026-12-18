@@ -105,6 +105,8 @@
     <string name="settings_category_playback">Playback</string>
     <string name="settings_category_downloads">Downloads</string>
     <string name="settings_category_now_playing">Now Playing</string>
+    <!-- Everything this fork added, in one page rather than filed under categories nobody can guess. -->
+    <string name="settings_category_pebblify">Pebblify</string>
     <string name="settings_category_home_library">Home &amp; library</string>
     <string name="settings_category_podcasts">Podcasts</string>
     <string name="settings_category_appearance">Appearance</string>
