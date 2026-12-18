@@ -363,6 +363,10 @@ internal fun OneHandPlayer(
                 // Cross-fade in place: at reading size a slide draws the outgoing and incoming
                 // lines through each other.
                 slideFraction = 0f,
+                // A short hand-over, because both lines are several rows tall here. At the
+                // strip's 340ms the outgoing block is still on screen for a third of a second
+                // under the incoming one, and the two read as a pile rather than as a change.
+                transitionMs = 140,
                 dimAlpha = 0.34f,
             )
         }

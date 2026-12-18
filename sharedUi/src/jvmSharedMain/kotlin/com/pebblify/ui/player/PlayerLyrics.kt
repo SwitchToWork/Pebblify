@@ -2741,6 +2741,17 @@ internal fun CurrentLyricLine(
      * rest to recede, the way a lyric sheet does.
      */
     dimAlpha: Float = UNSUNG_ALPHA_STRIP,
+    /**
+     * How long a line takes to hand over to the next.
+     *
+     * 340ms is right for one line above a scrubber: the old line leaves while the new one
+     * arrives, and there is nothing else on screen to confuse them with.
+     *
+     * A surface that wraps a line over several rows cannot afford it. Both lines are five rows
+     * tall, so for the whole hand-over two blocks are drawn on top of each other and it reads as
+     * a pile of lyrics rather than one changing.
+     */
+    transitionMs: Int = 340,
 ) {
     val isSynced = remember(lines) { lines.any { it.timeMs > 0L } }
     // A pinned lyric colour wins; otherwise the strip follows the player ink,
@@ -2862,7 +2873,7 @@ internal fun CurrentLyricLine(
         AnimatedContent(
             targetState = Triple(index, current, text),
             transitionSpec = {
-                val duration = if (reduceAnimation) 0 else 340
+                val duration = if (reduceAnimation) 0 else transitionMs
                 if (reduceAnimation) {
                     (fadeIn(snap()) togetherWith fadeOut(snap())).using(
                         SizeTransform(clip = false, sizeAnimationSpec = { _, _ -> snap() })
