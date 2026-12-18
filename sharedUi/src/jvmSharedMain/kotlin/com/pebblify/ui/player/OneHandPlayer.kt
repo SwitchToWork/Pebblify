@@ -367,6 +367,18 @@ internal fun OneHandPlayer(
             }
             Spacer(Modifier.height(7.dp))
             RailButton(icon = PebblifyIcons.Next, fill = rail, tint = ink, enabled = hasNext, onClick = onNext)
+            Spacer(Modifier.height(7.dp))
+            // Back to the full player.
+            //
+            // The rail is a column of five and the space under Next was empty, so the way out of
+            // this mode belongs there — the same place a thumb already is. It is the same setting
+            // the Settings row flips, so the two can never disagree.
+            RailButton(
+                icon = PebblifyIcons.Expand,
+                fill = rail,
+                tint = ink,
+                onClick = { PlayerSettings.setOneHandPlayer(false) },
+            )
         }
 
         Column(Modifier.align(Alignment.BottomStart).padding(start = 22.dp, bottom = 42.dp)) {
