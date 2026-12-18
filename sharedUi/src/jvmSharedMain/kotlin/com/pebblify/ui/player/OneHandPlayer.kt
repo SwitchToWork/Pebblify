@@ -333,9 +333,24 @@ internal fun OneHandPlayer(
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
                     // Enough for four wrapped lines between the arc and the footer.
-                    .heightIn(max = h * 0.64f)
+                    // A height, not a position.
+                    //
+                    // This was 0.64f of the screen's height — but the block already starts at
+                    // leftY, which is 0.64f down. It was allowed to run to 128% and drew straight
+                    // through the artist and title. What it may have is the gap between the arc
+                    // and the footer, and that is about a fifth of the height.
+                    .heightIn(max = h * 0.22f)
                     .clipToBounds(),
-                type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+                // Smaller than the title size, and set tight.
+                //
+                // At reading size a five-line lyric needed more room than the gap between the arc
+                // and the footer has, so it either clipped or overlapped. 19sp with a 23sp line
+                // fits five wrapped rows in that gap, and the wrap is what makes the words whole.
+                type = PebbleType.title.copy(
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 19.sp,
+                    lineHeight = 23.sp,
+                ),
                 showChevron = false,
                 // Six, not four.
                 //
@@ -344,7 +359,7 @@ internal fun OneHandPlayer(
                 // decoration, it is the rest of the sentence. Four was a guess at how much room
                 // the gap between the arc and the footer had; the screenshot shows the block
                 // ending well above the title, so the room was there and unused.
-                maxLines = 6,
+                maxLines = 5,
                 // Cross-fade in place: at reading size a slide draws the outgoing and incoming
                 // lines through each other.
                 slideFraction = 0f,
