@@ -1,6 +1,8 @@
 # Last build
 
-Run 547 · commit 06da99c · status **failure**
+Run 548 · commit 4011726 · status **success**
+
+Gradle took 9m 10s.
 
 ## Errors
 
@@ -31,7 +33,7 @@ e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/k
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/org.jetbrains.kotlin/kotlin-stdlib/2.4.10/8943c84ddc6d5cc00a10dbc3736c397066eeaab5/kotlin-stdlib-2.4.10.jar!/META-INF/kotlin-stdlib-jdk7.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.4.0, expected version is 2.1.0.
 e: file:///home/runner/work/Pebblify/Pebblify/shared/build/tmp/kotlin-classes/release/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
-e: file:///home/runner/.gradle/caches/8.11.1/transforms/983c83e4ea6c1a600c10a1df7bf5e655/transformed/out/jars/classes.jar!/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
+e: file:///home/runner/.gradle/caches/8.11.1/transforms/7ac0372916bf49920e0df6ae0b93c9be/transformed/out/jars/classes.jar!/META-INF/shared_release.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-okhttp-jvm/3.5.2/f1e6da982f67aa909001c53b61d46ad02ef91ec9/ktor-client-okhttp-jvm-3.5.2.jar!/META-INF/ktor-client-okhttp.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-websockets-jvm/3.5.2/97ce2ea2da8b321a598d1bdf3eb5561e41b4e860/ktor-client-websockets-jvm-3.5.2.jar!/META-INF/ktor-client-websockets.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
 e: file:///home/runner/.gradle/caches/modules-2/files-2.1/io.ktor/ktor-client-content-negotiation-jvm/3.5.2/f30c44701a3d4d392a33a41293c2b1c29cfa5d0/ktor-client-content-negotiation-jvm-3.5.2.jar!/META-INF/ktor-client-content-negotiation.kotlin_module Module was compiled with an incompatible version of Kotlin. The binary version of its metadata is 2.3.0, expected version is 2.1.0.
@@ -63,10 +65,4 @@ e: file:///home/runner/work/Pebblify/Pebblify/sharedUi/build/tmp/kotlin-classes/
 ## Gradle said
 
 ```
-* What went wrong:
-Execution failed for task ':app:minifyDevReleaseWithR8'.
-> A failure occurred while executing com.android.build.gradle.internal.tasks.R8Task$R8Runnable
-   > Compilation failed to complete, origin: /home/runner/work/Pebblify/Pebblify/shared/build/intermediates/runtime_library_classes_jar/release/bundleLibRuntimeToJarRelease/classes.jar:com/pebblify/data/lyrics/EmbeddedLyrics.class
-
-* Try:
 ```
