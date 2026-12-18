@@ -1046,7 +1046,10 @@ internal fun PlayerActionRow(
         // Sized for the wider centre control — the three-up capsule — in both
         // states. Computed for whichever was on screen it would change as they
         // swap, and the lyrics and queue glyphs would slide with it.
-        val widestRow = BOTTOM_ACTION_SIZE * 2 + pillWidth(3)
+        // Three glyphs now, not two: lyrics, the capsule, and the way into the one-hand player.
+        // The row is centred by this number, so a glyph added without it would push everything
+        // off-centre by half a button.
+        val widestRow = BOTTOM_ACTION_SIZE * 3 + pillWidth(3)
         val edgeInset = ((maxWidth - widestRow) / 4).coerceAtLeast(0.dp)
         // One badge at a time, and the strongest of them wins: repeat is a
         // loop the listener asked to be held to, shuffle a reordering of what
@@ -1063,6 +1066,16 @@ internal fun PlayerActionRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
+            // The way into the one-hand player, at the same edge as the lyrics button so the
+            // two ways of arranging the same song sit either side of the row.
+            //
+            // It flips the same setting the Settings row and the one-hand rail flip, so all three
+            // can never disagree about which mode is on.
+            BottomGlyph(
+                icon = PlayerIcons.OneHand,
+                contentDescription = "One-hand player",
+                onClick = { PlayerSettings.setOneHandPlayer(true) },
+            )
             BottomGlyph(
                 icon = PlayerIcons.Lyrics,
                 contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),

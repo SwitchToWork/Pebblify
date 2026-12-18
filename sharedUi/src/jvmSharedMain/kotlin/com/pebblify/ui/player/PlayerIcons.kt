@@ -146,6 +146,14 @@ object PlayerIcons {
     val Lyrics = PlayerIcon.Vector(PebblifyIcons.Lyrics)
 
     /**
+     * The way into the one-hand arrangement.
+     *
+     * The same player, laid out for a thumb: artwork to an arc, controls down one side. The glyph
+     * is the expand mark, because that is what it does — the same song, given more room.
+     */
+    val OneHand = PlayerIcon.Vector(PebblifyIcons.Expand)
+
+    /**
      * The three-dot menu, in the credits row.
      *
      * Material's horizontal ellipsis — the same mark BitChord draws. Three
