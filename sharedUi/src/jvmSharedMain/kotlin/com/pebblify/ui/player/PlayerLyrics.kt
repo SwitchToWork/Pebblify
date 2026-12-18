@@ -148,6 +148,7 @@ import com.pebblify.ui.pebble.PebbleType
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
 
 
 /**
@@ -2935,13 +2936,16 @@ internal fun CurrentLyricLine(
                     // a fifth of a second without overshooting far enough to read as a bounce.
                     val handover = spring<Float>(dampingRatio = 0.82f, stiffness = 240f)
                     val handoverOffset = spring<IntOffset>(dampingRatio = 0.82f, stiffness = 240f)
+                    // A third spring, for the box itself: a size animates IntSize, not a fraction
+                    // and not an offset. One spec per type is the price of a typed animation API.
+                    val handoverSize = spring<IntSize>(dampingRatio = 0.82f, stiffness = 240f)
                     (fadeIn(animationSpec = handover) +
-                        slideInVertically(animationSpec = handover) { height -> (height * slideFraction).toInt() })
+                        slideInVertically(animationSpec = handoverOffset) { height -> (height * slideFraction).toInt() })
                         .togetherWith(
                             fadeOut(animationSpec = handover) +
                                 slideOutVertically(animationSpec = handoverOffset) { height -> -(height * slideFraction).toInt() }
                         ).using(
-                            SizeTransform(clip = clipHandover, sizeAnimationSpec = { _, _ -> handover })
+                            SizeTransform(clip = clipHandover, sizeAnimationSpec = { _, _ -> handoverSize })
                         )
                 } else {
                     (fadeIn(animationSpec = tween(duration, easing = FastOutSlowInEasing)) +
