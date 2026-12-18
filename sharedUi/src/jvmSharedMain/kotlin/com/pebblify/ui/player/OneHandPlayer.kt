@@ -301,7 +301,11 @@ internal fun OneHandPlayer(
                     // More room at the end than the rail needs: a two-line wrap is measured
                     // against this width, and at 96dp the longest line wrapped into the buttons.
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
-                    .heightIn(max = h * 0.46f)
+                    // Room for four lines of two rows each, which is what a wrapped sheet
+                    // actually needs. Five single-row lines fitted in 46%; five that wrap did
+                    // not, and clipToBounds took the second row of the line being read — the cut
+                    // word was always at the bottom of the block, never the side.
+                    .heightIn(max = h * 0.56f)
                     .clipToBounds(),
             )
         }

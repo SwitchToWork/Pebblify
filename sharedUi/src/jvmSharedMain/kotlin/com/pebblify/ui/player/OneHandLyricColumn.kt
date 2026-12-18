@@ -41,7 +41,9 @@ internal fun OneHandLyricColumn(
     ink: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
     /** How many lines to show, centred on the one being sung. */
-    window: Int = 5,
+    // Four, not five. With a two-row wrap allowed, five lines need more height than the gap
+    // between the arc and the footer has, and the block was being clipped at the bottom.
+    window: Int = 4,
 ) {
     if (lines.isEmpty()) return
 
