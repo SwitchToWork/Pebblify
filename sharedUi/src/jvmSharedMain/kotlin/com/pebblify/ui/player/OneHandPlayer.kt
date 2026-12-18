@@ -298,7 +298,9 @@ internal fun OneHandPlayer(
                 ink = ink,
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    .padding(start = 22.dp, top = leftY + 26.dp, end = 96.dp)
+                    // More room at the end than the rail needs: a two-line wrap is measured
+                    // against this width, and at 96dp the longest line wrapped into the buttons.
+                    .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
                     .heightIn(max = h * 0.46f)
                     .clipToBounds(),
             )

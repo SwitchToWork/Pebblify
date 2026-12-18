@@ -43,9 +43,12 @@ object LyricLineStates {
     /** How bright a line rests. The active line is the only one at full strength. */
     fun restingAlpha(state: LyricLineState): Float = when (state) {
         LyricLineState.ACTIVE -> 1f
-        LyricLineState.UPCOMING -> 0.5f
-        LyricLineState.PAST -> 0.24f
-        LyricLineState.DEFAULT -> 0.38f
+        // Raised from Mochy's 0.5 / 0.24 / 0.38. Those are tuned for a full-height sheet on a
+        // white-ish ground; over a dark blurred sleeve at this size the past and future lines
+        // were barely there, so the column read as one bright line with smudges around it.
+        LyricLineState.UPCOMING -> 0.66f
+        LyricLineState.PAST -> 0.46f
+        LyricLineState.DEFAULT -> 0.56f
     }
 
     /**
@@ -55,10 +58,16 @@ object LyricLineStates {
      * column read as one line moving forward rather than several lines of equal weight.
      */
     fun restingScale(state: LyricLineState): Float = when (state) {
-        LyricLineState.ACTIVE -> 1.06f
-        LyricLineState.UPCOMING -> 0.98f
-        LyricLineState.PAST -> 0.93f
-        LyricLineState.DEFAULT -> 0.95f
+        // 1.0 for every state, against Mochy's 1.06 for the sung line.
+        //
+        // The zoom was clipping the sung line: it grows to the right of a box that already ends
+        // 96dp short of the rail, so the longest line — the one you are actually reading — lost
+        // its last word with no ellipsis to say so. Size is doing no work here that brightness
+        // and weight are not already doing, and it costs the end of the line.
+        LyricLineState.ACTIVE -> 1f
+        LyricLineState.UPCOMING -> 1f
+        LyricLineState.PAST -> 1f
+        LyricLineState.DEFAULT -> 1f
     }
 
     /** How heavy a line is set: sung lines carry more than waiting ones. */
