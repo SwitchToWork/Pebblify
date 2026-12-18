@@ -291,22 +291,32 @@ internal fun OneHandPlayer(
             //
             // A column, not one line: five lines with the sung one lit, as this screen showed
             // before it was moved onto the player's strip.
-            OneHandLyricColumn(
+            // The normal player's own strip, not a column of my own.
+            //
+            // "Same as simple mode" is a component decision, not a parameter one: the strip is
+            // what the player shows above its scrubber, with its clock, its index, its
+            // hand-over and its sweep. Everything this screen needs from it is a size — more
+            // lines, reading type, no chevron because there is nothing here to open.
+            CurrentLyricLine(
                 lines = lyrics,
-                clock = rememberLyricClock(trackKey, playhead, isPlaying),
-                type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
-                ink = ink,
+                trackKey = trackKey,
+                playhead = playhead,
+                isPlaying = isPlaying,
+                durationMs = durationMs,
+                onClick = {},
                 modifier = Modifier
                     .align(Alignment.TopStart)
-                    // More room at the end than the rail needs: a two-line wrap is measured
-                    // against this width, and at 96dp the longest line wrapped into the buttons.
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
-                    // Room for four lines of two rows each, which is what a wrapped sheet
-                    // actually needs. Five single-row lines fitted in 46%; five that wrap did
-                    // not, and clipToBounds took the second row of the line being read — the cut
-                    // word was always at the bottom of the block, never the side.
+                    // Enough for four wrapped lines between the arc and the footer.
                     .heightIn(max = h * 0.56f)
                     .clipToBounds(),
+                type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
+                showChevron = false,
+                maxLines = 4,
+                // Cross-fade in place: at reading size a slide draws the outgoing and incoming
+                // lines through each other.
+                slideFraction = 0f,
+                dimAlpha = 0.34f,
             )
         }
 
