@@ -55,7 +55,16 @@ import androidx.compose.ui.layout.ContentScale
  * under the changelog.
  */
 @Composable
-fun UpdateScreen(onClose: () -> Unit) {
+fun UpdateScreen(
+    onClose: () -> Unit,
+    /**
+     * The app's own icon.
+     *
+     * The launcher icon can be changed at runtime, so a page that drew a glyph would be
+     * advertising a different app than the one on the home screen. Null falls back to the glyph.
+     */
+    icon: Painter? = null,
+) {
     val context = LocalContext.current
     val versionName = remember {
         runCatching {

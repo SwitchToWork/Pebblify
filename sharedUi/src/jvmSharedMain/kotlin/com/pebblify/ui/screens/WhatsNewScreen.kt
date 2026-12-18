@@ -67,7 +67,11 @@ import com.pebblify.data.fetchTelegramChannel
  * nobody can use to check whether a fix they were waiting for has landed.
  */
 @Composable
-fun WhatsNewScreen(onClose: () -> Unit) {
+fun WhatsNewScreen(
+    onClose: () -> Unit,
+    /** The app's own icon; null falls back to the glyph. */
+    icon: Painter? = null,
+) {
     var sections by remember { mutableStateOf<List<Changelog.Section>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
@@ -107,12 +111,21 @@ fun WhatsNewScreen(onClose: () -> Unit) {
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(
-                    PebblifyIcons.Play,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(42.dp),
-                )
+                if (icon != null) {
+                    Image(
+                        painter = icon,
+                        contentDescription = null,
+                        modifier = Modifier.fillMaxSize(),
+                        contentScale = ContentScale.Crop,
+                    )
+                } else {
+                    Icon(
+                        PebblifyIcons.Play,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(42.dp),
+                    )
+                }
             }
             Text(
                 "What's new in $title",
