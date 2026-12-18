@@ -333,11 +333,18 @@ internal fun OneHandPlayer(
                     .align(Alignment.TopStart)
                     .padding(start = 22.dp, top = leftY + 26.dp, end = 112.dp)
                     // Enough for four wrapped lines between the arc and the footer.
-                    .heightIn(max = h * 0.56f)
+                    .heightIn(max = h * 0.64f)
                     .clipToBounds(),
                 type = PebbleType.title.copy(fontWeight = FontWeight.SemiBold),
                 showChevron = false,
-                maxLines = 4,
+                // Six, not four.
+                //
+                // One lyric line that repeats a phrase wraps past four rows — "You've been /
+                // runnin' round / runnin' round / runnin' round thr…" — and the fifth is not
+                // decoration, it is the rest of the sentence. Four was a guess at how much room
+                // the gap between the arc and the footer had; the screenshot shows the block
+                // ending well above the title, so the room was there and unused.
+                maxLines = 6,
                 // Cross-fade in place: at reading size a slide draws the outgoing and incoming
                 // lines through each other.
                 slideFraction = 0f,
