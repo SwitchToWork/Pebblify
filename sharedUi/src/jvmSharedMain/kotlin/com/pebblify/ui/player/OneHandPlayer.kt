@@ -60,6 +60,10 @@ import com.pebblify.ui.theme.rememberNowPlayingPalette
 import com.pebblify.data.lyrics.LyricLine
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.graphics.graphicsLayer
 
 /**
  * The player, arranged for one hand.
@@ -141,9 +145,30 @@ internal fun OneHandPlayer(
     )
     val progress = scrubbing ?: glided
 
+    // How the screen arrives.
+    //
+    // The mode change itself cannot be cross-faded — the player branches and returns before the
+    // other arrangement is ever composed, so there is nothing on the far side to fade from. What
+    // can be done is this: the new arrangement comes up rather than appearing, from slightly small
+    // and slightly transparent, over a quarter of a second.
+    //
+    // A scale from 0.96 rather than 1: a surface that fades without growing reads as a picture
+    // being turned on, and one that grows as it fades reads as a thing arriving.
+    val appear = remember { Animatable(0f) }
+    LaunchedEffect(Unit) {
+        appear.animateTo(1f, tween(durationMillis = 260, easing = FastOutSlowInEasing))
+    }
+    val entry = appear.value
+
     BoxWithConstraints(
         modifier
             .fillMaxSize()
+            .graphicsLayer {
+                alpha = entry
+                val scale = 0.96f + 0.04f * entry
+                scaleX = scale
+                scaleY = scale
+            }
             // No fill here: the backdrop lays its own fallback under the blur, the same one the
             // normal player uses.
             // No status-bar inset on the root: the full player runs its artwork under the
