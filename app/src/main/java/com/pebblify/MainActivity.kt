@@ -8955,3 +8955,14 @@ private const val TAB_YOU = 5
  * one thing both the writing and the reading agree on.
  */
 private const val TAB_KEY = "tab:"
+
+/**
+ * How long the automatic video-to-audio switch keeps asking a controller that has not caught up.
+ *
+ * A station's queue can take seconds to build, and the switch asks the controller whether it is
+ * ready before it tries; the answer was being collected inside a window far shorter than that build.
+ */
+private const val VIDEO_UPGRADE_WAIT_MS = 20_000L
+
+/** How often that question is asked while the controller catches up. */
+private const val VIDEO_UPGRADE_POLL_MS = 150L
