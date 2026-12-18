@@ -43,6 +43,12 @@ import androidx.compose.material3.Switch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.ui.player.PlayerSettings
 import kotlinx.coroutines.flow.StateFlow
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.produceState
+import android.content.Intent
+import androidx.core.net.toUri
+import com.pebblify.data.TelegramChannel
+import com.pebblify.data.TELEGRAM_DEV_CHANNEL
 
 /**
  * What changed, and nothing else.
@@ -118,6 +124,17 @@ fun WhatsNewScreen(onClose: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
+
+            // The channel, where a build is announced before it is cut.
+            //
+            // PebbleTube puts this here and it earns its place: the page already says what
+            // changed, and this says where to hear about the next one. The name and handle never
+            // need the network; only the member count does, and it is dropped rather than shown
+            // stale.
+            val channel by produceState<TelegramChannel?>(null) {
+                value = fetchTelegramChannel()
+            }
+            ChannelCard(channel = channel)
 
             // The build's new features, offered as switches — the point of this page in
             // PebbleTube is that you can turn the thing on and it stays on.
@@ -253,6 +270,64 @@ private fun FeatureToggle(
             checked = checked,
             onCheckedChange = onChange,
             modifier = Modifier.padding(start = 12.dp),
+        )
+    }
+}
+
+/** The channel this app is announced on, with its member count when it was just read. */
+@Composable
+private fun ChannelCard(channel: TelegramChannel?) {
+    val context = LocalContext.current
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter, vertical = 20.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable {
+                runCatching {
+                    context.startActivity(
+                        Intent(Intent.ACTION_VIEW, "https://t.me/$TELEGRAM_DEV_CHANNEL".toUri()),
+                    )
+                }
+            }
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                PebblifyIcons.Campaign,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(20.dp),
+            )
+        }
+        Column(Modifier.weight(1f).padding(start = 12.dp)) {
+            Text(
+                channel?.title ?: TELEGRAM_DEV_CHANNEL,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                channel?.members?.let { "$it members" } ?: "@$TELEGRAM_DEV_CHANNEL",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            "Join",
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
+                .padding(horizontal = 18.dp, vertical = 9.dp),
+            style = MaterialTheme.typography.labelMedium,
+            color = MaterialTheme.colorScheme.onPrimary,
         )
     }
 }
