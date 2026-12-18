@@ -2586,7 +2586,10 @@ fun NowPlayingScreen(
                 modifier = modifier,
             )
         }
-        return
+        // Labelled, because this is inside AnimatedContent's lambda now and a bare return
+        // is prohibited there: it would have to unwind through a composable. The landscape
+        // player still takes the whole surface, and nothing after it composes.
+        return@AnimatedContent
     }
 
 
