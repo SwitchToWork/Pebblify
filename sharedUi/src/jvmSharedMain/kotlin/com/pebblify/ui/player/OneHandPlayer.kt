@@ -374,8 +374,8 @@ internal fun OneHandPlayer(
                 // rather than being re-guessed per device.
                 type = PebbleType.title.copy(
                     fontWeight = FontWeight.SemiBold,
-                    fontSize = (h.value * 0.042f).sp,
-                    lineHeight = (h.value * 0.052f).sp,
+                    fontSize = (h.value * 0.055f).sp,
+                    lineHeight = (h.value * 0.066f).sp,
                 ),
                 showChevron = false,
                 // Six, not four.
