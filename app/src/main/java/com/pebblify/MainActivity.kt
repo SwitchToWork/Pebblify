@@ -8919,13 +8919,39 @@ private fun AppGlassNav(
 
 }
 
-/**
- * The three tabs the bottom bar can be on.
+/** How long a tab swap takes: long enough to read as a move, short enough not to wait. */
+private const val TAB_SWAP_MS = 240
+
+/** The fade that rides with a tab swap. */
+private const val TAB_SWAP_FADE_MS = 180
+
+/** How long a pushed page takes to come in. */
+private const val PAGE_PUSH_MS = 260
+
+/** The fade that rides with a pushed page. */
+private const val PAGE_FADE_MS = 200
+
+/*
+ * The tabs the bar can be on, and the prefix their content keys carry.
  *
- * File-level because more than one class here compares against them; they went missing when an
- * edit of mine cut a chunk of this file that they happened to sit in, and nothing noticed until
- * the build named every use.
+ * File-level, and they went missing when an edit of mine cut a chunk of this file that they
+ * happened to sit in. Twenty-odd uses kept referring to them and nothing noticed until the build
+ * named each one — a brace count still balanced, because the chunk it took had its own.
+ *
+ * Values copied from the commit before the break, not guessed: the gaps are deliberate, and 3 is
+ * internal because another class reads it.
  */
 private const val TAB_HOME = 0
 private const val TAB_PODCASTS = 1
 private const val TAB_RADIO = 2
+internal const val TAB_LIBRARY = 3
+private const val TAB_SEARCH = 4
+private const val TAB_YOU = 5
+
+/**
+ * What a tab's key is prefixed with in the content switcher.
+ *
+ * The index is read back off it there rather than off `selectedTab`, so the prefix has to be the
+ * one thing both the writing and the reading agree on.
+ */
+private const val TAB_KEY = "tab:"
