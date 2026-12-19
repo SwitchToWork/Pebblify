@@ -95,6 +95,12 @@ import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 
 /**
  * The transport buttons' touch target. Material's default 48dp is what a bar
@@ -617,11 +623,36 @@ fun MiniPlayer(
             val titlePx = with(LocalDensity.current) { titleStyle.fontSize.toPx() }
             Column(Modifier.weight(1f)) {
                 Box(Modifier.playerDockText(dock, titlePx)) {
-                    ExplicitSongTitle(
-                        song = song,
-                        style = titleStyle,
-                        color = MaterialTheme.colorScheme.onBackground,
-                    )
+                    // The title leaves upward and the next one arrives from below.
+                    //
+                    // Mochy's mini player does this and it is the thing that makes a track change
+                    // read as a change rather than as a repaint: the old words go somewhere, and
+                    // the new ones come from the same direction, so the eye follows one movement
+                    // instead of seeing a cut. 400ms with FastOutSlowInEasing is their number for
+                    // it; the distance is a third of the line, so it reads as a nudge rather than
+                    // as a scroll.
+                    AnimatedContent(
+                        targetState = song.videoId,
+                        transitionSpec = {
+                            (slideInVertically(
+                                animationSpec = tween(400, easing = FastOutSlowInEasing),
+                            ) { height -> (height * 0.35f).toInt() } +
+                                fadeIn(animationSpec = tween(400, easing = FastOutSlowInEasing)))
+                                .togetherWith(
+                                    slideOutVertically(
+                                        animationSpec = tween(400, easing = FastOutSlowInEasing),
+                                    ) { height -> -(height * 0.35f).toInt() } +
+                                        fadeOut(animationSpec = tween(400, easing = FastOutSlowInEasing)),
+                                )
+                        },
+                        label = "miniTitle",
+                    ) {
+                        ExplicitSongTitle(
+                            song = song,
+                            style = titleStyle,
+                            color = MaterialTheme.colorScheme.onBackground,
+                        )
+                    }
                 }
                 // Full width, always.
                 //
