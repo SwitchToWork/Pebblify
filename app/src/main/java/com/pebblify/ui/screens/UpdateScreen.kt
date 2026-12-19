@@ -146,12 +146,18 @@ fun UpdateScreen(
             ) {
                 // The icon, then the title — PebbleTube's order, and it gives the page a head
                 // before it starts listing anything.
+                // Centred, like the What's new page.
+                //
+                // It was at the left edge, which read as a list item above a list rather than as
+                // the head of a page. The other page centres its mark and this one is the same
+                // kind of page, so it centres too — same plate, same size.
                 Box(
                     Modifier
+                        .align(Alignment.CenterHorizontally)
                         .padding(top = 8.dp)
-                        .size(72.dp)
-                        .clip(RoundedCornerShape(22.dp))
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)),
+                        .size(104.dp)
+                        .clip(RoundedCornerShape(30.dp))
+                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
                     contentAlignment = Alignment.Center,
                 ) {
                     if (icon != null) {
