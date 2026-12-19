@@ -43,7 +43,6 @@ import androidx.compose.material3.Switch
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.ui.player.PlayerSettings
 import kotlinx.coroutines.flow.StateFlow
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 
@@ -63,7 +62,6 @@ import androidx.compose.ui.layout.ContentScale
 fun WhatsNewScreen(
     onClose: () -> Unit,
     /** The app's own icon; null falls back to the glyph. */
-    icon: Painter? = null,
 ) {
     var sections by remember { mutableStateOf<List<Changelog.Section>>(emptyList()) }
     var loaded by remember { mutableStateOf(false) }
@@ -104,21 +102,17 @@ fun WhatsNewScreen(
                     .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
                 contentAlignment = Alignment.Center,
             ) {
-                if (icon != null) {
-                    Image(
-                        painter = icon,
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
-                    )
-                } else {
-                    Icon(
-                        PebblifyIcons.Play,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(42.dp),
-                    )
-                }
+                // The library mark, the same one the navigation bar and the Settings row use.
+                //
+                // It was the launcher image, which is a green tile with three bars drawn on it —
+                // a picture of an icon rather than the icon itself. This page is inside the app,
+                // so it wears the app's own glyph, and all three places now agree.
+                Icon(
+                    PebblifyIcons.LibraryFilled,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(52.dp),
+                )
             }
             Text(
                 "What's new in $title",

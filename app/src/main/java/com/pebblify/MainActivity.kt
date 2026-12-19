@@ -502,15 +502,21 @@ class MainActivity : AppCompatActivity() {
         // into the wrong type.
         run {
             val prefs = getSharedPreferences("whats_new", MODE_PRIVATE)
+            // The version CODE, not the name.
+            //
+            // versionName is "1.0.1" for every build in this cycle — only the code climbs — so
+            // comparing names found no change and the page never opened after an update. The code
+            // is the number Android itself uses to tell two builds apart, which is exactly the
+            // question here.
             val current = runCatching {
-                packageManager.getPackageInfo(packageName, 0).versionName
+                packageManager.getPackageInfo(packageName, 0).let { it.longVersionCode.toString() }
             }.getOrNull().orEmpty()
-            val last = prefs.getString("last_version", null)
+            val last = prefs.getString("last_version_code", null)
             // A first install is not an update: record and stay quiet.
             if (current.isNotBlank() && last != null && last != current) {
                 com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew()
             }
-            if (current.isNotBlank()) prefs.edit().putString("last_version", current).apply()
+            if (current.isNotBlank()) prefs.edit().putString("last_version_code", current).apply()
         }
         // Likewise for a link tapped or shared from another app — see [MusicLink].
         MusicLink.consume(intent)
@@ -757,13 +763,11 @@ class MainActivity : AppCompatActivity() {
                     if (showUpdatePage) {
                         com.pebblify.ui.screens.UpdateScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
-                            icon = androidx.compose.ui.res.painterResource(R.drawable.app_icon),
                         )
                     }
                     if (showWhatsNew) {
                         com.pebblify.ui.screens.WhatsNewScreen(
                             onClose = { com.pebblify.ui.screens.UpdatePageRequest.clear() },
-                            icon = androidx.compose.ui.res.painterResource(R.drawable.app_icon),
                         )
                     }
                 }
