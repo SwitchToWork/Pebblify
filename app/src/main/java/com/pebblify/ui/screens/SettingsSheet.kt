@@ -251,13 +251,13 @@ fun SettingsScreen(
         openCategory == category ||
             // The Pebblify page is every group at once: the features a fork adds are scattered
             // across categories nobody can guess, and this is the one place that lists them all.
+            // Only the groups that actually carry this fork's own work.
+            //
+            // This answered yes to every category, which put the whole Settings screen under the
+            // Pebblify tab — including every feature that was here before the fork existed. A page
+            // that lists everything is not a page of what is new; it is the app, twice.
             (openCategory == SettingsCategory.PEBBLIFY &&
-                category != SettingsCategory.PEBBLIFY &&
-                // About and Update keep their own pages. About is already a full page of its own,
-                // and Update carries the button that replaces the app — neither belongs in a
-                // scrolling list of switches.
-                category != SettingsCategory.ABOUT &&
-                category != SettingsCategory.UPDATE) ||
+                category in PEBBLIFY_GROUPS) ||
             (openCategory == null && searchActive)
 
     // Which page is on screen, and therefore which list the scroll offset
@@ -896,6 +896,18 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
         }
     }
 }
+
+/**
+ * The groups the Pebblify page shows.
+ *
+ * Now Playing holds the fork's player and lyric work — the one-hand toggle, the layout and motion
+ * rows. Appearance holds the themes and the app icon. Those two are what this fork added that has a
+ * row of its own; the rest of Settings is the app it was built on, and belongs where it already is.
+ */
+private val PEBBLIFY_GROUPS = setOf(
+    SettingsCategory.NOW_PLAYING,
+    SettingsCategory.APPEARANCE,
+)
 
 /** The glyph shown beside a category on the index. */
 private val SettingsCategory.icon: ImageVector
