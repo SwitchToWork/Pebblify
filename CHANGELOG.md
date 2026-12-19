@@ -18,6 +18,16 @@ The lyrics, the player, and the pages that tell you about them.
 - **One-hand player.** The artwork ends on an arc and that arc is the seek bar; every control on the right, inside thumb reach. A toggle in Settings and on the What's new page.
 - **The artist name opens the artist page** in one-hand mode, as it does in the full player.
 - **Long titles wrap to two lines** instead of being cut mid-word.
+- **The lyrics fill the space.** The type is chosen by trying sizes from 34sp down until the words fit the gap between the arc and the artist, so a three-word line is large and a long one is smaller rather than cut. Eight rows are allowed, so a rough width estimate cannot cost you the end of a line.
+- **Lyrics layout, in Settings.** Strip — one line, wrapped. Column — several lines with the sung one lit. Metro — the same, set tight. Mochy — one line with a wider halo, the motion of a player this fork took its numbers from.
+- **Lyrics motion, on its own switch.** The spring hand-over, the bounce as a line lands, and the halo behind the sung one. It was built into the layout row at first, so turning a halo off meant giving up the column as well.
+- **Switching to the one-hand player animates once.** It used to fade in twice — the screen cross-faded the arrangement while the player faded and scaled itself — which read as one animation stuttering.
+- **The mini player's title leaves upward and the next arrives from below** on a track change, so the change reads as a change rather than a repaint.
+- **The one-hand button is last in the action row**, not first, where it read as a back control.
+- **The Pebblify page in Settings lists this fork's own rows** — the player and the lyrics — rather than the app's groups, which put every feature that predates the fork under a tab named after it.
+- **Crash logs go to Downloads.** They had always been written to the app's private storage, which is the one place a person cannot look.
+- **The app no longer crashes on launch.** A setting read the preferences during class initialisation, before they existed, so the first touch of that class threw and every later use became a `NoClassDefFoundError`.
+- **The What's new page no longer crashes.** It fetched the Telegram channel on the main thread, and it opens by itself after an update.
 - **Update page and What's new page**, rebuilt in the shape they should have had: the icon, the version, the changes as cards, and Not now beside the action.
 - **The update downloads the APK this phone can install.** A release carries one per architecture and the picker took the first, which installs the wrong build on half the devices.
 - **What's new offers the feature, not just its name** — the one-hand switch on that page is the same setting as the one in Settings.

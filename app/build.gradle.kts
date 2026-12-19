@@ -107,7 +107,7 @@ android {
         // the phone, so restarting it at 1 would mean every existing install had
         // to be uninstalled first — and the name is the only thing that needed to
         // start again.
-        versionCode = 137
+        versionCode = 138
         versionName = "1.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

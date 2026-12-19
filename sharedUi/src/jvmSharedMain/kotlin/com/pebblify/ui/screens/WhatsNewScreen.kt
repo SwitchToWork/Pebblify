@@ -228,6 +228,13 @@ private val WhatsNewFeatures = listOf(
         enabled = PlayerSettings.oneHandPlayer,
         set = PlayerSettings::setOneHandPlayer,
     ),
+    WhatsNewFeature(
+        title = "Lyrics motion",
+        subtitle = "A spring hand-over, a bounce as each line lands, and a halo behind the one " +
+            "being sung",
+        enabled = PlayerSettings.lyricMotion,
+        set = PlayerSettings::setLyricMotion,
+    ),
 )
 
 /**
