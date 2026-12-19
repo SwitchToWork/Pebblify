@@ -1066,16 +1066,6 @@ internal fun PlayerActionRow(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The way into the one-hand player, at the same edge as the lyrics button so the
-            // two ways of arranging the same song sit either side of the row.
-            //
-            // It flips the same setting the Settings row and the one-hand rail flip, so all three
-            // can never disagree about which mode is on.
-            BottomGlyph(
-                icon = PlayerIcons.OneHand,
-                contentDescription = "One-hand player",
-                onClick = { PlayerSettings.setOneHandPlayer(true) },
-            )
             BottomGlyph(
                 icon = PlayerIcons.Lyrics,
                 contentDescription = stringResource(if (lyricsOpen) Res.string.close_lyrics else Res.string.open_lyrics),
@@ -1164,6 +1154,16 @@ internal fun PlayerActionRow(
                 onClick = onToggleQueue,
                 highlighted = queueOpen,
                 haptic = if (queueOpen) Haptic.Tap else Haptic.Expand,
+            )
+            // The way into the one-hand player, last in the row.
+            //
+            // It was first, where it read as a back or expand control rather than as a way into
+            // another arrangement of the same song. Last is where the row ends, and the queue —
+            // the other thing that changes what you are looking at — sits beside it.
+            BottomGlyph(
+                icon = PlayerIcons.OneHand,
+                contentDescription = "One-hand player",
+                onClick = { PlayerSettings.setOneHandPlayer(true) },
             )
         }
     }
