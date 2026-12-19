@@ -94,20 +94,26 @@ fun WhatsNewScreen(
                 .windowInsetsPadding(WindowInsets.statusBars),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            // The bare glyph, at the size the head of a page wants.
+            // The mark on its plate, which is how this page has always shown it.
             //
-            // It sat in a rounded tile, which is PebbleTube's treatment of its own mark — a
-            // starburst on a plate. Copying the plate without the starburst is what made this look
-            // like the other app with a different picture in it. The navigation bar shows this
-            // glyph with no plate at all, so this does too.
-            Icon(
-                PebblifyIcons.LibraryFilled,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier = Modifier
+            // I took the plate off for one build, thinking it was PebbleTube's treatment being
+            // copied. It was not: the plate is what makes the mark read as the app's own object
+            // rather than as a glyph dropped on a page, and it looked right before I touched it.
+            Box(
+                Modifier
                     .padding(top = 40.dp)
-                    .size(96.dp),
-            )
+                    .size(104.dp)
+                    .clip(RoundedCornerShape(30.dp))
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Icon(
+                    PebblifyIcons.LibraryFilled,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(52.dp),
+                )
+            }
             Text(
                 "What's new in $title",
                 modifier = Modifier.padding(top = 22.dp, start = 26.dp, end = 26.dp),
