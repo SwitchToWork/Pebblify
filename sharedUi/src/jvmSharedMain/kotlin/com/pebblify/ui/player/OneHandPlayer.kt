@@ -345,11 +345,15 @@ internal fun OneHandPlayer(
             val lyricSizeSp = remember(activeText, lyricWidthPx, lyricSpace.value) {
                 val chars = activeText.length.coerceAtLeast(1)
                 // Largest size whose wrapped rows still fit the gap, searched from the top down.
-                (34 downTo 16).firstOrNull { size ->
+                // Rows are capped at the same number the strip will draw, and the height test
+                // comes after it. Without the cap the search found a size whose total height
+                // fitted and then handed it to a box that only draws five rows — so the words
+                // were cut with an ellipsis while the space below them sat empty.
+                (34 downTo 12).firstOrNull { size ->
                     val perRow = (lyricWidthPx / (size * 0.52f)).coerceAtLeast(1f)
                     val rows = kotlin.math.ceil(chars / perRow).toInt().coerceAtLeast(1)
-                    rows * size * 1.22f <= lyricSpace.value
-                }?.toFloat() ?: 16f
+                    rows <= LYRIC_ROWS && rows * size * 1.22f <= lyricSpace.value
+                }?.toFloat() ?: 12f
             }
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
             val motion by PlayerSettings.lyricMotion.collectAsStateWithLifecycle()
@@ -422,7 +426,7 @@ internal fun OneHandPlayer(
                 // decoration, it is the rest of the sentence. Four was a guess at how much room
                 // the gap between the arc and the footer had; the screenshot shows the block
                 // ending well above the title, so the room was there and unused.
-                maxLines = 5,
+                maxLines = LYRIC_ROWS,
                 // Cross-fade in place: at reading size a slide draws the outgoing and incoming
                 // lines through each other.
                 slideFraction = 0f,
@@ -651,3 +655,12 @@ private class ArcGeometry(private val width: Float, private val height: Float) {
 
 private fun arcFractionAt(touch: Offset, width: Float, height: Float): Float =
     ArcGeometry(width, height).fractionAt(touch)
+
+/**
+ * How many rows a lyric line may wrap to.
+ *
+ * One number, used twice: the size search will not choose a size that needs more than this, and the
+ * strip will not draw more than this. When they disagreed the words were cut with an ellipsis and
+ * the space under them stayed empty.
+ */
+private const val LYRIC_ROWS = 5
