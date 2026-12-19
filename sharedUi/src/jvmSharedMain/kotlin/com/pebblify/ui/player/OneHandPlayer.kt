@@ -341,11 +341,11 @@ internal fun OneHandPlayer(
                 // comes after it. Without the cap the search found a size whose total height
                 // fitted and then handed it to a box that only draws five rows — so the words
                 // were cut with an ellipsis while the space below them sat empty.
-                (34 downTo 12).firstOrNull { size ->
+                (34 downTo 11).firstOrNull { size ->
                     val perRow = (lyricWidthPx / (size * 0.52f)).coerceAtLeast(1f)
                     val rows = kotlin.math.ceil(chars / perRow).toInt().coerceAtLeast(1)
                     rows <= LYRIC_ROWS && rows * size * 1.22f <= lyricSpace.value
-                }?.toFloat() ?: 12f
+                }?.toFloat() ?: 11f
             }
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
             val motion by PlayerSettings.lyricMotion.collectAsStateWithLifecycle()
@@ -662,5 +662,9 @@ private fun arcFractionAt(touch: Offset, width: Float, height: Float): Float =
  * One number, used twice: the size search will not choose a size that needs more than this, and the
  * strip will not draw more than this. When they disagreed the words were cut with an ellipsis and
  * the space under them stayed empty.
+ *
+ * Eight, not five. Five assumed the size estimate was exact, and it is not — the 0.52-per-character
+ * figure is rough, so a line estimated at four rows could wrap to six and be cut anyway. Eight gives
+ * the estimate room to be wrong and lets the size shrink instead of the words disappear.
  */
-private const val LYRIC_ROWS = 5
+private const val LYRIC_ROWS = 8
