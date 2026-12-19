@@ -156,11 +156,14 @@ fun UpdateScreen(
                             contentScale = ContentScale.Crop,
                         )
                     } else {
+                        // The app's own mark, the same glyph the navigation bar, the Settings
+                        // row and the What's new page use. A play triangle here was a placeholder
+                        // that had nothing to do with the app.
                         Icon(
-                            PebblifyIcons.Play,
+                            PebblifyIcons.LibraryFilled,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(30.dp),
+                            modifier = Modifier.size(52.dp),
                         )
                     }
                 }

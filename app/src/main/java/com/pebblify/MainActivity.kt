@@ -512,8 +512,13 @@ class MainActivity : AppCompatActivity() {
                 packageManager.getPackageInfo(packageName, 0).let { it.longVersionCode.toString() }
             }.getOrNull().orEmpty()
             val last = prefs.getString("last_version_code", null)
+            // A build that has only ever stored the version NAME still counts as a previous
+            // install. Without this, changing the key turned every existing install into a first
+            // install, and the page stayed quiet for exactly the update it was meant to announce.
+            val legacy = prefs.getString("last_version", null)
+            val seenBefore = last != null || legacy != null
             // A first install is not an update: record and stay quiet.
-            if (current.isNotBlank() && last != null && last != current) {
+            if (current.isNotBlank() && seenBefore && last != current) {
                 com.pebblify.ui.screens.UpdatePageRequest.requestWhatsNew()
             }
             if (current.isNotBlank()) prefs.edit().putString("last_version_code", current).apply()
