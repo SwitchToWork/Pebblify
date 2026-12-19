@@ -183,21 +183,34 @@ fun WhatsNewScreen(
             }
         }
 
-        Text(
-            "Done",
+        // The action, on a surface of its own.
+        //
+        // It was a bare pill floating over the scrolling column, so the changelog and the app's
+        // navigation both showed through the gap around it — the button looked like it was pasted
+        // onto the page rather than sitting on it. A bar that fills the width, ends at the screen
+        // edge and carries the page's own background is what PebbleTube does, and it is why its
+        // action never looks detached.
+        Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .fillMaxWidth()
-                .windowInsetsPadding(WindowInsets.navigationBars)
-                .padding(horizontal = PebbleDim.gutter, vertical = 16.dp)
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary)
-                .clickable { onClose() }
-                .padding(vertical = 17.dp),
-            style = MaterialTheme.typography.labelLarge,
-            color = MaterialTheme.colorScheme.onPrimary,
-            textAlign = TextAlign.Center,
-        )
+                .background(MaterialTheme.colorScheme.background),
+        ) {
+            Text(
+                "Done",
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .windowInsetsPadding(WindowInsets.navigationBars)
+                    .padding(horizontal = PebbleDim.gutter, vertical = 16.dp)
+                    .clip(CircleShape)
+                    .background(MaterialTheme.colorScheme.primary)
+                    .clickable { onClose() }
+                    .padding(vertical = 17.dp),
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onPrimary,
+                textAlign = TextAlign.Center,
+            )
+        }
     }
 }
 
