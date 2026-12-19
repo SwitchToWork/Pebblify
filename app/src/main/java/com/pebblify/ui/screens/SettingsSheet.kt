@@ -112,7 +112,6 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import java.util.Locale
-import androidx.compose.ui.res.painterResource
 
 /**
  * Grouped settings, in the shape phones have taught people to expect: inset
@@ -875,20 +874,8 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
     SettingsGroup(header = stringResource(R.string.settings_categories)) {
         SettingsCategory.entries.forEachIndexed { index, category ->
             if (index > 0) RowDivider()
-            // The Pebblify row carries the app's own icon rather than a glyph.
-            //
-            // It is the page that stands for this fork, and a symbol there would be one more mark
-            // among fifteen. The launcher icon is what the app already looks like on the home
-            // screen, so it is the one image that needs no explaining.
-            val isPebblify = category == SettingsCategory.PEBBLIFY
             SettingsRow(
-                icon = if (isPebblify) null else category.icon,
-                iconPainter = if (isPebblify) {
-                    painterResource(R.drawable.app_icon)
-                } else {
-                    null
-                },
-                untintedIcon = isPebblify,
+                icon = category.icon,
                 title = stringResource(category.titleRes),
                 onClick = { onOpen(category.id) },
                 trailing = { Chevron() },
@@ -927,7 +914,12 @@ private val SettingsCategory.icon: ImageVector
         SettingsCategory.ADVANCED -> PebblifyIcons.Sliders
         SettingsCategory.ABOUT -> PebblifyIcons.Info
         SettingsCategory.UPDATE -> PebblifyIcons.Refresh
-        SettingsCategory.PEBBLIFY -> PebblifyIcons.AutoAwesome
+        // The library mark, the same one the navigation bar uses for that tab.
+        //
+        // This page collects the fork's own work, and the library glyph is the app's own symbol for
+        // "the things in here" — a different mark in Settings than in the bar was the one place the
+        // two disagreed.
+        SettingsCategory.PEBBLIFY -> PebblifyIcons.LibraryFilled
     }
 
 /**
