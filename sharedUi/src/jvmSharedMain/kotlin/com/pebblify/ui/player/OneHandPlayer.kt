@@ -60,7 +60,6 @@ import com.pebblify.ui.theme.rememberNowPlayingPalette
 import com.pebblify.data.lyrics.LyricLine
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.graphics.graphicsLayer
@@ -148,20 +147,13 @@ internal fun OneHandPlayer(
     )
     val progress = scrubbing ?: glided
 
-    // How the screen arrives.
+    // No entrance of its own.
     //
-    // The mode change itself cannot be cross-faded — the player branches and returns before the
-    // other arrangement is ever composed, so there is nothing on the far side to fade from. What
-    // can be done is this: the new arrangement comes up rather than appearing, from slightly small
-    // and slightly transparent, over a quarter of a second.
-    //
-    // A scale from 0.96 rather than 1: a surface that fades without growing reads as a picture
-    // being turned on, and one that grows as it fades reads as a thing arriving.
-    val appear = remember { Animatable(0f) }
-    LaunchedEffect(Unit) {
-        appear.animateTo(1f, spring(dampingRatio = 0.82f, stiffness = 240f))
-    }
-    val entry = appear.value
+    // This screen used to scale from 0.96 and fade from nothing as it appeared. The mode change is
+    // a cross-fade in NowPlayingScreen now, so both ran at once: the content faded in inside a
+    // surface that was also fading in, and arrived at half opacity before reaching full. Two
+    // animations on one change never look smooth — they look like one animation stuttering.
+    val entry = 1f
 
     BoxWithConstraints(
         modifier

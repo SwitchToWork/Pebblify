@@ -1409,11 +1409,27 @@ fun NowPlayingScreen(
     AnimatedContent(
         targetState = oneHand,
         transitionSpec = {
-            // The same spring the lyrics hand over on, so switching arrangement and switching
-            // line feel like the same app. A tween here arrived at full speed and stopped; this
-            // settles.
-            fadeIn(spring(dampingRatio = 0.82f, stiffness = 240f))
-                .togetherWith(fadeOut(spring(dampingRatio = 0.86f, stiffness = 320f)))
+            // A fade that rides a small scale, on the spring the lyrics hand over on.
+            //
+            // Fade alone reads as a slide change. Growing from 0.96 while it appears reads as one
+            // arrangement becoming another, which is what is happening — the same song, laid out
+            // differently. The outgoing surface shrinks very slightly as it goes, so the two are
+            // not passing through each other at the same size.
+            //
+            // One animation on this change, not two: the one-hand player used to fade and scale
+            // itself as well, and two on the same change look like one stuttering.
+            (fadeIn(spring(dampingRatio = 0.82f, stiffness = 240f)) +
+                scaleIn(
+                    initialScale = 0.96f,
+                    animationSpec = spring(dampingRatio = 0.82f, stiffness = 240f),
+                ))
+                .togetherWith(
+                    fadeOut(spring(dampingRatio = 0.86f, stiffness = 320f)) +
+                        scaleOut(
+                            targetScale = 1.02f,
+                            animationSpec = spring(dampingRatio = 0.86f, stiffness = 320f),
+                        ),
+                )
         },
         label = "playerMode",
     ) { handMode ->
