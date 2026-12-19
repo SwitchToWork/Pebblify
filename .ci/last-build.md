@@ -1,6 +1,8 @@
 # Last build
 
-Run 566 · commit beea8d0 · status **cancelled**
+Run 568 · commit 947b771 · status **success**
+
+Gradle took 7m 41s.
 
 ## Errors
 
