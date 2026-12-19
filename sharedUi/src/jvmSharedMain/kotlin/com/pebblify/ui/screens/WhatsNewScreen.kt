@@ -146,6 +146,27 @@ fun WhatsNewScreen(
                 )
             }
 
+            // The layout is a choice, not a switch, so it gets a row that says what it is set to
+            // and changes when tapped. A toggle for something with four values would be a lie
+            // about what it does.
+            val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
+            FeatureChoice(
+                title = "Lyrics layout",
+                subtitle = when (layout) {
+                    1 -> "Several lines at once, the sung one lit"
+                    2 -> "Several lines, set tight and close"
+                    3 -> "One line, with a halo and a bounce"
+                    else -> "One line at a time, wrapped to the space"
+                },
+                value = when (layout) {
+                    1 -> "Column"
+                    2 -> "Metro"
+                    3 -> "Mochy"
+                    else -> "Strip"
+                },
+                onClick = { PlayerSettings.setLyricLayout((layout + 1) % 4) },
+            )
+
             Column(
                 Modifier
                     .fillMaxWidth()
@@ -298,3 +319,48 @@ private fun FeatureToggle(
 
 /** The bold lead-in a changelog line opens with: `**Lyrics wrap now.**` */
 private val LEAD_IN = Regex("""^\*\*(.+?)\*\*""")
+
+/**
+ * A feature that has values rather than a switch.
+ *
+ * Tapping cycles, and the value on the right says which one is set, so the row is a real control
+ * rather than a description of one.
+ */
+@Composable
+private fun FeatureChoice(
+    title: String,
+    subtitle: String,
+    value: String,
+    onClick: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(horizontal = PebbleDim.gutter, vertical = 6.dp)
+            .clip(RoundedCornerShape(PebbleDim.panel))
+            .background(MaterialTheme.colorScheme.surface)
+            .clickable(onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+            Text(
+                subtitle,
+                modifier = Modifier.padding(top = 2.dp),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            value,
+            modifier = Modifier.padding(start = 12.dp),
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.primary,
+        )
+    }
+}
