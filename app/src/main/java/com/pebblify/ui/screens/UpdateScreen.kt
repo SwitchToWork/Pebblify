@@ -42,6 +42,12 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 
 /**
  * The update page, full screen.
@@ -292,7 +298,7 @@ private fun SectionCards(section: Changelog.Section) {
     ) {
         section.bullets.forEach { bullet ->
             Text(
-                bullet,
+                markdown(bullet),
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(PebbleDim.tile))
@@ -301,6 +307,55 @@ private fun SectionCards(section: Changelog.Section) {
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onBackground,
             )
+        }
+    }
+}
+
+/**
+ * A changelog line with its markdown read rather than printed.
+ *
+ * The file is written for a person reading it on GitHub — bold lead-ins, backticked symbols — and
+ * the page was drawing those asterisks and backticks as characters. Two forms are enough for this
+ * file: `**bold**` and `` `code` ``. Anything else is left alone rather than half-understood.
+ */
+@Composable
+private fun markdown(source: String): AnnotatedString = buildAnnotatedString {
+    var i = 0
+    while (i < source.length) {
+        val bold = source.indexOf("**", i)
+        val code = source.indexOf('`', i)
+        val next = listOf(bold, code).filter { it >= 0 }.minOrNull()
+        if (next == null) {
+            append(source.substring(i))
+            return@buildAnnotatedString
+        }
+        if (next > i) append(source.substring(i, next))
+        if (next == bold) {
+            val end = source.indexOf("**", next + 2)
+            if (end < 0) {
+                append(source.substring(next))
+                return@buildAnnotatedString
+            }
+            withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) {
+                append(source.substring(next + 2, end))
+            }
+            i = end + 2
+        } else {
+            val end = source.indexOf('`', next + 1)
+            if (end < 0) {
+                append(source.substring(next))
+                return@buildAnnotatedString
+            }
+            withStyle(
+                SpanStyle(
+                    fontFamily = FontFamily.Monospace,
+                    background = MaterialTheme.colorScheme.surfaceVariant,
+                    color = MaterialTheme.colorScheme.primary,
+                ),
+            ) {
+                append(source.substring(next + 1, end))
+            }
+            i = end + 1
         }
     }
 }

@@ -155,16 +155,24 @@ fun WhatsNewScreen(
                     // Heading and body, not cards: the update page lists changes as cards, and
                     // the two reading differently is the point of having both.
                     sections.first().bullets.forEach { bullet ->
-                        val split = bullet.split(" \u2014 ", limit = 2)
+                        // The changelog is written for GitHub: a bold lead-in, then the
+                        // sentence, sometimes with a backticked symbol inside it. Splitting on an
+                        // em dash was right for the entries written that way and wrong for the
+                        // rest — those arrived with their asterisks and backticks printed as
+                        // characters, and the whole paragraph set in the title style.
+                        val lead = LEAD_IN.find(bullet)
+                        val title = lead?.groupValues?.get(1) ?: bullet.substringBefore(" \u2014 ")
+                        val rest = lead?.let { bullet.substring(it.range.last + 1) }
+                            ?: bullet.substringAfter(" \u2014 ", "")
                         Text(
-                            split[0],
+                            title.trim().trimEnd('.'),
                             modifier = Modifier.padding(top = 14.dp),
                             style = MaterialTheme.typography.titleSmall,
                             color = MaterialTheme.colorScheme.onBackground,
                         )
-                        if (split.size > 1) {
+                        if (rest.isNotBlank()) {
                             Text(
-                                split[1],
+                                rest.trim(),
                                 modifier = Modifier.padding(top = 2.dp),
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -287,3 +295,6 @@ private fun FeatureToggle(
         )
     }
 }
+
+/** The bold lead-in a changelog line opens with: `**Lyrics wrap now.**` */
+private val LEAD_IN = Regex("""^\*\*(.+?)\*\*""")
