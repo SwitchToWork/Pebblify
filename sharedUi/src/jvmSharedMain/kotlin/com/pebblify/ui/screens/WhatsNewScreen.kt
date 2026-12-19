@@ -108,7 +108,7 @@ fun WhatsNewScreen(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    PebblifyIcons.Library,
+                    PebblifyIcons.LibraryFilled,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(52.dp),
