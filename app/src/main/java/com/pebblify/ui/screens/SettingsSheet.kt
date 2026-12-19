@@ -250,13 +250,10 @@ fun SettingsScreen(
         openCategory == category ||
             // The Pebblify page is every group at once: the features a fork adds are scattered
             // across categories nobody can guess, and this is the one place that lists them all.
-            // Only the groups that actually carry this fork's own work.
-            //
-            // This answered yes to every category, which put the whole Settings screen under the
-            // Pebblify tab — including every feature that was here before the fork existed. A page
-            // that lists everything is not a page of what is new; it is the app, twice.
-            (openCategory == SettingsCategory.PEBBLIFY &&
-                category in PEBBLIFY_GROUPS) ||
+            // The Pebblify page has rows of its own now — see PebblifyPage — so no category
+            // group opens with it. This answered yes to every category at first, which put the
+            // whole Settings screen under the fork's tab: not a page of what is new, the app twice.
+            false ||
             (openCategory == null && searchActive)
 
     // Which page is on screen, and therefore which list the scroll offset
@@ -299,6 +296,10 @@ fun SettingsScreen(
 
         if (openCategory == SettingsCategory.ABOUT) {
             AboutAppPage()
+        }
+
+        if (openCategory == SettingsCategory.PEBBLIFY) {
+            PebblifyPage()
         }
 
         // The update page is a screen of its own, not a section of this sheet: it carries a
@@ -864,6 +865,74 @@ internal fun SearchableSettingsGroup(
 }
 
 /**
+ * The Pebblify page: the rows this fork added, and nothing else.
+ *
+ * It was the app's own groups, which meant every feature that existed before this fork appeared
+ * under a tab named after it. A page of what is new has to be a list of what is new.
+ *
+ * Three rows, in the order a listener meets them: the arrangement of the player, then how the lyrics
+ * are shaped, then whether they move. Each is the same setting as its row elsewhere, so the two can
+ * never disagree.
+ */
+@Composable
+private fun PebblifyPage() {
+    val oneHand by com.pebblify.data.settings.AppSettings.oneHandPlayer.collectAsStateWithLifecycle()
+    val layout by com.pebblify.data.settings.AppSettings.lyricLayout.collectAsStateWithLifecycle()
+    val motion by com.pebblify.data.settings.AppSettings.lyricMotion.collectAsStateWithLifecycle()
+
+    SettingsGroup(header = "Player") {
+        SettingsRow(
+            icon = PebblifyIcons.Person,
+            title = "One-hand player",
+            subtitle = "Artwork to an arc, every control on the right, inside thumb reach",
+            trailing = {
+                SettingsSwitch(
+                    checked = oneHand,
+                    onCheckedChange = com.pebblify.data.settings.AppSettings::setOneHandPlayer,
+                )
+            },
+            onClick = {
+                com.pebblify.data.settings.AppSettings.setOneHandPlayer(!oneHand)
+            },
+        )
+    }
+
+    SettingsGroup(header = "Lyrics") {
+        SettingsRow(
+            icon = PebblifyIcons.MusicNote,
+            title = "Lyrics layout",
+            subtitle = when (layout) {
+                1 -> "Several lines at once, the sung one lit"
+                2 -> "Several lines, set tight and close"
+                3 -> "One line, with a halo and a bounce"
+                else -> "One line at a time, wrapped to the space"
+            },
+            value = when (layout) {
+                1 -> "Column"
+                2 -> "Metro"
+                3 -> "Mochy"
+                else -> "Strip"
+            },
+            onClick = { com.pebblify.data.settings.AppSettings.setLyricLayout((layout + 1) % 4) },
+        )
+        RowDivider()
+        SettingsRow(
+            icon = PebblifyIcons.AutoAwesome,
+            title = "Lyrics motion",
+            subtitle = "A spring hand-over, a bounce as each line lands, and a halo behind the " +
+                "one being sung",
+            trailing = {
+                SettingsSwitch(
+                    checked = motion,
+                    onCheckedChange = com.pebblify.data.settings.AppSettings::setLyricMotion,
+                )
+            },
+            onClick = { com.pebblify.data.settings.AppSettings.setLyricMotion(!motion) },
+        )
+    }
+}
+
+/**
  * The index: one row per category, each opening its own page.
  *
  * This is the map of the settings. The search field above reaches across every
@@ -891,11 +960,6 @@ private fun SettingsCategoryIndex(onOpen: (String) -> Unit) {
  * rows. Appearance holds the themes and the app icon. Those two are what this fork added that has a
  * row of its own; the rest of Settings is the app it was built on, and belongs where it already is.
  */
-private val PEBBLIFY_GROUPS = setOf(
-    SettingsCategory.NOW_PLAYING,
-    SettingsCategory.APPEARANCE,
-)
-
 /** The glyph shown beside a category on the index. */
 private val SettingsCategory.icon: ImageVector
     get() = when (this) {
