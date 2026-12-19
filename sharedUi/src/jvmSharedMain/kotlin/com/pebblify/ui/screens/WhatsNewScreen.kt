@@ -94,26 +94,20 @@ fun WhatsNewScreen(
                 .windowInsetsPadding(WindowInsets.statusBars),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Box(
-                Modifier
+            // The bare glyph, at the size the head of a page wants.
+            //
+            // It sat in a rounded tile, which is PebbleTube's treatment of its own mark — a
+            // starburst on a plate. Copying the plate without the starburst is what made this look
+            // like the other app with a different picture in it. The navigation bar shows this
+            // glyph with no plate at all, so this does too.
+            Icon(
+                PebblifyIcons.LibraryFilled,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier
                     .padding(top = 40.dp)
-                    .size(104.dp)
-                    .clip(RoundedCornerShape(30.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.20f)),
-                contentAlignment = Alignment.Center,
-            ) {
-                // The library mark, the same one the navigation bar and the Settings row use.
-                //
-                // It was the launcher image, which is a green tile with three bars drawn on it —
-                // a picture of an icon rather than the icon itself. This page is inside the app,
-                // so it wears the app's own glyph, and all three places now agree.
-                Icon(
-                    PebblifyIcons.LibraryFilled,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(52.dp),
-                )
-            }
+                    .size(96.dp),
+            )
             Text(
                 "What's new in $title",
                 modifier = Modifier.padding(top = 22.dp, start = 26.dp, end = 26.dp),
