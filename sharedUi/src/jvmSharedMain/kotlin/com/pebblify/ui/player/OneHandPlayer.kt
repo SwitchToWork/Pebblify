@@ -357,7 +357,11 @@ internal fun OneHandPlayer(
             }
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
             val motion by PlayerSettings.lyricMotion.collectAsStateWithLifecycle()
-            if (layout > 0) {
+            // 1 and 2 are the column — several lines at once, which is what they are for.
+            // 3 is Mochy: the strip's single line, with the motion turned up. One line only,
+            // because that is what this screen shows; the lines above and below belong to the
+            // full player, not here.
+            if (layout == 1 || layout == 2) {
                 // Several lines at once, with the sung one lit. The Metro treatment is the same
                 // column set tighter, so it is a value rather than a second component.
                 LyricColumn(
@@ -439,7 +443,11 @@ internal fun OneHandPlayer(
                 bounceOnChange = motion,
                 // A wider halo than the strip's: here the line is the reading matter, not a
                 // caption above a scrubber.
-                glowBlur = if (motion) 20f else 0f,
+                glowBlur = when {
+                    !motion -> 0f
+                    layout == 3 -> 24f
+                    else -> 20f
+                },
                 dimAlpha = 0.34f,
             )
             }
