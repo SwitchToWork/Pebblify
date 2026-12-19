@@ -327,8 +327,30 @@ internal fun OneHandPlayer(
             // lines, reading type, no chevron because there is nothing here to open.
             // The gap the lyrics may have: below the arc, above the artist and title.
             val lyricSpace = (h - leftY - 26.dp - 150.dp).coerceAtLeast(72.dp)
-            // Four rows of that gap, with room between them for the leading.
-            val lyricSizeSp = (lyricSpace.value / 4f / 1.22f).coerceIn(16f, 34f)
+
+            // Sized so the line fills the gap, whatever length it is.
+            //
+            // A fixed size is wrong twice over: four rows of it leaves a short line small with
+            // the screen empty beneath it, and the same size clips a long one. So the size is
+            // worked out from the words on screen — how many rows they need at a given size, and
+            // the largest size whose rows still fit.
+            //
+            // The width is what is left after the rail; the 0.52 is roughly how wide a character
+            // is at a given point size in this face, which is enough to count rows with.
+            val lyricWidthPx = with(density) { (w - 22.dp - 112.dp).toPx() }
+            val activeText = remember(lyrics, positionMs) {
+                val at = lyrics.orEmpty().indexOfLast { it.timeMs <= positionMs }
+                lyrics.orEmpty().getOrNull(at)?.text.orEmpty()
+            }
+            val lyricSizeSp = remember(activeText, lyricWidthPx, lyricSpace.value) {
+                val chars = activeText.length.coerceAtLeast(1)
+                // Largest size whose wrapped rows still fit the gap, searched from the top down.
+                (34 downTo 16).firstOrNull { size ->
+                    val perRow = (lyricWidthPx / (size * 0.52f)).coerceAtLeast(1f)
+                    val rows = kotlin.math.ceil(chars / perRow).toInt().coerceAtLeast(1)
+                    rows * size * 1.22f <= lyricSpace.value
+                }?.toFloat() ?: 16f
+            }
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
             if (layout > 0) {
                 // Several lines at once, with the sung one lit. The Metro treatment is the same
