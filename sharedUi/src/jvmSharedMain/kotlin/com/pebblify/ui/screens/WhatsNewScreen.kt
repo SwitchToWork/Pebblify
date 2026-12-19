@@ -225,8 +225,11 @@ fun WhatsNewScreen(
                 .fillMaxWidth()
                 .background(MaterialTheme.colorScheme.background),
         ) {
-            Text(
-                "Done",
+            // A pill with its glyph, the way PebbleTube's actions are built.
+            //
+            // A label alone reads as a link that happens to be filled; a mark and a word read as a
+            // button. The row is centred rather than spaced, because one action is a row of one.
+            Row(
                 modifier = Modifier
                     .fillMaxWidth()
                     .windowInsetsPadding(WindowInsets.navigationBars)
@@ -235,10 +238,22 @@ fun WhatsNewScreen(
                     .background(MaterialTheme.colorScheme.primary)
                     .clickable { onClose() }
                     .padding(vertical = 17.dp),
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onPrimary,
-                textAlign = TextAlign.Center,
-            )
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Icon(
+                    PebblifyIcons.Check,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onPrimary,
+                    modifier = Modifier.size(20.dp),
+                )
+                Text(
+                    "Done",
+                    modifier = Modifier.padding(start = 10.dp),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.onPrimary,
+                )
+            }
         }
     }
 }
