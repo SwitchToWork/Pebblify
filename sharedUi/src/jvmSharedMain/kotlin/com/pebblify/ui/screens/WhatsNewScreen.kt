@@ -90,6 +90,10 @@ fun WhatsNewScreen(
         Column(
             Modifier
                 .fillMaxSize()
+                // Room for the action strip, taken out of the scrolling area rather than drawn
+                // over it. The strip is 56dp of pill plus its padding; the list ends above that
+                // line, so nothing can appear beside or behind the button.
+                .padding(bottom = 104.dp)
                 .verticalScroll(rememberScrollState())
                 .windowInsetsPadding(WindowInsets.statusBars),
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -208,7 +212,7 @@ fun WhatsNewScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                Spacer(Modifier.height(96.dp).navigationBarsPadding())
+                Spacer(Modifier.height(12.dp))
             }
         }
 
@@ -219,6 +223,12 @@ fun WhatsNewScreen(
         // onto the page rather than sitting on it. A bar that fills the width, ends at the screen
         // edge and carries the page's own background is what PebbleTube does, and it is why its
         // action never looks detached.
+        // The action strip, in the column rather than over it.
+        //
+        // It was aligned to the bottom of the same Box the list scrolls in, so the changelog passed
+        // underneath it and showed in the gaps around the pill — and past the bottom edge, because
+        // an overlay does not reserve any space. A strip that occupies its own row cannot be
+        // overlapped by anything.
         Box(
             modifier = Modifier
                 .align(Alignment.BottomCenter)

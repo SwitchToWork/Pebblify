@@ -140,6 +140,10 @@ fun UpdateScreen(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    // Room for the action strip, taken out of the scrolling area rather than
+                    // drawn over it. The changelog was passing under the bar and appearing beside
+                    // it; a list that ends above the bar cannot do that.
+                    .padding(bottom = 104.dp)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = PebbleDim.gutter),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
