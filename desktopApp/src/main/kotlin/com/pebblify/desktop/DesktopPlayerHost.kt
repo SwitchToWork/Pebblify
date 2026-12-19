@@ -233,6 +233,10 @@ internal object DesktopPlayerSettings : PlayerSettingsSource {
     override fun setLyricLayout(value: Int) {
         lyricLayout.value = value
     }
+    override val lyricMotion = MutableStateFlow(true)
+    override fun setLyricMotion(value: Boolean) {
+        lyricMotion.value = value
+    }
 
         override fun setOneHandPlayer(value: Boolean) {
             oneHandPlayer.value = value

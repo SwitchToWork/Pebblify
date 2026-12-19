@@ -295,6 +295,17 @@ interface PlayerSettingsSource {
 
     fun setLyricLayout(value: Int)
 
+    /**
+     * Whether the lyrics move: the spring hand-over, the bounce as a line lands, and the halo
+     * behind the sung one.
+     *
+     * A switch rather than a value because it is one idea with three parts — turning off the
+     * spring and leaving the bounce would be a setting nobody asked for.
+     */
+    val lyricMotion: StateFlow<Boolean>
+
+    fun setLyricMotion(value: Boolean)
+
     /** Set from the What's new page, where the mode is offered as something to try. */
     fun setOneHandPlayer(value: Boolean)
     val versionAlignmentInProgress: StateFlow<Boolean>

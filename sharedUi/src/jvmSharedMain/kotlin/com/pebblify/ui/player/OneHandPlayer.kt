@@ -352,6 +352,7 @@ internal fun OneHandPlayer(
                 }?.toFloat() ?: 16f
             }
             val layout by PlayerSettings.lyricLayout.collectAsStateWithLifecycle()
+            val motion by PlayerSettings.lyricMotion.collectAsStateWithLifecycle()
             if (layout > 0) {
                 // Several lines at once, with the sung one lit. The Metro treatment is the same
                 // column set tighter, so it is a value rather than a second component.
@@ -369,8 +370,8 @@ internal fun OneHandPlayer(
                     rows = 5,
                     // 3 turns the Mochy-style motion on: a wider halo behind the sung line, and
                     // a bounce as it arrives.
-                    glowBlur = if (layout == 3) 24f else 0f,
-                    bounceOnChange = layout == 3,
+                    glowBlur = if (motion && layout == 3) 24f else 0f,
+                    bounceOnChange = motion && layout == 3,
                     sizeSp = lyricSizeSp,
                     // 2 is the column set tight; 3 is the same column carrying the Mochy-style
                     // motion — the Metro type, a wider halo and a bounce as each line lands.
@@ -429,12 +430,12 @@ internal fun OneHandPlayer(
                 // strip's 340ms the outgoing block is still on screen for a third of a second
                 // under the incoming one, and the two read as a pile rather than as a change.
                 transitionMs = 140,
-                springHandover = true,
+                springHandover = motion,
                 clipHandover = true,
-                bounceOnChange = true,
+                bounceOnChange = motion,
                 // A wider halo than the strip's: here the line is the reading matter, not a
                 // caption above a scrubber.
-                glowBlur = 20f,
+                glowBlur = if (motion) 20f else 0f,
                 dimAlpha = 0.34f,
             )
             }

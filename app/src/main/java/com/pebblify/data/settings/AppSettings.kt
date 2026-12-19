@@ -1926,6 +1926,7 @@ object AppSettings {
         showLosslessBadge.value = prefs.getBoolean(KEY_SHOW_LOSSLESS_BADGE, true)
         showHiResBadge.value = prefs.getBoolean(KEY_SHOW_HI_RES_BADGE, true)
         lyricLayout.value = prefs.getInt(KEY_LYRIC_LAYOUT, 0).coerceIn(0, 3)
+        lyricMotion.value = prefs.getBoolean(KEY_LYRIC_MOTION, true)
         lyricsOffsetMs.value = prefs.getInt(KEY_LYRICS_OFFSET_MS, 0)
             .coerceIn(MIN_LYRICS_OFFSET_MS, MAX_LYRICS_OFFSET_MS)
         translationLanguage.value = prefs.getString(KEY_TRANSLATION_LANGUAGE, "").orEmpty()
@@ -2950,6 +2951,20 @@ object AppSettings {
      */
     val lyricLayout = MutableStateFlow(0)
 
+    /**
+     * Whether the lyrics move — the spring hand-over, the bounce and the halo.
+     *
+     * On by default, because it is what the screen was built around; a listener who wants still
+     * words can have them.
+     */
+    val lyricMotion = MutableStateFlow(true)
+
+    fun setLyricMotion(value: Boolean) {
+        if (lyricMotion.value == value) return
+        lyricMotion.value = value
+        prefs.edit().putBoolean(KEY_LYRIC_MOTION, value).apply()
+    }
+
     fun setLyricLayout(value: Int) {
         val normalized = value.coerceIn(0, 3)
         if (lyricLayout.value == normalized) return
@@ -3943,6 +3958,8 @@ object AppSettings {
     private const val KEY_SHOW_LOSSLESS_BADGE = "show_lossless_badge"
     private const val KEY_SHOW_HI_RES_BADGE = "show_hi_res_badge"
     private const val KEY_LYRIC_LAYOUT = "lyric_layout"
+
+    private const val KEY_LYRIC_MOTION = "lyric_motion"
 
     private const val KEY_LYRICS_OFFSET_MS = "lyrics_offset_ms"
     private const val KEY_TRANSLATION_LANGUAGE = "translation_language"

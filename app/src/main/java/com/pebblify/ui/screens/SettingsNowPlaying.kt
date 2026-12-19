@@ -151,6 +151,28 @@ internal fun NowPlayingSettings(
             )
         }
 
+        // The motion, on its own row.
+        //
+        // It was built into the layout above, so the only way to turn a halo off was to give up
+        // the column as well. These are different questions: what shape the lyrics are, and
+        // whether they move.
+        val motion by AppSettings.lyricMotion.collectAsStateWithLifecycle()
+        row("lyrics", "motion", "animation", "glow", "bounce", "spring", "halo") {
+            SettingsRow(
+                icon = PebblifyIcons.AutoAwesome,
+                title = "Lyrics motion",
+                subtitle = "A spring hand-over, a bounce as each line lands, and a halo behind " +
+                    "the one being sung",
+                trailing = {
+                    SettingsSwitch(
+                        checked = motion,
+                        onCheckedChange = AppSettings::setLyricMotion,
+                    )
+                },
+                onClick = { AppSettings.setLyricMotion(!motion) },
+            )
+        }
+
         val nowPlayingColorsTitle = stringResource(R.string.custom_now_playing)
         row(nowPlayingColorsTitle, "colour", "color", "buttons", "seekbar", "text", "lyrics", "artwork") {
             SettingsRow(
