@@ -965,7 +965,7 @@ fun PebbleSheetHeader(
                     .align(Alignment.CenterHorizontally)
                     .width(38.dp)
                     .height(4.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .background(pal.hair),
             )
         }

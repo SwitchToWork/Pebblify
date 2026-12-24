@@ -1231,7 +1231,7 @@ internal fun Badge(text: String) {
         style = PebbleType.label,
         color = MaterialTheme.colorScheme.primary,
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.16f))
             .padding(horizontal = 6.dp, vertical = 2.dp),
     )

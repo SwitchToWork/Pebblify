@@ -72,6 +72,7 @@ import java.util.Date
 import java.util.Locale
 import kotlin.math.atan2
 import kotlin.math.roundToInt
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The iPod shell: status bar, LCD screen hosting a page stack, click wheel.
@@ -122,10 +123,10 @@ fun ClassipodRoot(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(Color.Black)
                 .padding(3.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(lcd.bg),
         ) {
             // Push slides in from the right, pop from the left; reduced
@@ -230,7 +231,7 @@ private fun BatteryGlyph(pct: Int) {
 }
 
 private fun Modifier.borderThin(color: Color): Modifier =
-    this.then(Modifier.border(1.dp, color, RoundedCornerShape(12.dp)))
+    this.then(Modifier.border(1.dp, color, RoundedCornerShape(PebbleDim.tile)))
 
 /**
  * Claim this page's wheel behavior. Re-registers every recomposition so
@@ -544,7 +545,7 @@ fun ClassipodRow(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(22.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .background(lcd.bar),
             )
             Spacer(Modifier.width(8.dp))

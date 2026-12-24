@@ -49,6 +49,7 @@ import com.pebblify.ui.components.QueueActionNoticeHost
 import com.pebblify.ui.MainViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The iPod, hosted: menu stack, wheel transport, and every page wired to
@@ -880,7 +881,7 @@ fun ClassipodHost(
                         modifier = Modifier
                             .align(Alignment.BottomCenter)
                             .padding(bottom = 12.dp, start = 16.dp, end = 16.dp)
-                            .background(Color.Black.copy(alpha = 0.78f), RoundedCornerShape(12.dp))
+                            .background(Color.Black.copy(alpha = 0.78f), RoundedCornerShape(PebbleDim.tile))
                             .padding(horizontal = 12.dp, vertical = 7.dp),
                     )
                 }

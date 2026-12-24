@@ -72,6 +72,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The Customisation settings, as sheets.
@@ -437,7 +438,7 @@ internal fun FontSheet(onDismiss: () -> Unit) {
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         .clickable {
                             if (value == AppFonts.CHOICE_CUSTOM) {
                                 picker.launch(arrayOf("font/ttf", "font/otf", "application/x-font-ttf"))
@@ -557,7 +558,7 @@ private fun NowPlayingPreview(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(6.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(seekbarColor.copy(alpha = 0.28f))
                 .clickable(onClick = onPickSeekbar),
         ) {

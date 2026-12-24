@@ -93,7 +93,7 @@ fun ItunesPodcastScreen(
                 Box(
                     modifier = Modifier
                         .size(84.dp)
-                        .clip(RoundedCornerShape(12.dp)),
+                        .clip(RoundedCornerShape(PebbleDim.tile)),
                 ) {
                     AsyncImage(
                         model = show.artworkUrl,

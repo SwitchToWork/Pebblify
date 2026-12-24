@@ -56,6 +56,7 @@ import com.pebblify.data.model.UserPlaylist
 import com.pebblify.data.model.artworkAt
 import com.pebblify.ui.pebble.PebblifyIcons
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Rearranges one of the account's playlists: every entry with a handle to drag
@@ -288,8 +289,8 @@ private fun ReorderRow(
             contentDescription = null,
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Spacer(Modifier.width(16.dp))

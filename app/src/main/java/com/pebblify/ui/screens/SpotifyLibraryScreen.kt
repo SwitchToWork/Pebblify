@@ -46,6 +46,7 @@ import com.pebblify.data.spotify.SpotifyLibrary
 import com.pebblify.data.spotify.SpotifyPlaylist
 import com.pebblify.data.spotify.SpotifyTrack
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The signed-in Spotify account's playlists. A tap opens one as an ordinary
@@ -167,7 +168,7 @@ private fun LibraryRow(
             model = imageUrl,
             contentDescription = null,
             contentScale = ContentScale.Crop,
-            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
+            modifier = Modifier.size(48.dp).clip(RoundedCornerShape(PebbleDim.tile)),
         )
         Column(Modifier.weight(1f)) {
             Text(

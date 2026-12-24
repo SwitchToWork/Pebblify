@@ -95,6 +95,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import dev.chrisbanes.haze.materials.HazeMaterials
 import kotlin.math.roundToInt
+import com.pebblify.ui.pebble.PebbleDim
 
 /** Up to this much of the open fraction the mini row is still on the panel. */
 private const val MINI_ROW_UNTIL = 0.2f
@@ -456,7 +457,7 @@ private fun BoxScope.PanelEdge(
 }
 
 /** The window-sized glass is clipped by the panel, so it needs no corners of its own. */
-private val WINDOW_GLASS_SHAPE = RoundedCornerShape(12.dp)
+private val WINDOW_GLASS_SHAPE = RoundedCornerShape(PebbleDim.tile)
 
 /** The container's place this frame: size and position come from the dock. */
 private fun Modifier.panelBounds(dock: PlayerDock): Modifier = layout { measurable, constraints ->

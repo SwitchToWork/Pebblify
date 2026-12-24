@@ -679,7 +679,7 @@ private const val SHEET_EXIT_MS = 220L
 private const val INVITE_SHEET_DELAY_MS = 1_000L
 
 /** The six cells of [PartyCodeField], and the Join button under them. */
-internal val CODE_CELL_SHAPE = RoundedCornerShape(12.dp)
+internal val CODE_CELL_SHAPE = RoundedCornerShape(PebbleDim.tile)
 
 /**
  * The party code, entered as six cells rather than one box.
@@ -813,7 +813,7 @@ private fun CodeCell(
                     .size(width = 2.dp, height = 22.dp)
                     .background(
                         MaterialTheme.colorScheme.primary.copy(alpha = alpha),
-                        RoundedCornerShape(12.dp),
+                        RoundedCornerShape(PebbleDim.tile),
                     ),
             )
         }

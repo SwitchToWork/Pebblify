@@ -67,6 +67,7 @@ import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.components.thumbnailBorder
 import com.pebblify.ui.icons.BitChordIcons
 import java.util.Locale
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Where tracks go: one of the account's playlists, or a new one.
@@ -244,8 +245,8 @@ private fun SheetCollectionHeader(
             contentDescription = null,
             modifier = Modifier
                 .size(52.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Spacer(Modifier.width(14.dp))
@@ -282,8 +283,8 @@ private fun PlaylistRow(playlist: UserPlaylist, selected: Boolean, onClick: () -
             contentDescription = null,
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
         )
         Spacer(Modifier.width(16.dp))
@@ -382,7 +383,7 @@ private fun NewPlaylistForm(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 22.dp, vertical = 16.dp)
-                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(PebbleDim.tile))
                 .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

@@ -456,7 +456,7 @@ private fun AutomixTag(text: String, color: Color) {
         maxLines = 1,
         modifier = Modifier
             .padding(start = 10.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(color.copy(alpha = 0.13f))
             .padding(horizontal = 8.dp, vertical = 4.dp),
     )
@@ -542,7 +542,7 @@ private fun AutomixBarsChip(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier
                 .menuOriginOf(origin)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(Color.White.copy(alpha = 0.08f))
                 .clickable { open = true }
                 .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
@@ -597,7 +597,7 @@ private fun AutomixPreviewButton(playing: Boolean, onToggle: () -> Unit) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(if (playing) AutomixGreen.copy(alpha = 0.18f) else Color.White.copy(alpha = 0.08f))
             .clickable(onClick = onToggle)
             .padding(horizontal = PebbleDim.gutter, vertical = 9.dp),
@@ -732,7 +732,7 @@ private fun AutomixSettingRow(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .clickable {
                 haptic()
                 open = true
@@ -1184,7 +1184,7 @@ private fun AutomixFactsCard(
                         style = PebbleType.label,
                         color = AutomixInkSecondary,
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(PebbleDim.tile))
                             .background(Color.White.copy(alpha = 0.06f))
                             .padding(horizontal = 8.dp, vertical = 4.dp),
                     )
@@ -1232,14 +1232,14 @@ private fun AutomixTrackFacts(
                     .fillMaxWidth()
                     .padding(top = 6.dp)
                     .height(3.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .background(Color.White.copy(alpha = 0.08f)),
             ) {
                 Box(
                     Modifier
                         .fillMaxWidth(fraction)
                         .height(3.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         .background(AutomixBlue),
                 )
             }
@@ -1274,7 +1274,7 @@ private fun AutomixTrackFacts(
                         color = AutomixViolet,
                         modifier = Modifier
                             .padding(start = 6.dp)
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(PebbleDim.tile))
                             .background(AutomixViolet.copy(alpha = 0.14f))
                             .padding(horizontal = 5.dp, vertical = 2.dp),
                     )

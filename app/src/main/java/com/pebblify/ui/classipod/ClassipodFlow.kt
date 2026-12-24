@@ -35,6 +35,7 @@ import com.pebblify.data.flow.FlowMood
 import com.pebblify.data.flow.FlowStatus
 import com.pebblify.data.flow.FlowTuner
 import androidx.compose.foundation.shape.RoundedCornerShape
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Flow on iPod: Start Flow, mood list, tuner rows, genres checklist,
@@ -272,7 +273,7 @@ private fun StepperRow(
                             } else {
                                 lcd.dim.copy(alpha = 0.3f)
                             },
-                            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+                            shape = androidx.compose.foundation.shape.RoundedCornerShape(PebbleDim.tile),
                         ),
                 )
             }

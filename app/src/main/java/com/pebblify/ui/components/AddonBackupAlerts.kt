@@ -37,6 +37,7 @@ import com.pebblify.data.sources.backup.AddonBackupFailure
 import com.pebblify.data.sources.backup.AddonMergeMode
 import com.pebblify.data.sources.backup.AddonPreviewItem
 import com.pebblify.ui.components.menu.LocalMenuInteractive
+import com.pebblify.ui.pebble.PebbleDim
 
 /*
  * The add-ons backup dialogs. Each one is the shared frosted alert
@@ -112,7 +113,7 @@ private fun PasswordField(
                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         .clickable(enabled = enabled, onClick = toggle)
                         .padding(horizontal = 8.dp, vertical = 6.dp),
                 )
@@ -303,7 +304,7 @@ fun AddonImportPreviewAlert(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             ) {
                 val shown = if (items.size > PREVIEW_ROWS + 1) items.take(PREVIEW_ROWS) else items

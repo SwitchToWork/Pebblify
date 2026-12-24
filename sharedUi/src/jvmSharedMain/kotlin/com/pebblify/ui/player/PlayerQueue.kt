@@ -82,6 +82,7 @@ import com.pebblify.playback.autoplaySectionStart
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Swallows whatever scroll the queue list itself didn't use. The player is a
@@ -778,8 +779,8 @@ private fun InlineQueueRow(
             contentDescription = null,
             modifier = Modifier
                 .size(46.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(Color.White.copy(alpha = 0.08f)),
         )
         Spacer(Modifier.width(12.dp))

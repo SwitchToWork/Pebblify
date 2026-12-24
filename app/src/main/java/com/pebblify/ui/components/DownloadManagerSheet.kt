@@ -64,6 +64,7 @@ import com.pebblify.ui.pebble.PebblifyIcons
 import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.haptics.Haptic
 import com.pebblify.ui.haptics.rememberHaptics
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The download indicator in the top bar, beside the account photo.
@@ -307,8 +308,8 @@ private fun DownloadManagerRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(ART_SIZE)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             // A finished or failed track is stated over its own cover rather
@@ -318,7 +319,7 @@ private fun DownloadManagerRow(
                 Box(
                     modifier = Modifier
                         .size(ART_SIZE)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         .background(Color.Black.copy(alpha = 0.45f)),
                     contentAlignment = Alignment.Center,
                 ) {

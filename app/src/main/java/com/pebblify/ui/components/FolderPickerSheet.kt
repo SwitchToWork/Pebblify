@@ -52,6 +52,7 @@ import com.pebblify.ui.pebble.PebblifyIcons
 import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.icons.BitChordIcons
 import java.util.Locale
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Where a track goes into a folder of the listener's own.
@@ -144,7 +145,7 @@ private fun FolderRow(folder: LocalPlaylist, selected: Boolean, onClick: () -> U
         Box(
             modifier = Modifier
                 .size(44.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(MaterialTheme.colorScheme.surfaceVariant),
             contentAlignment = Alignment.Center,
         ) {
@@ -227,7 +228,7 @@ private fun NewFolderForm(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 22.dp, vertical = 16.dp)
-                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+                .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(PebbleDim.tile))
                 .padding(horizontal = 12.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

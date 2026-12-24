@@ -19,6 +19,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.pebblify.data.model.Song
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The hairline round a piece of artwork, light on a dark theme and dark on a
@@ -62,7 +63,7 @@ fun ExplicitSongTitle(
                 style = MaterialTheme.typography.labelSmall,
                 color = color,
                 modifier = Modifier
-                    .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(12.dp))
+                    .border(1.dp, color.copy(alpha = 0.72f), RoundedCornerShape(PebbleDim.tile))
                     .padding(horizontal = 3.dp),
             )
             Spacer(Modifier.width(6.dp))

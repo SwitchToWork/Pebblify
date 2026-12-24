@@ -734,8 +734,8 @@ fun CompactTrackRow(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -878,7 +878,7 @@ private fun HomeChipRow(
                         HomePill(
                             label = sub.label,
                             selected = sub.id == selected,
-                            shape = if (index == subs.lastIndex) HomeJoinedEnd else RoundedCornerShape(12.dp),
+                            shape = if (index == subs.lastIndex) HomeJoinedEnd else RoundedCornerShape(PebbleDim.tile),
                         ) { onSelect?.invoke(sub.id) }
                     }
                 }
@@ -1002,7 +1002,7 @@ private fun HomeShortcutGrid(
                                         contentScale = ContentScale.Crop,
                                         modifier = Modifier
                                             .size(48.dp)
-                                            .clip(RoundedCornerShape(12.dp))
+                                            .clip(RoundedCornerShape(PebbleDim.tile))
                                             .background(pebble.panel),
                                     )
                                 }
@@ -1040,7 +1040,7 @@ private fun ReplayTileArt() {
     Box(
         modifier = Modifier
             .size(48.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(REPLAY_GRADIENT)
             .padding(5.dp),
     ) {
@@ -1079,7 +1079,7 @@ private fun FlowTileArt() {
         contentScale = ContentScale.Crop,
         modifier = Modifier
             .size(48.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(FLOW_GRADIENT),
     )
 }

@@ -80,6 +80,7 @@ import com.pebblify.ui.player.MeshPalette
 import com.pebblify.ui.player.rememberArtworkColors
 import com.pebblify.ui.theme.AccentRed
 import kotlinx.coroutines.launch
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The Replay as a run of full-screen cards you tap through.
@@ -436,7 +437,7 @@ private fun Segment(fraction: Float, modifier: Modifier = Modifier) {
     Box(
         modifier
             .height(2.5.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(Color.White.copy(alpha = 0.28f)),
     ) {
         Box(
@@ -611,7 +612,7 @@ private fun ColumnScope.Leaderboard(
 ) {
     val context = LocalContext.current
     val lead = rows.firstOrNull() ?: return
-    val shape = if (circular) CircleShape else RoundedCornerShape(12.dp)
+    val shape = if (circular) CircleShape else RoundedCornerShape(PebbleDim.tile)
     Headline(headline)
     Spacer(Modifier.height(18.dp))
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -876,7 +877,7 @@ private fun ArtworkCollage(summary: ReplaySummary, modifier: Modifier = Modifier
                 url = url,
                 fallbackText = "",
                 size = size,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(PebbleDim.tile),
                 px = CARD_ART_PX,
                 modifier = Modifier
                     .offset(x = w * position.first, y = h * position.second)

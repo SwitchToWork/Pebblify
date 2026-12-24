@@ -142,7 +142,7 @@ private fun ContinueEpisodeRow(
             contentScale = ContentScale.Crop,
             modifier = Modifier
                 .size(48.dp)
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .background(MaterialTheme.colorScheme.surface),
         )
         Spacer(Modifier.width(12.dp))

@@ -186,6 +186,7 @@ import kotlin.math.abs
 import kotlin.math.roundToInt
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.togetherWith
+import com.pebblify.ui.pebble.PebbleDim
 
 
 /** Collapsed-header geometry, shared by the layout and its animation. */
@@ -986,7 +987,7 @@ private var lastHeroSettled = false
 private const val DOCK_FADE_LEAD = 0.15f
 
 /** The placeholder tile's corners — one shape, not a new one every frame it moves. */
-internal val TileShape = RoundedCornerShape(12.dp)
+internal val TileShape = RoundedCornerShape(PebbleDim.tile)
 
 /**
  * [content], for as long as [shown] says so.

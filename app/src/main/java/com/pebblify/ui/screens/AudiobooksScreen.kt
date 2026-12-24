@@ -119,7 +119,7 @@ private fun AudiobookRow(book: Audiobook, onClick: () -> Unit) {
         Box(
             modifier = Modifier
                 .size(72.dp)
-                .clip(RoundedCornerShape(12.dp)),
+                .clip(RoundedCornerShape(PebbleDim.tile)),
         ) {
             AsyncImage(
                 model = book.coverUrl,

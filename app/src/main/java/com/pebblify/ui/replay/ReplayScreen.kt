@@ -65,6 +65,7 @@ import com.pebblify.ui.icons.BitChordIcons
 import com.pebblify.ui.player.MeshGradientBackground
 import com.pebblify.ui.player.rememberArtworkColors
 import com.pebblify.ui.theme.AccentRed
+import com.pebblify.ui.pebble.PebbleDim
 
 /** Whether the Replay page is being shown in dark mode (vs light). */
 @Composable
@@ -304,7 +305,7 @@ private fun PeriodPicker(selected: ReplayPeriod, onSelect: (ReplayPeriod) -> Uni
     val textColor = if (dark) Color.White else Color.Black
     Row(
         Modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(textColor.copy(alpha = 0.10f))
             .padding(3.dp),
         horizontalArrangement = Arrangement.spacedBy(2.dp),
@@ -322,7 +323,7 @@ private fun PeriodPicker(selected: ReplayPeriod, onSelect: (ReplayPeriod) -> Uni
                 fontWeight = FontWeight.W700,
                 color = if (active) if (dark) Color.Black else Color.White else textColor.copy(alpha = 0.75f),
                 modifier = Modifier
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .background(background)
                     .clickable { onSelect(period) }
                     .padding(horizontal = 14.dp, vertical = 8.dp),
@@ -470,7 +471,7 @@ private fun SectionTitle(text: String, dark: Boolean) {
 private fun ReplayChartRow(row: ReplayRow, circular: Boolean, dark: Boolean, onClick: () -> Unit) {
     val textColor = if (dark) Color.White else Color.Black
     val textVariant = if (dark) Color.White.copy(alpha = 0.55f) else Color.Black.copy(alpha = 0.55f)
-    val shape = if (circular) CircleShape else RoundedCornerShape(12.dp)
+    val shape = if (circular) CircleShape else RoundedCornerShape(PebbleDim.tile)
     Row(
         Modifier
             .fillMaxWidth()

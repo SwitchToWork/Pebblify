@@ -46,6 +46,7 @@ import com.pebblify.data.model.Song
 import com.pebblify.data.model.UiState
 import com.pebblify.data.model.isSameTrackAs
 import kotlinx.coroutines.launch
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Flat track list with a wheel cursor: tap plays from the row and opens
@@ -441,7 +442,7 @@ private fun SearchInputBar(
         modifier = modifier
             .fillMaxWidth()
             .padding(12.dp)
-            .background(lcd.bar, RoundedCornerShape(12.dp))
+            .background(lcd.bar, RoundedCornerShape(PebbleDim.tile))
             .padding(horizontal = 12.dp, vertical = 10.dp)
             .focusRequester(focus),
         decorationBox = { inner ->

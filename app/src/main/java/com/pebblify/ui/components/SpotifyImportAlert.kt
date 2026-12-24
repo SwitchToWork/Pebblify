@@ -42,6 +42,7 @@ import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.materials.ExperimentalHazeMaterialsApi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * Paste a Spotify playlist link, match its songs on YouTube Music, keep the result.
@@ -125,7 +126,7 @@ fun SpotifyImportAlert(
                     modifier = Modifier
                         .fillMaxWidth()
                         .heightIn(max = 200.dp)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .verticalScroll(rememberScrollState())
                         .padding(horizontal = 12.dp, vertical = 8.dp),

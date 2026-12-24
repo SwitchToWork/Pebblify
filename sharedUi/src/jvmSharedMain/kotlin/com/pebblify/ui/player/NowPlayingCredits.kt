@@ -34,6 +34,7 @@ import com.pebblify.ui.components.isRtlText
 import com.pebblify.ui.haptics.Haptic
 import org.jetbrains.compose.resources.stringResource
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The portrait player's title and artist, with the like and menu glyphs
@@ -183,7 +184,7 @@ internal fun PortraitCredits(
                                 .border(
                                     width = 1.dp,
                                     color = ink.copy(alpha = 0.45f),
-                                    shape = RoundedCornerShape(12.dp),
+                                    shape = RoundedCornerShape(PebbleDim.tile),
                                 )
                                 .padding(horizontal = 7.dp, vertical = 2.dp),
                         ) {

@@ -24,6 +24,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.pebblify.data.settings.AppSettings
+import com.pebblify.ui.pebble.PebbleDim
 
 /** A unique queue result, so repeating the same action restarts its lifetime. */
 data class QueueActionNotice(
@@ -57,7 +58,7 @@ fun QueueActionNoticeHost(
             Surface(
                 color = Color(0xFF282828),
                 contentColor = Color.White,
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(PebbleDim.tile),
                 shadowElevation = 4.dp,
                 modifier = Modifier
                     .fillMaxWidth()

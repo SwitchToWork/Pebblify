@@ -205,8 +205,8 @@ private const val SLEEVE_RATIO = 0.92f
 /** The sleeve on a release page, as a fraction of the page width. */
 private const val SLEEVE_FRACTION = 0.80f
 
-private val SLEEVE_SHAPE = RoundedCornerShape(12.dp)
-private val PILL_SHAPE = RoundedCornerShape(12.dp)
+private val SLEEVE_SHAPE = RoundedCornerShape(PebbleDim.tile)
+private val PILL_SHAPE = RoundedCornerShape(PebbleDim.tile)
 
 /**
  * Where the search field sits once it is open — directly under the header,
@@ -1016,7 +1016,7 @@ private fun ReleaseHeader(
                             if (id == null) {
                                 m
                             } else {
-                                m.clip(RoundedCornerShape(12.dp))
+                                m.clip(RoundedCornerShape(PebbleDim.tile))
                                     .clickable { onArtistClick(id, artist.artist) }
                             }
                         },
@@ -2084,8 +2084,8 @@ private fun CompactSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -2143,8 +2143,8 @@ private fun SuggestedSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(palette.elevated),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -2239,7 +2239,7 @@ private fun TopReleaseCard(
     onToggleSaved: (() -> Unit)?,
 ) {
     val shape = RoundedCornerShape(28.dp)
-    val coverShape = RoundedCornerShape(12.dp)
+    val coverShape = RoundedCornerShape(PebbleDim.tile)
     val haptics = rememberHaptics()
     Row(
         modifier = Modifier
@@ -2341,8 +2341,8 @@ private fun SectionCard(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(palette.elevated),
         )
         Spacer(Modifier.height(8.dp))

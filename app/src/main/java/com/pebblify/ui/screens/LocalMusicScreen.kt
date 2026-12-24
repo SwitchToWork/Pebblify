@@ -624,12 +624,12 @@ private fun SongGridCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent)
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(4.dp),
     ) {
-        val shape = RoundedCornerShape(12.dp)
+        val shape = RoundedCornerShape(PebbleDim.tile)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -831,7 +831,7 @@ private fun ArtistGridCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(4.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
@@ -1062,12 +1062,12 @@ private fun AlbumGridCard(
 ) {
     Column(
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent)
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(4.dp),
     ) {
-        val shape = RoundedCornerShape(12.dp)
+        val shape = RoundedCornerShape(PebbleDim.tile)
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -1142,7 +1142,7 @@ private fun AlbumRow(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(12.dp))
+            .background(if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent, RoundedCornerShape(PebbleDim.tile))
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .padding(horizontal = PebbleDim.gutter, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1206,7 +1206,7 @@ private fun AlbumRow(
  */
 @Composable
 private fun CollectionArtwork(url: String?, playlist: Boolean, size: Dp) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(PebbleDim.tile)
     Box(
         modifier = Modifier
             .size(size)
@@ -1550,7 +1550,7 @@ private fun LocalSearchField(
         modifier = modifier
             .fillMaxWidth()
             .height(44.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(PebbleDim.tile))
             .padding(horizontal = PebbleDim.gutter),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1677,7 +1677,7 @@ private fun DownloadSelectionBar(
         modifier = modifier
             .fillMaxWidth()
             .height(44.dp)
-            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.surfaceVariant, RoundedCornerShape(PebbleDim.tile))
             .padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {

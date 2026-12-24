@@ -89,7 +89,7 @@ internal fun QueueSearchBar(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(Color.White.copy(alpha = 0.08f))
             .clickable(onClick = onClick)
             .padding(horizontal = PebbleDim.gutter, vertical = 11.dp),
@@ -318,7 +318,7 @@ internal fun PlayerQueueSearchBox(
                                 color = if (chosen) Color.White else Color.White.copy(alpha = 0.55f),
                                 maxLines = 1,
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(12.dp))
+                                    .clip(RoundedCornerShape(PebbleDim.tile))
                                     .background(
                                         if (chosen) Color.White.copy(alpha = 0.14f) else Color.Transparent,
                                     )
@@ -442,7 +442,7 @@ private fun SearchInput(
     Row(
         modifier = modifier
             .height(44.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .background(SearchFieldFill)
             .padding(horizontal = PebbleDim.gutter),
         verticalAlignment = Alignment.CenterVertically,
@@ -533,7 +533,7 @@ private fun QueueSearchRow(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .clickable(onClick = onAddToQueue)
             .padding(horizontal = 6.dp, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -543,8 +543,8 @@ private fun QueueSearchRow(
             contentDescription = null,
             modifier = Modifier
                 .size(40.dp)
-                .clip(RoundedCornerShape(12.dp))
-                .thumbnailBorder(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
+                .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                 .background(Color.White.copy(alpha = 0.08f)),
         )
         Spacer(Modifier.width(10.dp))

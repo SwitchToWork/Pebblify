@@ -541,7 +541,7 @@ private fun TopResultCard(
             AsyncImage(
                 model = song.thumbnailUrl?.artworkAt(ROW_ART_PX),
                 contentDescription = null,
-                modifier = Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)),
+                modifier = Modifier.size(72.dp).clip(RoundedCornerShape(PebbleDim.tile)),
             )
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
@@ -770,8 +770,8 @@ private fun TypeaheadSongRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(pebble.panel),
             )
             if (isCurrent && isPlaying) SearchPlayingBars(Modifier.align(Alignment.Center))
@@ -870,8 +870,8 @@ private fun RecentSearchEntityRow(
                 contentDescription = null,
                 modifier = Modifier
                     .size(48.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .thumbnailBorder(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
+                    .thumbnailBorder(RoundedCornerShape(PebbleDim.tile))
                     .background(pebble.panel),
             )
             if (isCurrent && isPlaying) {
@@ -931,11 +931,11 @@ private fun BrowseRow(item: BrowseItem, onClick: () -> Unit, onLongPress: (() ->
                 .size(48.dp)
                 .clip(
                     if (item.type == BrowseType.ARTIST) CircleShape
-                    else RoundedCornerShape(12.dp),
+                    else RoundedCornerShape(PebbleDim.tile),
                 )
                 .thumbnailBorder(
                     if (item.type == BrowseType.ARTIST) CircleShape
-                    else RoundedCornerShape(12.dp),
+                    else RoundedCornerShape(PebbleDim.tile),
                 )
                 .background(pebble.panel),
         )
@@ -1001,7 +1001,7 @@ private fun SearchFilterTabs(
 }
 
 /** Rounded, but well short of a capsule — the corner reads as a cut, not a curve. */
-private val FILTER_PILL_SHAPE = RoundedCornerShape(12.dp)
+private val FILTER_PILL_SHAPE = RoundedCornerShape(PebbleDim.tile)
 
 /** Tracks and browse results draw differently, so a slot is only reused within its kind. */
 private fun SearchResult.lazyContentType(): String = when (this) {

@@ -149,6 +149,7 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
+import com.pebblify.ui.pebble.PebbleDim
 
 
 /**
@@ -1624,7 +1625,7 @@ private fun LyricsSkeleton(
                             Modifier
                                 .fillMaxWidth(fraction)
                                 .height(SKELETON_BAR)
-                                .clip(RoundedCornerShape(12.dp))
+                                .clip(RoundedCornerShape(PebbleDim.tile))
                                 // Read in the draw block, not the body: a
                                 // pageful of these would otherwise recompose on
                                 // every frame, and all any of them needs per
@@ -1995,7 +1996,7 @@ internal fun LyricsPanel(
                 ) {
                     Box(
                         modifier = Modifier
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(PebbleDim.tile))
                             .background(headerInk.copy(alpha = 0.14f))
                             .padding(horizontal = 11.dp, vertical = 4.dp),
                     ) {
@@ -2097,7 +2098,7 @@ internal fun LyricsPanel(
                 Box(
                     modifier = Modifier
                         .blur(blur, BlurredEdgeTreatment.Unbounded)
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(PebbleDim.tile))
                         // A gap is nothing to pick, so it only ever seeks — and
                         // not even that while a pick is open, where a stray tap
                         // in the silence would jump the song.
@@ -2245,7 +2246,7 @@ internal fun LyricsPanel(
                         }
                     }
                     .blur(blur, BlurredEdgeTreatment.Unbounded)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     // The chosen lines are marked on the row itself rather
                     // than with a mark beside it: a lane down the side would
                     // have to be reserved for every line whether or not
@@ -2813,7 +2814,7 @@ internal fun CurrentLyricLine(
         if (maxLines > 1) {
             Column(
                 modifier = modifier
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(PebbleDim.tile))
                     .padding(vertical = 8.dp),
             ) {
                 lines.filterNot { it.isGap }.take(maxLines).forEach { line ->
@@ -2832,7 +2833,7 @@ internal fun CurrentLyricLine(
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = modifier
-                .clip(RoundedCornerShape(12.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .clickable(onClick = onClick)
                 .padding(vertical = 8.dp),
         ) {
@@ -2897,7 +2898,7 @@ internal fun CurrentLyricLine(
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = modifier
-            .clip(RoundedCornerShape(12.dp))
+            .clip(RoundedCornerShape(PebbleDim.tile))
             .clickable(onClick = onClick)
             .padding(vertical = 8.dp),
     ) {

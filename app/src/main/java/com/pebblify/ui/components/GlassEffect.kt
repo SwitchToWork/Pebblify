@@ -48,6 +48,7 @@ import com.pebblify.ui.components.backdrop.highlight.HighlightStyle
 import com.pebblify.ui.components.backdrop.internal.ShapeProvider
 import com.pebblify.ui.components.backdrop.shadow.Shadow
 import com.pebblify.ui.theme.outerDarkRim
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * User-configurable parameters of the liquid glass effect, sourced from DataStore
@@ -285,7 +286,7 @@ val LocalAppleMusicUi = staticCompositionLocalOf { false }
 @Composable
 fun Modifier.liquidGlass(
     config: GlassEffectConfig,
-    shape: CornerBasedShape = RoundedCornerShape(12.dp),
+    shape: CornerBasedShape = RoundedCornerShape(PebbleDim.tile),
     applyEdgeEffects: Boolean = true,
     blurRadiusDp: Float = config.blurRadius,
     // Component-specific specular rim opacity.
