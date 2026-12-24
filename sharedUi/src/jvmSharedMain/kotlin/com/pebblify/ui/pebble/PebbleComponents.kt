@@ -81,14 +81,18 @@ import androidx.compose.runtime.compositionLocalOf
  * components lines up with one built later without either author measuring.
  */
 object PebbleDim {
-    val card = 28.dp
+    // PebbleTube's numbers, read from its own Dimensions.kt rather than guessed from a screenshot:
+    // two radii, 18 for a tile and 22 for a card, a 20dp gutter, 14dp between things and 20dp
+    // between groups. A card here was 28 and the gaps were 10 and 14, which is why the two apps
+    // looked like the same design at a glance and different when they sat side by side.
+    val card = 22.dp
     val panel = 22.dp
     val tile = 18.dp
     val pill = 50.dp
     val gutter = 20.dp
     val cardPad = 18.dp
-    val rowGap = 10.dp
-    val groupGap = 14.dp
+    val rowGap = 14.dp
+    val groupGap = 20.dp
     /** Room a floating bar takes out of the page, so nothing ends up underneath it. */
     val navClearance = 96.dp
 }
