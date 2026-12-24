@@ -83,6 +83,7 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import com.pebblify.ui.pebble.PebblifyIcons
 import com.pebblify.ui.pebble.PebbleType
+import com.pebblify.ui.pebble.PebbleDim
 
 private val PIPELINE_ICON_TINT = Color.White.copy(alpha = 0.6f)
 
@@ -947,7 +948,7 @@ private fun FidelitySummary(assessment: AudioFidelity.Assessment) {
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, top = 14.dp, bottom = 2.dp)
-            .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(22.dp))
+            .background(Color.White.copy(alpha = 0.05f), RoundedCornerShape(PebbleDim.card))
             .padding(horizontal = 16.dp, vertical = 14.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {

@@ -73,6 +73,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
+import com.pebblify.ui.pebble.PebbleDim
 /** The Appearance category: theme, fonts and Liquid Glass. */
 @Composable
 internal fun AppearanceSettings(
@@ -511,12 +512,12 @@ private fun IconChoiceTile(
         Box(
             modifier = Modifier
                 .size(56.dp)
-                .clip(RoundedCornerShape(18.dp))
+                .clip(RoundedCornerShape(PebbleDim.tile))
                 .then(
                     if (selected) {
-                        Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
+                        Modifier.border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(PebbleDim.tile))
                     } else {
-                        Modifier.border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(18.dp))
+                        Modifier.border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(PebbleDim.tile))
                     },
                 )
                 .clickable(onClick = onClick),

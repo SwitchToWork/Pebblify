@@ -2238,7 +2238,7 @@ private fun TopReleaseCard(
     /** Null hides the button. */
     onToggleSaved: (() -> Unit)?,
 ) {
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(PebbleDim.card)
     val coverShape = RoundedCornerShape(PebbleDim.tile)
     val haptics = rememberHaptics()
     Row(

@@ -32,6 +32,7 @@ import com.google.zxing.qrcode.QRCodeWriter
 import com.google.zxing.qrcode.decoder.ErrorCorrectionLevel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * A party invite as a square somebody else can point a camera at.
@@ -75,7 +76,7 @@ fun QrCode(
     Box(
         modifier = modifier
             .size(size)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             // Painted even before the code is ready, so the sheet does not
             // reflow around a square appearing a frame or two in.
             .background(background)

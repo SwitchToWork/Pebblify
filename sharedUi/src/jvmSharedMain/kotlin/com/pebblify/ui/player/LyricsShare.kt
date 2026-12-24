@@ -298,7 +298,7 @@ internal fun LyricsPickBar(
         modifier = modifier
             .padding(horizontal = PebbleDim.gutter, vertical = 12.dp)
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(Color(0xFF141414).copy(alpha = 0.92f))
             .padding(12.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -361,7 +361,7 @@ private fun RowScope.PickAction(
     }
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(background)
             .clickable(enabled = enabled, onClick = onClick)
             .padding(horizontal = PebbleDim.gutter, vertical = 15.dp),

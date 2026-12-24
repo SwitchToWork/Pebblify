@@ -43,6 +43,7 @@ import com.pebblify.ui.player.MeshGradientBackground
 import com.pebblify.ui.player.rememberArtworkColors
 import java.util.Locale
 import com.pebblify.ui.pebble.PebblifyIcons
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * One headline number, as a card you could keep in a wallet.
@@ -298,7 +299,7 @@ private val EmbossShadow = Shadow(
     blurRadius = 4f,
 )
 
-private val CardShape = RoundedCornerShape(22.dp)
+private val CardShape = RoundedCornerShape(PebbleDim.card)
 
 /** Whose card it is when there is no signed-in account to name. */
 

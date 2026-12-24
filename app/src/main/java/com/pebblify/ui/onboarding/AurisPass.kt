@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.sp
 import com.pebblify.R
 import java.util.Calendar
 import com.pebblify.ui.pebble.pebble
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The Pebblify Pass: the listener's name on the one card this app ever prints.
@@ -87,7 +88,7 @@ internal fun AurisPass(
     // Read once, here: the palette is a composable getter, and the gradient and the
     // Canvas below draw outside composition.
     val pal = pebble
-    val shape = RoundedCornerShape(28.dp)
+    val shape = RoundedCornerShape(PebbleDim.card)
 
     Box(
         modifier = modifier

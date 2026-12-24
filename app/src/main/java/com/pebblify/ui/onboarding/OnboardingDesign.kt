@@ -75,6 +75,7 @@ import com.pebblify.ui.components.lightweightLiquidGlass
 import kotlinx.coroutines.isActive
 import kotlin.math.abs
 import com.pebblify.ui.pebble.pebble
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * The first-run flow's own palette.
@@ -309,7 +310,7 @@ internal fun OnbTextAction(text: String, onClick: () -> Unit) {
 internal fun OnbCard(
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,
-    shape: RoundedCornerShape = RoundedCornerShape(28.dp),
+    shape: RoundedCornerShape = RoundedCornerShape(PebbleDim.card),
     content: @Composable () -> Unit,
 ) {
     val interaction = remember { MutableInteractionSource() }

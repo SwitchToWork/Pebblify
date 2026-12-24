@@ -661,7 +661,7 @@ private fun AutomixPresetCards(
                 modifier = Modifier
                     .weight(1f)
                     .heightIn(min = 46.dp)
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(RoundedCornerShape(PebbleDim.card))
                     .background(if (selected) AutomixInk else Color.White.copy(alpha = 0.07f))
                     .clickable {
                         haptic()
@@ -869,7 +869,7 @@ private fun AutomixMenu(
         onDismissRequest = onDismiss,
         modifier = Modifier
             .widthIn(min = 190.dp, max = 280.dp)
-            .background(Color(0xFF1C1C1E), RoundedCornerShape(22.dp)),
+            .background(Color(0xFF1C1C1E), RoundedCornerShape(PebbleDim.card)),
     ) {
         options.forEach { option ->
             DropdownMenuItem(
@@ -1121,7 +1121,7 @@ private fun AutomixFactsCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(Color.White.copy(alpha = 0.05f))
             .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),
     ) {

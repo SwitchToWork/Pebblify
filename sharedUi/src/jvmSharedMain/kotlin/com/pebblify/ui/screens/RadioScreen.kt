@@ -182,7 +182,7 @@ fun RadioScreen(
 @Composable
 private fun RadioFeatureCard(item: ShelfItem?, onClick: () -> Unit) {
     val animatedCanvas by PlayerSettings.animatedCanvas.collectAsStateWithLifecycle()
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(PebbleDim.card)
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -292,7 +292,7 @@ private fun GenresRow(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = PebbleDim.gutter)
             .padding(top = 8.dp, bottom = 4.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onClick)
             .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
@@ -338,7 +338,7 @@ private fun StartStationRow(onClick: () -> Unit) {
             .fillMaxWidth()
             .padding(horizontal = PebbleDim.gutter)
             .padding(top = 18.dp, bottom = 4.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onClick)
             .padding(horizontal = PebbleDim.gutter, vertical = 14.dp),
@@ -418,7 +418,7 @@ private fun StationTile(genre: MoodGenre, onClick: () -> Unit, modifier: Modifie
     Box(
         modifier = modifier
             .aspectRatio(1f)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(wash)
             .clickable(onClick = onClick),
     ) {
@@ -468,7 +468,7 @@ private fun RadioSkeleton() {
                         Modifier
                             .weight(1f)
                             .aspectRatio(1f),
-                        RoundedCornerShape(22.dp),
+                        RoundedCornerShape(PebbleDim.card),
                     )
                 }
             }

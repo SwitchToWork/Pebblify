@@ -627,7 +627,7 @@ internal fun NowPlayingPreview(
     glass: Boolean,
     frosted: Boolean,
 ) {
-    val shape = remember { RoundedCornerShape(28.dp) }
+    val shape = remember { RoundedCornerShape(PebbleDim.card) }
     var playing by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
@@ -680,7 +680,7 @@ internal fun NowPlayingPreview(
                 Box(
                     modifier = Modifier
                         .size(104.dp)
-                        .clip(RoundedCornerShape(22.dp))
+                        .clip(RoundedCornerShape(PebbleDim.card))
                         .background(Onb.SurfaceHigh),
                 ) {
                     if (song?.thumbnailUrl != null) {

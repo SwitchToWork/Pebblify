@@ -753,7 +753,7 @@ internal fun openCommunityLink(context: Context, url: String) {
     }
 }
 
-internal val GroupShape = RoundedCornerShape(22.dp)
+internal val GroupShape = RoundedCornerShape(PebbleDim.card)
 internal val GROUP_INSET = 16.dp
 internal val ROW_INSET = 16.dp
 internal val ICON_SIZE = 22.dp

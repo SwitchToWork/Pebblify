@@ -504,7 +504,7 @@ private fun NowPlayingPreview(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(
                 Brush.verticalGradient(
                     listOf(Color(0xFF232327), Color(0xFF0B0B0D)),
@@ -516,7 +516,7 @@ private fun NowPlayingPreview(
             modifier = Modifier
                 .fillMaxWidth()
                 .aspectRatio(1f)
-                .clip(RoundedCornerShape(22.dp))
+                .clip(RoundedCornerShape(PebbleDim.card))
                 .background(
                     Brush.linearGradient(
                         listOf(Color(0xFF3A3A42), Color(0xFF17171B)),

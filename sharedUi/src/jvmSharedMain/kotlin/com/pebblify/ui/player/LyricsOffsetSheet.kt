@@ -67,7 +67,7 @@ import com.pebblify.ui.pebble.PebbleType
 import com.pebblify.ui.pebble.PebbleDim
 import androidx.compose.material3.TextButton
 
-private val ControlShape = RoundedCornerShape(22.dp)
+private val ControlShape = RoundedCornerShape(PebbleDim.card)
 private const val StepMs = 100
 private const val DismissDragFraction = 0.25f
 

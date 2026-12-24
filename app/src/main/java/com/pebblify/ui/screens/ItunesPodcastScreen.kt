@@ -178,7 +178,7 @@ fun ItunesPodcastScreen(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = PebbleDim.gutter, vertical = 4.dp)
-                                    .clip(RoundedCornerShape(22.dp))
+                                    .clip(RoundedCornerShape(PebbleDim.card))
                                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                                     .clickable { onPlay(sorted, index) }
                                     .padding(horizontal = PebbleDim.gutter, vertical = 12.dp),

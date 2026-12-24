@@ -846,7 +846,7 @@ fun SignInBanner(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = PAGE_GUTTER, vertical = 8.dp)
-            .clip(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .clickable(onClick = onSignIn)
             .padding(horizontal = 14.dp, vertical = 10.dp),
@@ -902,7 +902,7 @@ fun SignInBanner(
         // stacked at the foot where a thumb reaches them.
         Dialog(onDismissRequest = { showWarning = false }) {
             Surface(
-                shape = RoundedCornerShape(28.dp),
+                shape = RoundedCornerShape(PebbleDim.card),
                 color = MaterialTheme.colorScheme.surfaceContainerHigh,
             ) {
                 Column(Modifier.padding(24.dp)) {

@@ -142,7 +142,7 @@ private fun Modifier.qualityCardFrame(): Modifier {
             scaleX = scale.value
             scaleY = scale.value
         }
-        .clip(RoundedCornerShape(22.dp))
+        .clip(RoundedCornerShape(PebbleDim.card))
         .background(Color(0xF01C1C20))
-        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(22.dp))
+        .border(0.5.dp, Color.White.copy(alpha = 0.12f), RoundedCornerShape(PebbleDim.card))
 }

@@ -1446,8 +1446,8 @@ private fun HeroCard(
     Box(
         modifier = modifier
             .aspectRatio(HERO_CARD_RATIO)
-            .clip(RoundedCornerShape(22.dp))
-            .thumbnailBorder(RoundedCornerShape(22.dp))
+            .clip(RoundedCornerShape(PebbleDim.card))
+            .thumbnailBorder(RoundedCornerShape(PebbleDim.card))
             .background(MaterialTheme.colorScheme.surfaceVariant)
             .longPressMenuClickable(onClick = onClick, onLongClick = onLongPress)
             .contextClick(onLongPress),

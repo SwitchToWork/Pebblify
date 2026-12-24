@@ -276,7 +276,7 @@ internal fun PlayerQueueSearchBox(
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(22.dp))
+                    .clip(RoundedCornerShape(PebbleDim.card))
                     .background(SearchSurface)
                     .padding(vertical = 12.dp),
             ) {
