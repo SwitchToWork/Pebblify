@@ -55,11 +55,11 @@ object PebbleType {
 
     /** A page's name. The largest fixed thing on a page. */
     val title: TextStyle
-        @Composable get() = t(32, FontWeight.Bold, -0.7f, 36, family)
+        @Composable get() = t(34, FontWeight.Bold, -0.7f, 40, family)
 
     /** A sheet's name, one step under a page's. */
     val sheetTitle: TextStyle
-        @Composable get() = t(24, FontWeight.Bold, -0.4f, 28, family)
+        @Composable get() = t(24, FontWeight.Bold, -0.4f, 32, family)
 
     /** The heading over a group of rows: "Battery alerts". */
     val section: TextStyle
@@ -67,23 +67,23 @@ object PebbleType {
 
     /** A row's name. */
     val row: TextStyle
-        @Composable get() = t(16, FontWeight.SemiBold, -0.1f, 20, family)
+        @Composable get() = t(16, FontWeight.SemiBold, -0.1f, 22, family)
 
     /** The line under a row's name, and every paragraph of body copy. */
     val body: TextStyle
-        @Composable get() = t(14, FontWeight.Normal, 0f, 19, family)
+        @Composable get() = t(14, FontWeight.Normal, 0f, 20, family)
 
     /** A footnote: what a chart means, where a number came from. */
     val caption: TextStyle
-        @Composable get() = t(13, FontWeight.Normal, 0f, 18, family)
+        @Composable get() = t(12, FontWeight.Normal, 0f, 16, family)
 
     /** A caption that is a label rather than a sentence. */
     val label: TextStyle
-        @Composable get() = t(13, FontWeight.SemiBold, 0.2f, 17, family)
+        @Composable get() = t(12, FontWeight.SemiBold, 0.2f, 16, family)
 
     /** Text inside a pill, chip or segment. */
     val pill: TextStyle
-        @Composable get() = t(14, FontWeight.Bold, 0f, 18, family)
+        @Composable get() = t(14, FontWeight.Bold, 0f, 20, family)
 
     /** The big number on a hero card: a charge rate, a percentage, a temperature. */
     val number: TextStyle
