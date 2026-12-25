@@ -1088,20 +1088,23 @@ internal fun PlayerActionRow(
                 label = "playerBottomPill",
             ) { showQueueModes ->
                 if (showQueueModes) {
-                    Pill {
-                        PillSegment(
+                    // Round toggle buttons, not segments in a capsule.
+                    //
+                    // PebbleTube's row has three separate round buttons, each lighting up as a
+                    // tinted circle when it is on. This was a capsule with dividers, which read as
+                    // one control with three parts rather than three controls.
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        RoundToggle(
                             icon = PlayerIcons.Shuffle,
                             contentDescription = stringResource(
                                 if (shuffleEnabled) Res.string.shuffle_on else Res.string.shuffle_off,
                             ),
+                            checked = shuffleEnabled,
                             onClick = onToggleShuffle,
-                            highlighted = shuffleEnabled,
                             haptic = if (shuffleEnabled) Haptic.ToggleOff else Haptic.ToggleOn,
                             tapWindowMs = SHUFFLE_TAP_WINDOW_MS,
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
                         )
-                        PillDivider()
-                        PillSegment(
+                        RoundToggle(
                             icon = if (repeatMode == RepeatModes.ONE) null else PlayerIcons.Repeat,
                             label = if (repeatMode == RepeatModes.ONE) "1" else null,
                             contentDescription = when (repeatMode) {
@@ -1109,30 +1112,23 @@ internal fun PlayerActionRow(
                                 RepeatModes.ALL -> stringResource(Res.string.repeat_all)
                                 else -> stringResource(Res.string.repeat_off)
                             },
+                            checked = repeatMode != RepeatModes.OFF,
                             onClick = onCycleRepeat,
-                            highlighted = repeatMode != RepeatModes.OFF,
-                            // Three states, so the buzz tracks the edges of the
-                            // cycle: leaving off rises, returning to off falls,
-                            // and the step between the two repeat modes is just
-                            // a selection.
                             haptic = when (repeatMode) {
                                 RepeatModes.OFF -> Haptic.ToggleOn
                                 RepeatModes.ONE -> Haptic.ToggleOff
                                 else -> Haptic.Select
                             },
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
                         )
-                        PillDivider()
-                        PillSegment(
+                        RoundToggle(
                             icon = PlayerIcons.Autoplay,
                             contentDescription = stringResource(
                                 if (autoplayEnabled) Res.string.autoplay_on else Res.string.autoplay_off,
                             ),
+                            checked = autoplayEnabled,
                             onClick = onToggleAutoplay,
-                            highlighted = autoplayEnabled,
                             haptic = if (autoplayEnabled) Haptic.ToggleOff else Haptic.ToggleOn,
                             tapWindowMs = AUTOPLAY_TAP_WINDOW_MS,
-                            width = PILL_SEGMENT_WIDTH_TRIPLE,
                         )
                     }
                 } else {
@@ -2505,4 +2501,56 @@ private fun TrackAnalysisState.localizedLabel(): String = when (this) {
     TrackAnalysisState.ANALYSING -> stringResource(Res.string.analysis_in_progress)
     TrackAnalysisState.WAITING -> stringResource(Res.string.waiting)
     TrackAnalysisState.FAILED -> stringResource(Res.string.failed)
+}
+
+/**
+ * One round toggle in the player's bottom row.
+ *
+ * Checked draws a tinted circle behind the glyph and takes the accent ink — PebbleTube's
+ * IconToggleButton with a checked shape, which is what makes shuffle and repeat read as on or off
+ * at a glance rather than by the glyph's colour alone.
+ */
+@Composable
+private fun RoundToggle(
+    contentDescription: String,
+    checked: Boolean,
+    onClick: () -> Unit,
+    icon: PlayerIcon? = null,
+    label: String? = null,
+    haptic: Haptic = Haptic.Tap,
+    tapWindowMs: Long = 0L,
+) {
+    val haptics = rememberHaptics()
+    val ink = LocalPlayerAccent.current ?: LocalPlayerInk.current.value
+    val lastTap = remember { mutableLongStateOf(-tapWindowMs) }
+    Box(
+        modifier = Modifier
+            .size(BOTTOM_ACTION_SIZE)
+            .clip(CircleShape)
+            .background(if (checked) ink.copy(alpha = 0.16f) else Color.Transparent)
+            .clickable(
+                interactionSource = remember { MutableInteractionSource() },
+                indication = null,
+            ) {
+                val now = uptimeMillis()
+                if (now - lastTap.longValue >= tapWindowMs) {
+                    lastTap.longValue = now
+                    haptics.play(haptic)
+                    onClick()
+                }
+            }
+            .semantics { this.contentDescription = contentDescription },
+        contentAlignment = Alignment.Center,
+    ) {
+        if (label != null) {
+            Text(label, color = if (checked) ink else ink.copy(alpha = 0.6f))
+        } else if (icon != null) {
+            Icon(
+                painter = icon.painter(),
+                contentDescription = null,
+                tint = if (checked) ink else ink.copy(alpha = 0.6f),
+                modifier = Modifier.size(PILL_ICON_SIZE),
+            )
+        }
+    }
 }
