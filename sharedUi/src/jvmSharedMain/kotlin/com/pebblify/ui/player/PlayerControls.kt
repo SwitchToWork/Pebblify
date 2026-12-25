@@ -118,6 +118,8 @@ import com.pebblify.data.model.Song
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.math.roundToInt
+import androidx.compose.animation.core.animateDpAsState
+import com.pebblify.ui.pebble.PebbleDim
 
 /**
  * How long the shuffle glyph ignores further taps after one lands.
@@ -1348,15 +1350,33 @@ private fun TransportGlyph(
                         ),
                         label = "transportShape",
                     )
-                    Box(
-                        modifier = glyphModifier.clearAndSetSemantics {
-                            this.contentDescription = contentDescription
+                    // The button is a filled shape, not a bare glyph.
+                    //
+                    // PebbleTube's play control is a FilledIconToggleButton whose container
+                    // morphs: a circle while it offers play, a rounded square while it is
+                    // playing. That morph is most of what makes its transport feel alive, and
+                    // this one was a triangle on the page with nothing behind it.
+                    val corner by animateDpAsState(
+                        targetValue = if (shape == TransportShape.PAUSE) {
+                            PebbleDim.panel
+                        } else {
+                            size / 2
                         },
+                        animationSpec = tween(220, easing = FastOutSlowInEasing),
+                        label = "transportCorner",
+                    )
+                    Box(
+                        modifier = glyphModifier
+                            .clip(RoundedCornerShape(corner))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = alpha))
+                            .clearAndSetSemantics {
+                                this.contentDescription = contentDescription
+                            },
                         contentAlignment = Alignment.Center,
                     ) {
                         TransportShapeGlyph(
                             shape = TransportShape.PLAY,
-                            tint = ink.copy(alpha = alpha),
+                            tint = MaterialTheme.colorScheme.onPrimary.copy(alpha = alpha),
                             contentDescription = null,
                             smoothness = smoothness,
                             modifier = Modifier
@@ -1376,7 +1396,7 @@ private fun TransportGlyph(
                         )
                         TransportShapeGlyph(
                             shape = TransportShape.PAUSE,
-                            tint = ink.copy(alpha = alpha),
+                            tint = MaterialTheme.colorScheme.onPrimary.copy(alpha = alpha),
                             contentDescription = null,
                             smoothness = smoothness,
                             modifier = Modifier
